@@ -100,6 +100,11 @@ if(savedUser){
   document.getElementById('mainApp').style.display='block';
   history.pushState(null,'',location.href);
   window.onpopstate=function(){history.pushState(null,'',location.href);};
+const lastTab = localStorage.getItem('vibezzy_last_tab') || 'home';
+setTimeout(function(){
+  const btn = document.querySelector('[data-tab="' + lastTab + '"]');
+  if(btn) btn.click();
+}, 150);
 }
 renderAll();
 </script></body></html>
