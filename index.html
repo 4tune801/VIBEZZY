@@ -1,214 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibezzy</title>
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff2d78">
-<meta name="apple-mobile-web-app-capable" content="yes">
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VIBEZZY</title>
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="IMG-20261121-WA6427_3423c5b7.jpg">
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
+<link rel="icon" href="IMG-20261121-WA6427_3423c5b7.jpg">
+<script src="https://cdn.tailwindcss.com"></script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0f0f12;color:white}
-header{background:#1a1a20;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:24px;font-weight:900;color:#ff2d78}
-.logo span{color:#00e5ff}
-button{border:0;border-radius:20px;padding:9px 16px;font-weight:700;cursor:pointer}
-.btn-pink{background:#ff2d78;color:white}
-.btn-blue{background:#00e5ff;color:black}
-.btn-grey{background:#333;color:white}
-.container{max-width:520px;margin:auto;padding:12px}
-.card{background:#1c1c22;border-radius:16px;padding:14px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#111;color:white;margin:6px 0}
-.pass-wrap{position:relative}
-.pass-wrap span{position:absolute;right:12px;top:16px;cursor:pointer}
-.room-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.room{background:#25252e;border-radius:16px;padding:16px;text-align:center;cursor:pointer;font-weight:800}
-.room small{display:block;font-weight:400;opacity:.7}
-.tabs{display:flex;gap:8px;overflow:auto;margin:10px 0}
-.tabs button{white-space:nowrap}
-.post-img{width:100%;border-radius:12px;margin-top:8px}
-.actions{display:flex;gap:12px;margin-top:10px}
-.actions span{cursor:pointer}
-.profile-top{text-align:center;padding:20px 10px}
-.avatar{width:110px;height:110px;border-radius:50%;background:#ff2d78;display:flex;align-items:center;justify-content:center;font-size:50px;margin:auto}
-.stats{display:flex;justify-content:center;gap:24px;margin:12px 0}
-.stats b{display:block;font-size:18px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
-.grid3 div{background:#333;height:110px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px}
-.gift-row{display:flex;flex-wrap:wrap;gap:8px}
-.gift{background:#2a2a35;border-radius:12px;padding:10px;text-align:center;cursor:pointer;width:30%}
-.live-box{background:#000;border:2px solid red;border-radius:16px;padding:14px;text-align:center}
-.hidden{display:none}
-.user-row{display:flex;justify-content:space-between;align-items:center;padding:10px;background:#222;border-radius:12px;margin:6px 0}
-</style>
-</head>
-<body>
-<header>
-<div class="logo">VIBE<span>ZZY</span></div>
-<div id="topWallet">🪙 <b id="coinBal">100</b> coins <button class="btn-pink" onclick="showPage('wallet')">Wallet</button></div>
-</header>
-
-<div class="container">
+<style>body{background:#000;color:#fff;font-family:sans-serif}.card{background:#1A1A1A;border-radius:16px}.green{color:#00FF88}.btn{background:#00FF88;color:#000;border-radius:12px;padding:10px;font-weight:bold;width:100%}.gift{background:#222;border-radius:12px;padding:8px;text-align:center;cursor:pointer}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px}.tab{display:none}.tab.active{display:block}input,select,textarea{outline:none}</style>
+</head><body class="pb-20">
 
 <!-- AUTH -->
-<div id="page-auth" class="card">
-<h2 id="authTitle">Sign In to Vibezzy</h2>
-<p>Welcome back! Sign in with Email OR Username.</p>
-<div id="signupExtra" class="hidden">
-<input id="suName" placeholder="Full Name - e.g Michael Aliu">
-<input id="suUser" placeholder="Username - required, e.g michael_aliu">
+<div id="authScreen" class="p-4">
+<div class="text-center py-6"><img src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:110px;height:110px;border-radius:24px;margin:0 auto;display:block;object-fit:cover"><b class="text-3xl">VIBEZZY<span class="green">.</span></b><p class="text-gray-400">Your vibe. Your people. Your AIM.</p></div>
+<div class="flex gap-2"><button class="btn" onclick="showAuth('signup')">Sign Up</button><button class="btn" style="background:#222;color:#fff" onclick="showAuth('signin')">Sign In</button></div>
+<div id="signupBox" class="card p-4 mt-4">
+<h3 class="font-bold">Create Account</h3>
+<input id="suEmail" type="email" placeholder="Email" class="w-full bg-black p-3 rounded-xl mt-2">
+<input id="suUser" placeholder="Username" class="w-full bg-black p-3 rounded-xl mt-2">
+<div class="flex mt-2"><input id="suPass" type="password" placeholder="Password" class="flex-1 bg-black p-3 rounded-l-xl"><button class="bg-[#222] px-3 rounded-r-xl" onclick="togglePass('suPass')">👁️</button></div>
+<button class="btn mt-3" onclick="doSignup()">Sign Up</button>
 </div>
-<input id="suEmail" placeholder="Email OR Username for Sign In - for Sign Up use Email">
-<div class="pass-wrap"><input id="suPass" type="password" placeholder="Password"><span onclick="togglePass()">👁️</span></div>
-<button class="btn-pink" style="width:100%" onclick="doAuth()">Continue</button>
-<p style="text-align:center"><a href="#" onclick="switchAuth();return false" id="switchLink" style="color:#00e5ff">Don't have account? Sign Up</a></p>
-<p style="font-size:12px;opacity:.7;text-align:center">Logo file needed: IMG-20261121-WA6427_3423c5b7.jpg in same folder</p>
+<div id="signinBox" class="card p-4 mt-4" style="display:none">
+<h3 class="font-bold">Welcome Back</h3>
+<input id="siUser" placeholder="Email or Username" class="w-full bg-black p-3 rounded-xl mt-2">
+<div class="flex mt-2"><input id="siPass" type="password" placeholder="Password" class="flex-1 bg-black p-3 rounded-l-xl"><button class="bg-[#222] px-3 rounded-r-xl" onclick="togglePass('siPass')">👁️</button></div>
+<button class="btn mt-3" onclick="doSignin()">Sign In</button>
+</div>
+<p class="text-xs text-gray-400 text-center mt-3">Add to Home Screen: Share → Add to Home Screen → Your logo appears like an app</p>
 </div>
 
 <!-- MAIN APP -->
-<div id="page-main" class="hidden">
-<div class="card">
-<b id="helloUser">Hello Michael Aliu, you are signed in.</b>
-<p id="helloSub">@username • <span id="followerCount">0</span> followers</p>
-<div class="tabs">
-<button class="btn-grey" onclick="showPage('feed')">🏠 Feed</button>
-<button class="btn-grey" onclick="showPage('rooms')">🏠 Rooms</button>
-<button class="btn-grey" onclick="showPage('search')">🔍 Search</button>
-<button class="btn-grey" onclick="showPage('profile')">👤 Profile</button>
-<button class="btn-pink" onclick="tryLive()">🔴 Go Live</button>
-<button class="btn-grey" onclick="signOut()">Sign Out</button>
+<div id="mainApp" style="display:none">
+<div class="p-4 flex justify-between"><b class="text-2xl flex items-center gap-2"><img src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:32px;height:32px;border-radius:8px;object-fit:cover">VIBEZZY<span class="green">.</span></b><div><span onclick="showTab('search')">🔍</span> 🔔 <span onclick="showTab('dm')">💬</span></div></div>
+
+<div id="tab-home" class="tab active">
+<div class="flex gap-3 px-4 overflow-auto"><div class="text-center"><div class="w-14 h-14 rounded-full border-2 border-[#00FF88] flex items-center justify-center text-2xl cursor-pointer" onclick="document.getElementById('statusFile').click()">+</div><p class="text-xs">My Status</p></div>
+<div class="text-center"><div class="w-14 h-14 rounded-full border-2 border-[#00FF88] bg-gray-700 flex items-center justify-center">🎵</div><p class="text-xs">@alexvibez</p></div></div>
+<input type="file" id="statusFile" accept="image/*,video/*" hidden>
+<h2 class="px-4 font-bold mt-2">Rooms - All 0 Members</h2>
+<div id="rooms" class="p-4 grid grid-cols-2 gap-3"></div>
+<div class="mx-4 card p-4"><h3 class="font-bold">🔍 Find People</h3>
+<input id="searchUser" placeholder="Search by username..." class="w-full bg-black p-3 rounded-xl mt-2" oninput="searchUsers(this.value)">
+<div id="searchResults" class="mt-2 text-sm"></div>
+<h4 class="font-bold mt-3">Suggestions to Follow</h4>
+<div id="suggestions" class="mt-2 text-sm space-y-2"></div>
+<h4 class="font-bold mt-3">Add by Username</h4>
+<div class="flex gap-2 mt-1"><input id="addUserInput" placeholder="@username" class="flex-1 bg-black p-2 rounded-xl"><button class="bg-[#00FF88] text-black px-3 rounded-xl font-bold" onclick="addByUsername()">Add</button></div>
 </div>
+<div class="m-4 card p-4"><h3 class="font-bold">Create Post</h3>
+<textarea id="caption" placeholder="What's your vibe?" class="w-full bg-black p-3 rounded-xl"></textarea>
+<label class="block bg-[#222] p-3 rounded-xl text-center mt-2 cursor-pointer">📷 Choose from Gallery<input type="file" id="postMedia" accept="image/*,video/*" hidden onchange="previewMedia(this)"></label>
+<img id="mediaPreview" style="display:none;width:100%;border-radius:12px;margin-top:10px"><video id="videoPreview" controls style="display:none;width:100%;border-radius:12px;margin-top:10px"></video>
+<button class="btn mt-3" onclick="postVibe()">Post Vibe</button></div>
+<div id="feed" class="p-4 space-y-3"></div>
 </div>
 
-<!-- FEED -->
-<div id="page-feed">
-<div class="card">
-<textarea id="postText" placeholder="What's your vibe today?"></textarea>
-<input id="postImg" placeholder="Image URL (optional)">
-<button class="btn-pink" onclick="addPost()">Post Vibe</button>
+<div id="tab-live" class="tab p-4"><div class="card p-4">
+<h3 class="font-bold">🎙️ LIVE - PARTY TURNER <span class="bg-red-500 text-xs px-2 py-1 rounded">LIVE</span></h3>
+<p class="text-sm text-gray-400">0 listening • 0 members</p>
+<p class="mt-2">Host: @alexvibez 🎤 <span class="green">● speaking</span></p>
+<div id="liveChat" class="bg-black p-3 rounded-xl mt-3 text-sm"><p><b>@alexvibez:</b> Welcome! 🔥</p></div>
+<div class="flex gap-2 mt-2"><input id="chatMsg" placeholder="Room message..." class="flex-1 bg-black p-2 rounded-xl"><button class="bg-[#00FF88] text-black px-3 rounded-xl font-bold" onclick="sendChat('liveChat','chatMsg')">Send</button></div>
+<h4 class="font-bold mt-4">Send AMI Gift - Min 5 AMI</h4><p id="giftMsg" class="text-sm green h-5"></p>
+<div class="grid grid-cols-4 gap-2 mt-2">
+<div class="gift" onclick="sendGift('Hibiscus',5)">🌺<br>Hibiscus<br>5</div>
+<div class="gift" onclick="sendGift('Rose',10)">🌹<br>Rose<br>10</div>
+<div class="gift" onclick="sendGift('Cupcake',15)">🧁<br>Cupcake<br>15</div>
+<div class="gift" onclick="sendGift('Ice Cream',20)">🍦<br>Ice Cream<br>20</div>
+<div class="gift" onclick="sendGift('Star',30)">⭐<br>Star<br>30</div>
+<div class="gift" onclick="sendGift('Mic',50)">🎤<br>Mic<br>50</div>
+<div class="gift" onclick="sendGift('Fire',100)">🔥<br>Fire<br>100</div>
+<div class="gift" onclick="sendGift('Crown',200)">👑<br>Crown<br>200</div>
 </div>
-<div id="feedList"></div>
-<div class="card"><h3>Friends Suggestions</h3><div id="suggestList"></div></div>
-</div>
-
-<!-- ROOMS -->
-<div id="page-rooms" class="hidden">
-<h3>Rooms</h3>
-<div class="room-grid">
-<div class="room" onclick="openRoom('MUSIC SPLASH')">🎵 MUSIC SPLASH<small>Music vibes</small></div>
-<div class="room" onclick="openRoom('MOVIE HOUSE')">🎬 MOVIE HOUSE<small>Movies & series</small></div>
-<div class="room" onclick="openRoom('GAME ZONE')">🎮 GAME ZONE<small>Gaming</small></div>
-<div class="room" onclick="openRoom('SPORT EMPIRE')">⚽ SPORT EMPIRE<small>Sports</small></div>
-<div class="room" onclick="openRoom('LIFESTYLE')">✨ LIFESTYLE<small>Life & style</small></div>
-</div>
-<div class="card"><b id="currentRoom">Room: All</b><div id="roomPosts"></div>
-<input id="roomInput" placeholder="Chat in this room..."><button class="btn-blue" onclick="roomChat()">Send in Room</button></div>
-</div>
-
-<!-- SEARCH -->
-<div id="page-search" class="hidden">
-<h3>Search by Username</h3>
-<input id="searchInput" placeholder="Search @username" oninput="doSearch()">
-<div id="searchResults"></div>
-</div>
-
-<!-- PROFILE TIKTOK STYLE -->
-<div id="page-profile" class="hidden">
-<div class="card profile-top">
-<div class="avatar" id="profAvatar">M</div>
-<h2 id="profName">Michael Aliu</h2>
-<p id="profUser">@michael_aliu</p>
-<div class="stats">
-<div><b id="statFollowing">0</b>Following</div>
-<div><b id="statFollowers">0</b>Followers</div>
-<div><b id="statLikes">0</b>Likes</div>
-</div>
-<p id="profBio">Living my vibe ✨ | Vibezzy creator</p>
-<button class="btn-pink" onclick="editBio()">Edit Profile</button>
-<button class="btn-grey" onclick="showPage('wallet')">Share Profile</button>
-<div class="tabs" style="justify-content:center"><button class="btn-pink">Videos</button><button class="btn-grey">Liked</button></div>
-<div class="grid3"><div>🎬 1.2k</div><div>🎵 800</div><div>✨ 2k</div><div>⚽ 500</div><div>🎮 300</div><div>🎬 900</div></div>
-</div>
-</div>
-
-<!-- WALLET -->
-<div id="page-wallet" class="hidden">
-<div class="card"><h3>Wallet</h3><p>Balance: <b id="walletCoins">100</b> coins</p>
-<label>Country</label><select id="countrySel" onchange="updatePrice()"><option value="NG">Nigeria</option><option value="US">USA</option><option value="GB">UK</option><option value="GH">Ghana</option><option value="KE">Kenya</option><option value="ZA">South Africa</option><option value="CA">Canada</option></select>
-<label>Currency</label><select id="currSel" onchange="updatePrice()"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option><option>KES</option><option>GHS</option></select>
-<div class="card"><b>100 coins = <span id="priceLabel">₦500 NGN</span></b><br><br>
-<button class="btn-pink" onclick="payPaystack()">Pay with Paystack - Card / Bank Transfer</button><br><br>
-<button class="btn-grey" onclick="alert('Flutterwave demo - connect later')">Flutterwave (Demo)</button>
+<p class="text-xs text-gray-400 mt-2">Need 50 followers to host live. You have <span id="myFollowers">0</span> followers.</p>
+<button class="btn mt-2" onclick="tryGoLive()">Go Live</button>
 </div></div>
+
+<div id="tab-dm" class="tab p-4">
+<div class="card p-4"><h3 class="font-bold">💬 Direct Messages</h3><div class="mt-2 text-sm"><p onclick="openDM('alexvibez')">🎵 @alexvibez - Hey! 🔥</p><p onclick="openDM('vibequeen')" class="mt-2">✨ @vibequeen - New song?</p></div>
+<div id="dmBox" class="bg-black p-3 rounded-xl mt-3 text-sm"><p class="text-gray-400">Tap a chat to open</p></div>
+<div class="flex gap-2 mt-2"><input id="dmMsg" placeholder="Direct message..." class="flex-1 bg-black p-2 rounded-xl"><button class="bg-[#00FF88] text-black px-3 rounded-xl font-bold" onclick="sendChat('dmBox','dmMsg')">Send</button></div></div>
+<div class="card p-4 mt-3"><h3 class="font-bold">👥 Group Messages</h3>
+<input placeholder="Group name" class="w-full bg-black p-2 rounded-xl mt-2"><input placeholder="Description" class="w-full bg-black p-2 rounded-xl mt-2">
+<label class="block bg-[#222] p-2 rounded-xl text-center mt-2 cursor-pointer">📷 Group Photo<input type="file" accept="image/*" hidden></label>
+<select class="w-full bg-black p-2 rounded-xl mt-2"><option>Public</option><option>Private</option><option>Secret</option></select>
+<button class="btn mt-2" onclick="alert('Group created! Max 500 members')">Create Group</button>
+<div class="bg-black p-3 rounded-xl mt-3 text-sm"><p><b>Party Crew:</b> Who's coming? 🎉</p></div>
+<div class="flex gap-2 mt-2"><input id="groupMsg" placeholder="Group message..." class="flex-1 bg-black p-2 rounded-xl"><button class="bg-[#00FF88] text-black px-3 rounded-xl font-bold" onclick="alert('Group message sent')">Send</button></div>
+</div>
 </div>
 
-<!-- LIVE -->
-<div id="page-live" class="hidden">
-<div class="live-box"><h2>🔴 LIVE</h2><p>Viewers: <b id="viewers">128</b> • Host: <span id="liveHost">@michael_aliu</span></p><p id="liveChatBox">Chat: Welcome to live! 🔥<br></p>
-<input id="liveMsg" placeholder="Say something..."><button class="btn-pink" onclick="sendLiveChat()">Send</button>
-<h3>Send Gift</h3><div class="gift-row" id="giftList"></div>
-</div>
+<div id="tab-search" class="tab p-4"><div class="card p-4"><h3 class="font-bold">Search Users</h3><input placeholder="Search @username" class="w-full bg-black p-3 rounded-xl mt-2" oninput="searchUsers(this.value)"><div id="searchResults2" class="mt-2 text-sm"></div></div></div>
+
+<div id="tab-profile" class="tab">
+<div class="text-center p-4"><img src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:96px;height:96px;border-radius:9999px;margin:0 auto;object-fit:cover">
+<b class="text-xl" id="profileName">@vibezzzy ✅</b><p class="text-gray-400 text-sm">Creating vibes, Tech, Music</p>
+<div class="flex justify-center gap-6 mt-2"><div><b>0</b><br><span class="text-xs text-gray-400">Followers</span></div><div><b>0</b><br><span class="text-xs text-gray-400">Following</span></div><div><b>0</b><br><span class="text-xs text-gray-400">Likes</span></div></div>
+<div class="flex gap-2 mt-3"><button class="btn">Edit Profile</button><button class="btn" style="background:#222;color:#fff">Share</button></div>
+<p class="text-sm mt-2">Reach 5000 followers to start earning</p></div>
+<div class="grid grid-cols-3 gap-1 px-1"><div class="bg-[#1A1A1A] h-32 flex items-center justify-center">🎬 30s</div><div class="bg-[#1A1A1A] h-32 flex items-center justify-center">🎬 30s</div><div class="bg-[#1A1A1A] h-32 flex items-center justify-center">🎬 30s</div><div class="bg-[#1A1A1A] h-32 flex items-center justify-center">🎬 30s</div><div class="bg-[#1A1A1A] h-32 flex items-center justify-center">🎬 30s</div><div class="bg-[#1A1A1A] h-32 flex items-center justify-center">➕</div></div>
 </div>
 
-</div>
-</div>
+<div id="tab-wallet" class="tab p-4"><div class="card p-4"><h3 class="font-bold">🪙 Coin Shop - AMI</h3><p class="text-2xl green"><span id="balance">1241</span> AMI</p>
+<select id="payCountry" class="w-full bg-black p-3 rounded-xl mt-2"><option value="NGN">🇳🇬 Nigeria - Naira (NGN)</option><option value="USD">🌍 Rest of World - Dollar (USD)</option><option value="GHS">🇬🇭 Ghana - Cedi (GHS)</option><option value="KES">🇰🇪 Kenya - Shilling (KES)</option><option value="ZAR">🇿🇦 South Africa - Rand (ZAR)</option></select>
+<p class="text-sm text-gray-400 mt-2">Minimum Top Up: 100 AMI = ₦500 NGN</p>
+<button class="btn mt-2" onclick="payWithPaystack(100,500)">Buy 100 AMI - ₦500</button>
+<button class="btn mt-2" onclick="payWithPaystack(500,2500)">Buy 500 AMI - ₦2,500</button>
+<button class="btn mt-2" onclick="payWithPaystack(1000,5000)">Buy 1000 AMI - ₦5,000</button>
+<button class="btn mt-2" onclick="payWithPaystack(5000,25000)">Buy 5000 AMI - ₦25,000</button>
+<p class="text-xs mt-2">Wallet ID: VBZ-AIM-8842-1241 • Paystack: Card, Opay, Transfer, USSD</p></div></div>
+
+<div class="nav"><span onclick="showTab('home')">🏠</span><span onclick="showTab('search')">🔍</span><span onclick="showTab('home')" class="green text-2xl">+</span><span onclick="showTab('live')">🎙️</span><span onclick="showTab('dm')">💬</span><span onclick="showTab('profile')">👤</span><span onclick="showTab('wallet')">💰</span></div>
 </div>
 
 <script>
-const PAYSTACK_KEY = "pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a";
-let isSignup=false, currentUser=null, coins=100, followers=0, following=0, likes=0;
-let users=[{name:"Michael Aliu",user:"michael_aliu",email:"michael@test.com",pass:"123456"},{name:"Ada Love",user:"ada_love",email:"ada@test.com",pass:"123456"},{name:"Tunde Vibe",user:"tunde_vibe",email:"tunde@test.com",pass:"123456"},{name:"Zara Star",user:"zara_star",email:"zara@test.com",pass:"123456"}];
-let posts=[{user:"@ada_love",text:"New vibe just dropped! 🔥",likes:12,comments:["Love this!"]},{user:"@tunde_vibe",text:"Who is watching football today? ⚽",likes:8,comments:[]}];
-const gifts=[{e:"🌹",n:"Rose",c:5},{e:"🍦",n:"Vanilla",c:5},{e:"🧁",n:"Cupcake",c:10},{e:"🍦",n:"Ice Cream",c:20},{e:"🧸",n:"Teddy",c:30},{e:"🌸",n:"Cherry Blossom",c:5},{e:"🌷",n:"Tulip",c:5},{e:"🌻",n:"Sunflower",c:5},{e:"🌺",n:"Hibiscus",c:5},{e:"💐",n:"Bouquet",c:5}];
-function togglePass(){let p=document.getElementById("suPass");p.type=p.type==="password"?"text":"password";}
-function switchAuth(){isSignup=!isSignup;document.getElementById("signupExtra").classList.toggle("hidden",!isSignup);document.getElementById("authTitle").innerText=isSignup?"Sign Up for Vibezzy":"Sign In to Vibezzy";document.getElementById("switchLink").innerText=isSignup?"Already have account? Sign In":"Don't have account? Sign Up";}
-function doAuth(){
-let email=document.getElementById("suEmail").value.trim().toLowerCase();
-let pass=document.getElementById("suPass").value;
-if(!email||!pass){alert("Fill Email/Username and Password");return;}
-if(isSignup){
-let name=document.getElementById("suName").value.trim();let user=document.getElementById("suUser").value.trim().toLowerCase().replace("@","");
-if(!name||!user){alert("Username is required");return;}
-if(users.find(u=>u.user===user)){alert("Username already taken, choose another");return;}
-let nu={name,user,email,pass};users.push(nu);currentUser=nu;alert("Sign Up successful! Welcome "+name);
-}else{
-let found=users.find(u=>u.email===email||u.user===email);
-if(!found||found.pass!==pass){alert("Wrong Email/Username or Password");return;}
-currentUser=found;
+let balance=1241, myFollowers=0, currentUser='@vibezzzy';
+let allUsers=['@alexvibez','@vibequeen','@djfortune','@naijavibes','@partylover','@musicman','@gbeduqueen'];
+function togglePass(id){let el=document.getElementById(id);el.type=el.type==='password'?'text':'password';}
+function showAuth(t){document.getElementById('signupBox').style.display=t==='signup'?'block':'none';document.getElementById('signinBox').style.display=t==='signin'?'block':'none';}
+function doSignup(){let e=document.getElementById('suEmail').value,u=document.getElementById('suUser').value,p=document.getElementById('suPass').value;if(!e||!u||!p){alert('Fill Email, Username and Password');return;}currentUser='@'+u;document.getElementById('profileName').innerText=currentUser+' ✅';enterApp();}
+function doSignin(){let u=document.getElementById('siUser').value,p=document.getElementById('siPass').value;if(!u||!p){alert('Fill Email/Username and Password');return;}currentUser=u.includes('@')?u:'@'+u;document.getElementById('profileName').innerText=currentUser+' ✅';enterApp();}
+function enterApp(){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';}
+function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');}
+const rooms=[{name:'FOOTBALL',emoji:'⚽'},{name:'MUSIC',emoji:'🎵'},{name:'GAME',emoji:'🎮'},{name:'PARTY TURNER',emoji:'🎉'},{name:'LIFESTYLE',emoji:'✨'},{name:'HEALTH TALK',emoji:'💚'},{name:'FASHION HUB',emoji:'👗'}];
+document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="card p-4" onclick="showTab('live')"><div class="text-3xl">${r.emoji}</div><b>${r.name}</b><p class="text-sm green">0 members • 0 online</p><p class="text-xs text-gray-400">New room - be the first!</p></div>`).join('');
+function renderSuggestions(){document.getElementById('suggestions').innerHTML=allUsers.map(u=>`<div class="flex justify-between"><span>${u}</span><button class="bg-[#00FF88] text-black px-2 rounded-lg text-xs font-bold" onclick="followUser('${u}')">Follow</button></div>`).join('');}
+renderSuggestions();
+function searchUsers(q){let res=allUsers.filter(u=>u.toLowerCase().includes(q.toLowerCase()));let html=res.length?res.map(u=>`<div class="flex justify-between mt-1"><span>${u}</span><button class="bg-[#00FF88] text-black px-2 rounded-lg text-xs font-bold" onclick="followUser('${u}')">Follow</button></div>`).join(''):'No users found';document.getElementById('searchResults').innerHTML=html;let el2=document.getElementById('searchResults2');if(el2)el2.innerHTML=html;}
+function followUser(u){alert('You followed '+u);myFollowers++;document.getElementById('myFollowers').innerText=myFollowers;}
+function addByUsername(){let u=document.getElementById('addUserInput').value;if(!u){alert('Type username');return;}alert('Request sent to '+u);allUsers.push(u.startsWith('@')?u:'@'+u);renderSuggestions();}
+let postMediaData='';
+function previewMedia(input){const f=input.files[0];if(!f)return;const r=new FileReader();r.onload=function(e){postMediaData=e.target.result;if(f.type.startsWith('video/')){document.getElementById('videoPreview').src=e.target.result;document.getElementById('videoPreview').style.display='block';}else{document.getElementById('mediaPreview').src=e.target.result;document.getElementById('mediaPreview').style.display='block';}};r.readAsDataURL(f);}
+function postVibe(){const cap=document.getElementById('caption').value||'New vibe 🔥';const isV=postMediaData.startsWith('data:video');const m=isV?`<video src="${postMediaData}" controls style="width:100%;border-radius:12px"></video>`:(postMediaData?`<img src="${postMediaData}" style="width:100%;border-radius:12px">`:'');document.getElementById('feed').innerHTML=`<div class="card p-4"><b>${currentUser} ✅</b><p>${cap}</p>${m}<p class="text-sm mt-2">❤️ Like 💬 Comment 👁️ 0 views</p></div>`+document.getElementById('feed').innerHTML;alert('Posted!');}
+function sendGift(name,cost){if(balance<cost){alert('Not enough AMI. Top up.');return;}balance-=cost;document.getElementById('balance').innerText=balance;document.getElementById('giftMsg').innerText='You sent '+name+'! -'+cost+' AMI';document.getElementById('liveChat').innerHTML+=`<p><b>You:</b> sent ${name} 🎁</p>`;}
+function sendChat(boxId,inputId){const m=document.getElementById(inputId).value;if(!m)return;document.getElementById(boxId).innerHTML+=`<p><b>You:</b> ${m}</p>`;document.getElementById(inputId).value='';}
+function openDM(u){document.getElementById('dmBox').innerHTML=`<p><b>${u}:</b> Hey! Welcome to Vibezzy 🔥</p>`;}
+function tryGoLive(){if(myFollowers<50){alert('Need 50 followers to go live. You have '+myFollowers);return;}alert('You are LIVE! 🎙️');}
+function payWithPaystack(amiAmount,nairaAmount){
+  let currency=document.getElementById('payCountry').value;
+  let amountInCurrency=nairaAmount;
+  if(currency==='USD') amountInCurrency=nairaAmount/1500;
+  if(currency==='GHS') amountInCurrency=(nairaAmount/1500)*15;
+  if(currency==='KES') amountInCurrency=(nairaAmount/1500)*130;
+  if(currency==='ZAR') amountInCurrency=(nairaAmount/1500)*18;
+  let handler=PaystackPop.setup({
+    key:'pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a',
+    email:'user@vibezzy.com',
+    amount:Math.round(amountInCurrency*100),
+    currency:currency,
+    ref:'VBZ-'+Math.floor(Math.random()*1000000000),
+    callback:function(response){balance+=amiAmount;document.getElementById('balance').innerText=balance;alert('Payment successful! +'+amiAmount+' AMI. Ref: '+response.reference);},
+    onClose:function(){alert('Payment cancelled');}
+  });
+  handler.openIframe();
 }
-document.getElementById("page-auth").classList.add("hidden");document.getElementById("page-main").classList.remove("hidden");
-document.getElementById("helloUser").innerText="Hello "+currentUser.name+", you are signed in.";
-document.getElementById("helloSub").innerText="@"+currentUser.user+" • "+followers+" followers";
-document.getElementById("profName").innerText=currentUser.name;document.getElementById("profUser").innerText="@"+currentUser.user;document.getElementById("profAvatar").innerText=currentUser.name[0];document.getElementById("liveHost").innerText="@"+currentUser.user;
-renderFeed();renderSuggest();renderGifts();showPage('feed');
-}
-function signOut(){location.reload();}
-function showPage(p){['feed','rooms','search','profile','wallet','live'].forEach(x=>{let el=document.getElementById("page-"+x);if(el)el.classList.add("hidden");});document.getElementById("page-"+p).classList.remove("hidden");}
-function renderFeed(){let h="";posts.forEach((po,i)=>{h+=`<div class="card"><b>${po.user}</b><p>${po.text}</p><div class="actions"><span onclick="likePost(${i})">❤️ ${po.likes}</span><span onclick="commentPost(${i})">💬 ${po.comments.length} Comment</span><span onclick="followUser()">➕ Follow</span></div><div>${po.comments.map(c=>"<p>💬 "+c+"</p>").join("")}</div></div>`});document.getElementById("feedList").innerHTML=h;}
-function addPost(){let t=document.getElementById("postText").value;if(!t)return;posts.unshift({user:"@"+currentUser.user,text:t,likes:0,comments:[]});document.getElementById("postText").value="";renderFeed();}
-function likePost(i){posts[i].likes++;likes++;document.getElementById("statLikes").innerText=likes;renderFeed();}
-function commentPost(i){let c=prompt("Write comment");if(c){posts[i].comments.push(c);renderFeed();}}
-function followUser(){followers++;following++;document.getElementById("followerCount").innerText=followers;document.getElementById("statFollowers").innerText=followers;document.getElementById("statFollowing").innerText=following;alert("You followed! Followers: "+followers);}
-function renderSuggest(){let h="";users.filter(u=>!currentUser||u.user!==currentUser.user).forEach(u=>{h+=`<div class="user-row"><span><b>${u.name}</b><br>@${u.user}</span><button class="btn-pink" onclick="followUser()">Follow</button></div>`});document.getElementById("suggestList").innerHTML=h;}
-function doSearch(){let q=document.getElementById("searchInput").value.toLowerCase();let res=users.filter(u=>u.user.includes(q)||u.name.toLowerCase().includes(q));document.getElementById("searchResults").innerHTML=res.map(u=>`<div class="user-row"><span><b>${u.name}</b><br>@${u.user}</span><button class="btn-pink" onclick="followUser()">Follow</button></div>`).join("")||"<p>No user found</p>";}
-function openRoom(r){document.getElementById("currentRoom").innerText="Room: "+r;document.getElementById("roomPosts").innerHTML="<p>Welcome to "+r+" 🎉</p>";showPage('rooms');}
-function roomChat(){let v=document.getElementById("roomInput").value;if(!v)return;document.getElementById("roomPosts").innerHTML+="<p><b>@"+currentUser.user+":</b> "+v+"</p>";document.getElementById("roomInput").value="";}
-function editBio(){let b=prompt("New bio",document.getElementById("profBio").innerText);if(b)document.getElementById("profBio").innerText=b;}
-function tryLive(){if(followers<50){alert("You need "+(50-followers)+" more followers to go live. You have "+followers+"/50");return;}showPage('live');}
-function renderGifts(){document.getElementById("giftList").innerHTML=gifts.map((g,i)=>`<div class="gift" onclick="sendGift(${i})">${g.e}<br>${g.n}<br>${g.c} coins</div>`).join("");}
-function sendGift(i){let g=gifts[i];if(coins<g.c){alert("Not enough coins. Buy coins in Wallet");showPage('wallet');return;}coins-=g.c;updateCoins();document.getElementById("liveChatBox").innerHTML+=`<br>🎁 @${currentUser.user} sent ${g.e} ${g.n} (${g.c} coins) - flying!`;alert(g.e+" "+g.n+" sent!");}
-function sendLiveChat(){let v=document.getElementById("liveMsg").value;if(!v)return;document.getElementById("liveChatBox").innerHTML+="<br><b>@"+currentUser.user+":</b> "+v;document.getElementById("liveMsg").value="";}
-function updateCoins(){document.getElementById("coinBal").innerText=coins;document.getElementById("walletCoins").innerText=coins;}
-function updatePrice(){let c=document.getElementById("currSel").value;let rates={NGN:500,USD:0.35,GBP:0.27,EUR:0.30,KES:45,GHS:5.5};let sym={NGN:"₦",USD:"$",GBP:"£",EUR:"€",KES:"KSh ",GHS:"GH₵"};document.getElementById("priceLabel").innerText=sym[c]+rates[c]+" "+c;}
-function payPaystack(){
-let curr=document.getElementById("currSel").value;let amounts={NGN:50000,USD:35,GBP:27,EUR:30,KES:4500,GHS:550};
-let handler=PaystackPop.setup({key:PAYSTACK_KEY,email:currentUser?currentUser.email:"test@vibezzy.com",amount:amounts[curr],currency:curr,ref:"VIBZ_"+Math.floor(Math.random()*1000000),callback:function(res){coins+=100;updateCoins();alert("Payment successful! +100 coins. Ref: "+res.reference);},onClose:function(){alert("Payment closed");}});
-handler.openIframe();
-}
-</script>
-</body>
-</html>
+</script></body></html>
