@@ -7,7 +7,7 @@
 <link rel="icon" href="IMG-20261121-WA6427_3423c5b7.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
-<style>body{background:#000;color:#fff;font-family:sans-serif}.card{background:#1A1A1A;border-radius:16px}.green{color:#00FF88}.btn{background:#00FF88;color:#000;border-radius:12px;padding:10px;font-weight:bold;width:100%}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px}.tab{display:none}.tab.active{display:block}input,select,textarea{outline:none}.sheet{position:fixed;bottom:0;left:0;right:0;background:#1A1A1A;border-radius:20px 20px 0 0;padding:20px;z-index:50;display:none;max-height:85vh;overflow:auto}.ptab{padding:8px;flex:1;text-align:center;font-weight:bold;border-bottom:2px solid #333}.ptab.on{border-color:#00FF88;color:#00FF88}.picWrap{position:relative;width:96px;height:96px;margin:0 auto}.picPlus{position:absolute;bottom:0;right:0;width:32px;height:32px;background:#00FF88;color:#000;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;border:2px solid #000;cursor:pointer}</style>
+<style>body{background:#000;color:#fff;font-family:sans-serif}.card{background:#1A1A1A;border-radius:16px}.green{color:#00FF88}.btn{background:#00FF88;color:#000;border-radius:12px;padding:10px;font-weight:bold;width:100%}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;align-items:center;padding:10px}.tab{display:none}.tab.active{display:block}input,select,textarea{outline:none}.sheet{position:fixed;bottom:0;left:0;right:0;background:#1A1A1A;border-radius:20px 20px 0 0;padding:20px;z-index:50;display:none;max-height:85vh;overflow:auto}.ptab{padding:8px;flex:1;text-align:center;font-weight:bold;border-bottom:2px solid #333}.ptab.on{border-color:#00FF88;color:#00FF88}.picWrap{position:relative;width:96px;height:96px;margin:0 auto}.picPlus{position:absolute;bottom:0;right:0;width:32px;height:32px;background:#00FF88;color:#000;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;border:2px solid #000;cursor:pointer}.navItem{display:flex;flex-direction:column;align-items:center;font-size:10px;line-height:1}.navItem span:first-child{font-size:20px}</style>
 </head><body class="pb-20">
 
 <div id="authScreen" class="p-4">
@@ -34,9 +34,7 @@
 <div id="tab-home" class="tab active">
 <div class="flex gap-3 px-4 overflow-auto"><div class="text-center"><div class="w-14 h-14 rounded-full border-2 border-[#00FF88] flex items-center justify-center text-2xl cursor-pointer" onclick="document.getElementById('statusFile').click()">+</div><p class="text-xs">My Status</p></div></div>
 <input type="file" id="statusFile" accept="image/*,video/*" hidden>
-<h2 class="px-4 font-bold mt-2">Rooms</h2>
-<div id="rooms" class="p-4 grid grid-cols-2 gap-3"></div>
-<div class="mx-4 card p-4"><h3 class="font-bold">🔍 Find People</h3>
+<div class="mx-4 card p-4 mt-3"><h3 class="font-bold">🔍 Find People</h3>
 <input id="searchUser" placeholder="Search by username..." class="w-full bg-black p-3 rounded-xl mt-2" oninput="searchUsers(this.value)">
 <div id="searchResults" class="mt-2 text-sm"></div>
 <h4 class="font-bold mt-3">Add by Username</h4>
@@ -52,14 +50,18 @@
 </div>
 
 <div id="tab-live" class="tab p-4"><div class="card p-4">
-<h3 class="font-bold">🎙️ LIVE</h3>
+<h3 class="font-bold">🎙️ LIVE / SPACE ROOMS</h3>
 <p class="text-sm text-gray-400" id="liveLockText">You need 10 followers to go live.</p>
 <p class="mt-2">Host: <span id="liveHost">You</span> • Followers: <span id="liveFollowers">0</span> / 10</p>
 <div id="liveChat" class="bg-black p-3 rounded-xl mt-3 text-sm"><p class="text-gray-400">No messages yet.</p></div>
 <div class="flex gap-2 mt-2"><input id="chatMsg" placeholder="Room message..." class="flex-1 bg-black p-2 rounded-xl"><button class="bg-[#00FF88] text-black px-3 rounded-xl font-bold" onclick="sendChat('liveChat','chatMsg')">Send</button></div>
 <button class="btn mt-3" onclick="startLive()">Go Live</button>
 <p id="liveStatus" class="text-sm green mt-2"></p>
-</div></div>
+</div>
+<h2 class="font-bold mt-4">Space Rooms</h2>
+<p class="text-xs text-gray-400">Tap a room to join</p>
+<div id="rooms" class="grid grid-cols-2 gap-3 mt-2"></div>
+</div>
 
 <div id="tab-dm" class="tab p-4">
 <div class="card p-4"><h3 class="font-bold">💬 Direct Messages</h3>
@@ -93,7 +95,7 @@
 <div class="card p-4"><h3 class="font-bold">⚙️ Settings</h3>
 <p class="text-sm text-gray-400">Your account controls</p>
 <div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🔗 Profile Link</h4><p class="text-xs text-gray-400 mt-1">Hidden on your profile. Only you see it here.</p><p class="text-sm green break-all mt-1" id="settingsLink"></p><button class="btn mt-2" onclick="shareProfile()">Copy / Share Link</button></div>
-<div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🎙️ Live Session</h4><p class="text-sm mt-1" id="settingsLive">You need 10 followers to go live.</p><p class="text-xs text-gray-400">Current followers: <span id="settingsFollowers">0</span> / 10</p><button class="btn mt-2" onclick="showTab('live')">Go to Live</button></div>
+<div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🎙️ Live Session</h4><p class="text-sm mt-1" id="settingsLive">You need 10 followers to go live.</p><p class="text-xs text-gray-400">Current followers: <span id="settingsFollowers">0</span> / 10</p><button class="btn mt-2" onclick="showTab('live')">Go to Live / Rooms</button></div>
 <div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🖼️ Profile Photo</h4><p class="text-sm mt-1" id="settingsPic">You can change your photo once every 30 days.</p><button class="btn mt-2" style="background:#222;color:#fff" onclick="tryChangePic()">Change Photo</button></div>
 <div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">👤 Account</h4><p class="text-sm mt-1">Username: <span id="settingsUser">@vibezzzy</span></p><p class="text-sm">Bio: <span id="settingsBio">Creating vibes</span></p><button class="btn mt-2" style="background:#222;color:#fff" onclick="openEditProfile()">Edit Profile</button></div>
 </div>
@@ -107,13 +109,18 @@
 <button class="btn mt-2" onclick="payWithPaystack(1000,5000)">Buy 1000 AMI - ₦5,000</button>
 <p class="text-xs mt-2 text-gray-400">Paystack: Card, Opay, Transfer, USSD. Only real payments add AMI.</p></div></div>
 
-<div class="nav"><span onclick="showTab('home')">🏠</span><span onclick="showTab('search')">🔍</span><span onclick="openPlusMenu()" class="green text-3xl font-bold">+</span><span onclick="showTab('live')">🎙️</span><span onclick="showTab('dm')">💬</span><span onclick="showTab('profile')">👤</span><span onclick="showTab('wallet')">💰</span></div>
+<div class="nav">
+<div class="navItem" onclick="showTab('home')"><span>🏠</span>Home</div>
+<div class="navItem" onclick="openPlusMenu()"><span class="green" style="font-size:32px;line-height:1">+</span>Add</div>
+<div class="navItem" onclick="showTab('profile')"><span>👤</span>Profile</div>
+</div>
 </div>
 
 <div id="plusSheet" class="sheet">
 <h3 class="font-bold text-center">What do you want to do?</h3>
 <button class="btn mt-3" onclick="choosePost()">📸 Create Post</button>
-<button class="btn mt-2" style="background:#222;color:#fff" onclick="chooseLive()">🎙️ Start Live</button>
+<button class="btn mt-2" style="background:#222;color:#fff" onclick="chooseLive()">🎙️ Start Live / Space Rooms</button>
+<button class="btn mt-2" style="background:#222;color:#fff" onclick="chooseWallet()">🪙 Coin Shop - Buy AMI</button>
 <button class="btn mt-2" style="background:#000;color:#888;border:1px solid #333" onclick="closePlus()">Cancel</button>
 </div>
 
@@ -155,7 +162,8 @@ function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.r
 function openPlusMenu(){document.getElementById('plusSheet').style.display='block';}
 function closePlus(){document.getElementById('plusSheet').style.display='none';}
 function choosePost(){closePlus();showTab('home');setTimeout(()=>{let box=document.getElementById('createPostBox');box.scrollIntoView({behavior:'smooth'});document.getElementById('caption').focus();},100);}
-function chooseLive(){closePlus();if(myFollowers<10){alert('You need 10 followers to go live. You have '+myFollowers+'.');showTab('settings');return;}showTab('live');document.getElementById('liveStatus').innerText='Tap Go Live to start your live room.';}
+function chooseLive(){closePlus();showTab('live');document.getElementById('liveStatus').innerText='Rooms below. Tap Go Live if you have 10 followers.';}
+function chooseWallet(){closePlus();showTab('wallet');}
 function startLive(){if(myFollowers<10){alert('Live locked. Need 10 followers. You have '+myFollowers+'.');showTab('settings');return;}document.getElementById('liveStatus').innerText='🔴 You are LIVE now as '+currentUser;alert('You are LIVE!');}
 function switchProfileTab(which){document.getElementById('profileGrid').style.display=which==='posts'?'grid':'none';document.getElementById('likedGrid').style.display=which==='liked'?'grid':'none';document.getElementById('tabBtnPosts').classList.toggle('on',which==='posts');document.getElementById('tabBtnLiked').classList.toggle('on',which==='liked');}
 function openEditProfile(){document.getElementById('editName').value=currentUser.replace('@','');document.getElementById('editBio').value=profileBioText;document.getElementById('editPicPreview').src=profilePicData;updatePicInfo();document.getElementById('editSheet').style.display='block';}
