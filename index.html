@@ -106,5 +106,9 @@ setTimeout(function(){
   if(btn) btn.click();
 }, 150);
 }
-renderAll();
+document.addEventListener('click', function(e){
+  const btn = e.target.closest('[data-tab]');
+  if(btn) localStorage.setItem('vibezzy_last_tab', btn.getAttribute('data-tab'));
+});
+  renderAll();
 </script></body></html>
