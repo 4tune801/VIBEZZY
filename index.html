@@ -7,16 +7,16 @@
 <link rel="icon" href="IMG-20261121-WA6427_3423c5b7.jpg">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://js.paystack.co/v1/inline.js"></script>
-<style>body{background:#000;color:#fff;font-family:sans-serif}.card{background:#1A1A1A;border-radius:16px}.green{color:#00FF88}.btn{background:#00FF88;color:#000;border-radius:12px;padding:10px;font-weight:bold;width:100%}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px}.tab{display:none}.tab.active{display:block}input,select,textarea{outline:none}.sheet{position:fixed;bottom:0;left:0;right:0;background:#1A1A1A;border-radius:20px 20px 0 0;padding:20px;z-index:50;display:none;max-height:85vh;overflow:auto}.ptab{padding:8px;flex:1;text-align:center;font-weight:bold;border-bottom:2px solid #333}.ptab.on{border-color:#00FF88;color:#00FF88}</style>
+<style>body{background:#000;color:#fff;font-family:sans-serif}.card{background:#1A1A1A;border-radius:16px}.green{color:#00FF88}.btn{background:#00FF88;color:#000;border-radius:12px;padding:10px;font-weight:bold;width:100%}.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:12px}.tab{display:none}.tab.active{display:block}input,select,textarea{outline:none}.sheet{position:fixed;bottom:0;left:0;right:0;background:#1A1A1A;border-radius:20px 20px 0 0;padding:20px;z-index:50;display:none;max-height:85vh;overflow:auto}.ptab{padding:8px;flex:1;text-align:center;font-weight:bold;border-bottom:2px solid #333}.ptab.on{border-color:#00FF88;color:#00FF88}.picWrap{position:relative;width:96px;height:96px;margin:0 auto}.picPlus{position:absolute;bottom:0;right:0;width:32px;height:32px;background:#00FF88;color:#000;border-radius:9999px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:20px;border:2px solid #000;cursor:pointer}</style>
 </head><body class="pb-20">
 
 <div id="authScreen" class="p-4">
-<div class="text-center py-6"><img id="authLogo" src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:110px;height:110px;border-radius:24px;margin:0 auto;display:block;object-fit:cover"><b class="text-3xl">VIBEZZY<span class="green">.</span></b><p class="text-gray-400">Your vibe. Your people. Your AIM.</p></div>
+<div class="text-center py-6"><img src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:110px;height:110px;border-radius:24px;margin:0 auto;display:block;object-fit:cover"><b class="text-3xl">VIBEZZY<span class="green">.</span></b><p class="text-gray-400">Your vibe. Your people. Your AIM.</p></div>
 <div class="flex gap-2"><button class="btn" onclick="showAuth('signup')">Sign Up</button><button class="btn" style="background:#222;color:#fff" onclick="showAuth('signin')">Sign In</button></div>
 <div id="signupBox" class="card p-4 mt-4">
 <h3 class="font-bold">Create Account</h3>
 <input id="suEmail" type="email" placeholder="Email" class="w-full bg-black p-3 rounded-xl mt-2">
-<input id="suUser" placeholder="Username" class="w-full bg-black p-3 rounded-xl mt-2">
+<input id="suUser" placeholder="Username - e.g. michaelaliu01" class="w-full bg-black p-3 rounded-xl mt-2">
 <div class="flex mt-2"><input id="suPass" type="password" placeholder="Password" class="flex-1 bg-black p-3 rounded-l-xl"><button class="bg-[#222] px-3 rounded-r-xl" onclick="togglePass('suPass')">👁️</button></div>
 <button class="btn mt-3" onclick="doSignup()">Sign Up</button>
 </div>
@@ -29,7 +29,7 @@
 </div>
 
 <div id="mainApp" style="display:none">
-<div class="p-4 flex justify-between"><b class="text-2xl flex items-center gap-2"><img src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:32px;height:32px;border-radius:8px;object-fit:cover">VIBEZZY<span class="green">.</span></b><div><span onclick="showTab('search')">🔍</span> <span onclick="showTab('dm')">💬</span></div></div>
+<div class="p-4 flex justify-between"><b class="text-2xl flex items-center gap-2"><img src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:32px;height:32px;border-radius:8px;object-fit:cover">VIBEZZY<span class="green">.</span></b><div><span onclick="showTab('search')">🔍</span> <span onclick="showTab('dm')">💬</span> <span onclick="showTab('settings')">⚙️</span></div></div>
 
 <div id="tab-home" class="tab active">
 <div class="flex gap-3 px-4 overflow-auto"><div class="text-center"><div class="w-14 h-14 rounded-full border-2 border-[#00FF88] flex items-center justify-center text-2xl cursor-pointer" onclick="document.getElementById('statusFile').click()">+</div><p class="text-xs">My Status</p></div></div>
@@ -53,8 +53,8 @@
 
 <div id="tab-live" class="tab p-4"><div class="card p-4">
 <h3 class="font-bold">🎙️ LIVE</h3>
-<p class="text-sm text-gray-400">Create a live room. Real people join when they are online.</p>
-<p class="mt-2">Host: <span id="liveHost">You</span></p>
+<p class="text-sm text-gray-400" id="liveLockText">You need 10 followers to go live.</p>
+<p class="mt-2">Host: <span id="liveHost">You</span> • Followers: <span id="liveFollowers">0</span> / 10</p>
 <div id="liveChat" class="bg-black p-3 rounded-xl mt-3 text-sm"><p class="text-gray-400">No messages yet.</p></div>
 <div class="flex gap-2 mt-2"><input id="chatMsg" placeholder="Room message..." class="flex-1 bg-black p-2 rounded-xl"><button class="bg-[#00FF88] text-black px-3 rounded-xl font-bold" onclick="sendChat('liveChat','chatMsg')">Send</button></div>
 <button class="btn mt-3" onclick="startLive()">Go Live</button>
@@ -75,16 +75,28 @@
 <div id="tab-search" class="tab p-4"><div class="card p-4"><h3 class="font-bold">Search Users</h3><input placeholder="Search @username" class="w-full bg-black p-3 rounded-xl mt-2" oninput="searchUsers(this.value)"><div id="searchResults2" class="mt-2 text-sm"></div></div></div>
 
 <div id="tab-profile" class="tab">
-<div class="text-center p-4"><img id="profilePic" src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:96px;height:96px;border-radius:9999px;margin:0 auto;object-fit:cover">
+<div class="text-center p-4">
+<div class="picWrap"><img id="profilePic" src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:96px;height:96px;border-radius:9999px;object-fit:cover"><div class="picPlus" onclick="tryChangePic()">+</div></div>
+<p class="text-xs text-gray-400 mt-1" id="picChangeInfo">Tap + to change photo</p>
 <b class="text-xl block" id="profileName">@vibezzzy</b>
 <p class="text-gray-400 text-sm" id="profileBio">Creating vibes, Tech, Music</p>
-<p class="text-xs green mt-1" id="profileLinkText"></p>
 <div class="flex justify-center gap-6 mt-2"><div><b id="countFollowers">0</b><br><span class="text-xs text-gray-400">Followers</span></div><div><b id="countFollowing">0</b><br><span class="text-xs text-gray-400">Following</span></div><div><b id="countPosts">0</b><br><span class="text-xs text-gray-400">Posts</span></div></div>
 <div class="flex gap-2 mt-3 px-4"><button class="btn" onclick="openEditProfile()">Edit Profile</button><button class="btn" style="background:#222;color:#fff" onclick="shareProfile()">Share Profile</button></div>
+<button class="btn mt-2 mx-4" style="background:#111;color:#fff;border:1px solid #333;width:calc(100% - 32px)" onclick="showTab('settings')">⚙️ Settings</button>
 </div>
 <div class="flex px-1"><div class="ptab on" id="tabBtnPosts" onclick="switchProfileTab('posts')">Posts</div><div class="ptab" id="tabBtnLiked" onclick="switchProfileTab('liked')">❤️ Liked</div></div>
 <div id="profileGrid" class="grid grid-cols-3 gap-1 px-1 mt-1"><p class="text-sm text-gray-400 text-center col-span-3 py-4">No posts yet. Tap + to post.</p></div>
 <div id="likedGrid" class="grid grid-cols-3 gap-1 px-1 mt-1" style="display:none"><p class="text-sm text-gray-400 text-center col-span-3 py-4">No liked photos yet. Tap ❤️ on any post.</p></div>
+</div>
+
+<div id="tab-settings" class="tab p-4">
+<div class="card p-4"><h3 class="font-bold">⚙️ Settings</h3>
+<p class="text-sm text-gray-400">Your account controls</p>
+<div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🔗 Profile Link</h4><p class="text-xs text-gray-400 mt-1">Hidden on your profile. Only you see it here.</p><p class="text-sm green break-all mt-1" id="settingsLink"></p><button class="btn mt-2" onclick="shareProfile()">Copy / Share Link</button></div>
+<div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🎙️ Live Session</h4><p class="text-sm mt-1" id="settingsLive">You need 10 followers to go live.</p><p class="text-xs text-gray-400">Current followers: <span id="settingsFollowers">0</span> / 10</p><button class="btn mt-2" onclick="showTab('live')">Go to Live</button></div>
+<div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">🖼️ Profile Photo</h4><p class="text-sm mt-1" id="settingsPic">You can change your photo once every 30 days.</p><button class="btn mt-2" style="background:#222;color:#fff" onclick="tryChangePic()">Change Photo</button></div>
+<div class="bg-black p-3 rounded-xl mt-3"><h4 class="font-bold">👤 Account</h4><p class="text-sm mt-1">Username: <span id="settingsUser">@vibezzzy</span></p><p class="text-sm">Bio: <span id="settingsBio">Creating vibes</span></p><button class="btn mt-2" style="background:#222;color:#fff" onclick="openEditProfile()">Edit Profile</button></div>
+</div>
 </div>
 
 <div id="tab-wallet" class="tab p-4"><div class="card p-4"><h3 class="font-bold">🪙 My Wallet - AMI</h3><p class="text-2xl green"><span id="balance">0</span> AMI</p>
@@ -107,90 +119,69 @@
 
 <div id="editSheet" class="sheet">
 <h3 class="font-bold text-center">Edit Profile</h3>
-<img id="editPicPreview" src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:80px;height:80px;border-radius:9999px;margin:10px auto;object-fit:cover;display:block">
-<label class="block bg-[#222] p-3 rounded-xl text-center cursor-pointer">📷 Change Profile Photo<input type="file" id="editPicInput" accept="image/*" hidden onchange="previewEditPic(this)"></label>
-<input id="editName" placeholder="Display Name / Username" class="w-full bg-black p-3 rounded-xl mt-2">
-<input id="editBio" placeholder="Bio - e.g. Creating vibes, Tech, Music" class="w-full bg-black p-3 rounded-xl mt-2">
-<button class="btn mt-3" onclick="saveProfile()">Save Profile</button>
+<img id="editPicPreview" src="IMG-20261121-WA6427_3423c5b7.jpg" style="width:90px;height:90px;border-radius:9999px;margin:10px auto;object-fit:cover;display:block;border:2px solid #00FF88">
+<label class="block bg-[#00FF88] text-black p-3 rounded-xl text-center cursor-pointer font-bold">📷 Tap to Change Profile Photo<input type="file" id="editPicInput" accept="image/*" hidden onchange="previewEditPic(this)"></label>
+<p class="text-xs text-gray-400 mt-1 text-center" id="editPicRule">You can change photo once every 30 days</p>
+<p class="text-sm font-bold mt-3">Username</p>
+<input id="editName" placeholder="e.g. michaelaliu01" class="w-full bg-black p-3 rounded-xl mt-1">
+<p class="text-sm font-bold mt-3">Bio</p>
+<input id="editBio" placeholder="Bio" class="w-full bg-black p-3 rounded-xl mt-1">
+<button class="btn mt-4" onclick="saveProfile()">Save Profile</button>
 <button class="btn mt-2" style="background:#000;color:#888;border:1px solid #333" onclick="closeEdit()">Cancel</button>
 </div>
 
+<input type="file" id="quickPicInput" accept="image/*" hidden onchange="previewQuickPic(this)">
+
 <script>
 let balance=0, myFollowers=0, myFollowing=0, currentUser='@vibezzzy';
-let profileBioText='Creating vibes, Tech, Music';
+let profileBioText=localStorage.getItem('vibezzy_bio')||'Creating vibes, Tech, Music';
 let profilePicData=localStorage.getItem('vibezzy_pic')||'IMG-20261121-WA6427_3423c5b7.jpg';
 let allUsers=[];
 let myPosts=JSON.parse(localStorage.getItem('vibezzy_posts')||'[]');
 let likedPosts=JSON.parse(localStorage.getItem('vibezzy_liked')||'[]');
+function cleanUsername(raw){if(!raw) return '';let u=raw.trim().toLowerCase();u=u.replace(/^@/,'');if(u.includes('@')) u=u.split('@')[0];u=u.replace(/\.com$/,'').replace(/gmail$/,'').replace(/[^a-z0-9_.]/g,'');return u;}
 function getProfileLink(){return 'https://vibezzy.vercel.app/?user='+encodeURIComponent(currentUser);}
-function updateProfileLink(){document.getElementById('profileLinkText').innerText=getProfileLink();}
+function daysSincePicChange(){let d=localStorage.getItem('vibezzy_pic_date');if(!d) return 999;return Math.floor((Date.now()-parseInt(d))/(1000*60*60*24));}
+function updatePicInfo(){let days=daysSincePicChange();let left=30-days;if(days>=30){document.getElementById('picChangeInfo').innerText='Tap + to change photo - you can change now';document.getElementById('settingsPic').innerText='You can change your photo now.';}else{document.getElementById('picChangeInfo').innerText='You can change photo again in '+left+' days';document.getElementById('settingsPic').innerText='You can change photo again in '+left+' days (30 day rule).';}document.getElementById('editPicRule').innerText=days>=30?'You can change photo now':'You can change again in '+(30-days)+' days';}
+function updateLiveLock(){let txt=myFollowers>=10?'✅ You are unlocked! You can go live.':'🔒 You need 10 followers to go live. You have '+myFollowers+' - need '+(10-myFollowers)+' more.';document.getElementById('liveLockText').innerText=txt;document.getElementById('liveFollowers').innerText=myFollowers;document.getElementById('settingsLive').innerText=txt;document.getElementById('settingsFollowers').innerText=myFollowers;}
+function updateSettings(){document.getElementById('settingsLink').innerText=getProfileLink();document.getElementById('settingsUser').innerText=currentUser;document.getElementById('settingsBio').innerText=profileBioText;updatePicInfo();updateLiveLock();}
 function togglePass(id){let el=document.getElementById(id);el.type=el.type==='password'?'text':'password';}
 function showAuth(t){document.getElementById('signupBox').style.display=t==='signup'?'block':'none';document.getElementById('signinBox').style.display=t==='signin'?'block':'none';}
-function doSignup(){let e=document.getElementById('suEmail').value,u=document.getElementById('suUser').value,p=document.getElementById('suPass').value;if(!e||!u||!p){alert('Fill Email, Username and Password');return;}currentUser='@'+u;localStorage.setItem('vibezzy_user',currentUser);applyProfile();enterApp();}
-function doSignin(){let u=document.getElementById('siUser').value,p=document.getElementById('siPass').value;if(!u||!p){alert('Fill Email/Username and Password');return;}currentUser=u.includes('@')?u:'@'+u;localStorage.setItem('vibezzy_user',currentUser);applyProfile();enterApp();}
-function applyProfile(){document.getElementById('profileName').innerText=currentUser;document.getElementById('profileBio').innerText=profileBioText;document.getElementById('profilePic').src=profilePicData;document.getElementById('liveHost').innerText=currentUser;document.getElementById('walletId').innerText='Wallet for '+currentUser;updateProfileLink();}
+function doSignup(){let e=document.getElementById('suEmail').value,u=document.getElementById('suUser').value,p=document.getElementById('suPass').value;if(!e||!u||!p){alert('Fill Email, Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username like michaelaliu01');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);applyProfile();enterApp();}
+function doSignin(){let u=document.getElementById('siUser').value,p=document.getElementById('siPass').value;if(!u||!p){alert('Fill Email/Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username or email');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);applyProfile();enterApp();}
+function applyProfile(){document.getElementById('profileName').innerText=currentUser;document.getElementById('profileBio').innerText=profileBioText;document.getElementById('profilePic').src=profilePicData;document.getElementById('liveHost').innerText=currentUser;document.getElementById('walletId').innerText='Wallet for '+currentUser;document.getElementById('countFollowers').innerText=myFollowers;document.getElementById('countFollowing').innerText=myFollowing;updateSettings();}
 function enterApp(){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';renderAll();}
-function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');}
+function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');if(t==='settings') updateSettings();}
 function openPlusMenu(){document.getElementById('plusSheet').style.display='block';}
 function closePlus(){document.getElementById('plusSheet').style.display='none';}
 function choosePost(){closePlus();showTab('home');setTimeout(()=>{let box=document.getElementById('createPostBox');box.scrollIntoView({behavior:'smooth'});document.getElementById('caption').focus();},100);}
-function chooseLive(){closePlus();showTab('live');document.getElementById('liveStatus').innerText='Tap Go Live to start your live room.';}
-function startLive(){document.getElementById('liveStatus').innerText='🔴 You are LIVE now as '+currentUser+'. Share your link for real people to join.';alert('You are LIVE!');}
+function chooseLive(){closePlus();if(myFollowers<10){alert('You need 10 followers to go live. You have '+myFollowers+'.');showTab('settings');return;}showTab('live');document.getElementById('liveStatus').innerText='Tap Go Live to start your live room.';}
+function startLive(){if(myFollowers<10){alert('Live locked. Need 10 followers. You have '+myFollowers+'.');showTab('settings');return;}document.getElementById('liveStatus').innerText='🔴 You are LIVE now as '+currentUser;alert('You are LIVE!');}
 function switchProfileTab(which){document.getElementById('profileGrid').style.display=which==='posts'?'grid':'none';document.getElementById('likedGrid').style.display=which==='liked'?'grid':'none';document.getElementById('tabBtnPosts').classList.toggle('on',which==='posts');document.getElementById('tabBtnLiked').classList.toggle('on',which==='liked');}
-function openEditProfile(){document.getElementById('editName').value=currentUser.replace('@','');document.getElementById('editBio').value=profileBioText;document.getElementById('editPicPreview').src=profilePicData;document.getElementById('editSheet').style.display='block';}
+function openEditProfile(){document.getElementById('editName').value=currentUser.replace('@','');document.getElementById('editBio').value=profileBioText;document.getElementById('editPicPreview').src=profilePicData;updatePicInfo();document.getElementById('editSheet').style.display='block';}
 function closeEdit(){document.getElementById('editSheet').style.display='none';}
+function tryChangePic(){let days=daysSincePicChange();if(days<30){alert('You changed your photo recently. You can change again in '+(30-days)+' days. This is the 30 day rule.');return;}document.getElementById('quickPicInput').click();}
 let newPicData='';
-function previewEditPic(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=function(e){newPicData=e.target.result;document.getElementById('editPicPreview').src=e.target.result;};r.readAsDataURL(f);}
-function saveProfile(){let n=document.getElementById('editName').value;let b=document.getElementById('editBio').value;if(n){currentUser='@'+n;localStorage.setItem('vibezzy_user',currentUser);}if(b){profileBioText=b;localStorage.setItem('vibezzy_bio',b);}if(newPicData){profilePicData=newPicData;localStorage.setItem('vibezzy_pic',newPicData);}newPicData='';applyProfile();closeEdit();alert('Profile saved!');}
+function compressImage(dataUrl, cb){let img=new Image();img.onload=function(){let c=document.createElement('canvas');let max=300;let w=img.width,h=img.height;if(w>h){if(w>max){h=h*max/w;w=max;}}else{if(h>max){w=w*max/h;h=max;}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.7));};img.src=dataUrl;}
+function previewEditPic(input){let f=input.files[0];if(!f)return;if(daysSincePicChange()<30){alert('30 day rule: you can change again in '+(30-daysSincePicChange())+' days');return;}let r=new FileReader();r.onload=function(e){compressImage(e.target.result,function(small){newPicData=small;document.getElementById('editPicPreview').src=small;alert('Photo selected! Tap Save Profile.');});};r.readAsDataURL(f);}
+function previewQuickPic(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=function(e){compressImage(e.target.result,function(small){profilePicData=small;localStorage.setItem('vibezzy_pic',small);localStorage.setItem('vibezzy_pic_date',Date.now().toString());document.getElementById('profilePic').src=small;applyProfile();alert('Profile photo changed! Next change in 30 days.');});};r.readAsDataURL(f);}
+function saveProfile(){let n=cleanUsername(document.getElementById('editName').value);let b=document.getElementById('editBio').value;if(!n){alert('Type username like michaelaliu01');return;}currentUser='@'+n;localStorage.setItem('vibezzy_user',currentUser);if(b){profileBioText=b;localStorage.setItem('vibezzy_bio',b);}if(newPicData){if(daysSincePicChange()<30){alert('30 day rule: wait '+(30-daysSincePicChange())+' more days');return;}profilePicData=newPicData;localStorage.setItem('vibezzy_pic',newPicData);localStorage.setItem('vibezzy_pic_date',Date.now().toString());}newPicData='';applyProfile();closeEdit();alert('Saved! Name: '+currentUser);}
 function shareProfile(){let link=getProfileLink();let text='Follow me on VIBEZZY: '+link;if(navigator.share){navigator.share({title:'My VIBEZZY Profile',text:text,url:link}).catch(()=>{navigator.clipboard.writeText(link);alert('Profile link copied: '+link);});}else{navigator.clipboard.writeText(link).then(()=>{alert('Profile link copied: '+link);}).catch(()=>{alert('Your profile link: '+link);});}}
 const rooms=[{name:'FOOTBALL',emoji:'⚽'},{name:'MUSIC',emoji:'🎵'},{name:'GAME',emoji:'🎮'},{name:'PARTY TURNER',emoji:'🎉'},{name:'LIFESTYLE',emoji:'✨'},{name:'HEALTH TALK',emoji:'💚'},{name:'FASHION HUB',emoji:'👗'}];
 document.getElementById('rooms').innerHTML=rooms.map(r=>`<div class="card p-4" onclick="showTab('live')"><div class="text-3xl">${r.emoji}</div><b>${r.name}</b><p class="text-xs text-gray-400 mt-1">Tap to open</p></div>`).join('');
 function searchUsers(q){if(!q){document.getElementById('searchResults').innerHTML='';let el2=document.getElementById('searchResults2');if(el2)el2.innerHTML='';return;}let res=allUsers.filter(u=>u.toLowerCase().includes(q.toLowerCase()));let html=res.length?res.map(u=>`<div class="flex justify-between mt-1"><span>${u}</span><button class="bg-[#00FF88] text-black px-2 rounded-lg text-xs font-bold" onclick="followUser('${u}')">Follow</button></div>`).join(''):'No users found';document.getElementById('searchResults').innerHTML=html;let el2=document.getElementById('searchResults2');if(el2)el2.innerHTML=html;}
-function followUser(u){alert('You followed '+u);myFollowing++;document.getElementById('countFollowing').innerText=myFollowing;}
-function addByUsername(){let u=document.getElementById('addUserInput').value;if(!u){alert('Type username');return;}let clean=u.startsWith('@')?u:'@'+u;allUsers.push(clean);document.getElementById('myPeople').innerHTML=allUsers.map(x=>`<div>${x}</div>`).join('');alert('Added '+clean);}
+function followUser(u){alert('You followed '+u);myFollowing++;document.getElementById('countFollowing').innerText=myFollowing;applyProfile();}
+function addByUsername(){let u=document.getElementById('addUserInput').value;if(!u){alert('Type username');return;}let clean='@'+cleanUsername(u);allUsers.push(clean);document.getElementById('myPeople').innerHTML=allUsers.map(x=>`<div>${x}</div>`).join('');alert('Added '+clean);}
 let postMediaData='', postMediaType='';
 function previewMedia(input){const f=input.files[0];if(!f)return;postMediaType=f.type;const r=new FileReader();r.onload=function(e){postMediaData=e.target.result;if(f.type.startsWith('video/')){document.getElementById('videoPreview').src=e.target.result;document.getElementById('videoPreview').style.display='block';document.getElementById('mediaPreview').style.display='none';}else{document.getElementById('mediaPreview').src=e.target.result;document.getElementById('mediaPreview').style.display='block';document.getElementById('videoPreview').style.display='none';}};r.readAsDataURL(f);}
 function toggleLike(idx){let post=myPosts[idx];if(!post)return;let key=post.caption+'|'+(post.media||'').slice(0,50);let found=likedPosts.findIndex(p=>(p.caption+'|'+(p.media||'').slice(0,50))===key);if(found>=0){likedPosts.splice(found,1);}else{likedPosts.unshift(post);}localStorage.setItem('vibezzy_liked',JSON.stringify(likedPosts));renderAll();}
 function renderGrid(list, emptyMsg){if(list.length===0) return `<p class="text-sm text-gray-400 text-center col-span-3 py-4">${emptyMsg}</p>`;return list.map(p=>{if(p.type&&p.type.startsWith('video')) return `<video src="${p.media}" class="w-full h-32 object-cover bg-black" controls></video>`;if(p.media) return `<img src="${p.media}" class="w-full h-32 object-cover">`;return `<div class="bg-[#1A1A1A] h-32 flex items-center justify-center text-xs p-2 text-center">${p.caption}</div>`;}).join('');}
-function renderAll(){
-  let feed=document.getElementById('feed');
-  document.getElementById('countPosts').innerText=myPosts.length;
-  if(myPosts.length===0){feed.innerHTML='<p class="text-gray-400 text-center text-sm">No posts yet. Be the first to post.</p>';}
-  else{
-    feed.innerHTML=myPosts.map((p,i)=>{
-      let isLiked=likedPosts.some(lp=>(lp.caption+'|'+(lp.media||'').slice(0,50))===(p.caption+'|'+(p.media||'').slice(0,50)));
-      let m=p.type&&p.type.startsWith('video')?`<video src="${p.media}" controls style="width:100%;border-radius:12px"></video>`:(p.media?`<img src="${p.media}" style="width:100%;border-radius:12px">`:'');
-      return `<div class="card p-4"><b>${p.user}</b><p>${p.caption}</p>${m}<p class="text-sm mt-2"><span onclick="toggleLike(${i})" style="cursor:pointer">${isLiked?'❤️ Liked':'🤍 Like'}</span> 💬 Comment</p></div>`;
-    }).join('');
-  }
-  document.getElementById('profileGrid').innerHTML=renderGrid(myPosts,'No posts yet. Tap + to post.');
-  document.getElementById('likedGrid').innerHTML=renderGrid(likedPosts,'No liked photos yet. Tap ❤️ on any post.');
-}
-function postVibe(){const cap=document.getElementById('caption').value||'New vibe 🔥';let newPost={user:currentUser,caption:cap,media:postMediaData,type:postMediaType};myPosts.unshift(newPost);localStorage.setItem('vibezzy_posts',JSON.stringify(myPosts));postMediaData='';postMediaType='';document.getElementById('caption').value='';document.getElementById('mediaPreview').style.display='none';document.getElementById('videoPreview').style.display='none';renderAll();alert('Posted! Check your Profile - it is saved there like TikTok.');showTab('profile');}
+function renderAll(){let feed=document.getElementById('feed');document.getElementById('countPosts').innerText=myPosts.length;if(myPosts.length===0){feed.innerHTML='<p class="text-gray-400 text-center text-sm">No posts yet. Be the first to post.</p>';}else{feed.innerHTML=myPosts.map((p,i)=>{let isLiked=likedPosts.some(lp=>(lp.caption+'|'+(lp.media||'').slice(0,50))===(p.caption+'|'+(p.media||'').slice(0,50)));let m=p.type&&p.type.startsWith('video')?`<video src="${p.media}" controls style="width:100%;border-radius:12px"></video>`:(p.media?`<img src="${p.media}" style="width:100%;border-radius:12px">`:'');return `<div class="card p-4"><b>${p.user}</b><p>${p.caption}</p>${m}<p class="text-sm mt-2"><span onclick="toggleLike(${i})" style="cursor:pointer">${isLiked?'❤️ Liked':'🤍 Like'}</span> 💬 Comment</p></div>`;}).join('');}document.getElementById('profileGrid').innerHTML=renderGrid(myPosts,'No posts yet. Tap + to post.');document.getElementById('likedGrid').innerHTML=renderGrid(likedPosts,'No liked photos yet. Tap ❤️ on any post.');}
+function postVibe(){const cap=document.getElementById('caption').value||'New vibe 🔥';let newPost={user:currentUser,caption:cap,media:postMediaData,type:postMediaType};myPosts.unshift(newPost);localStorage.setItem('vibezzy_posts',JSON.stringify(myPosts));postMediaData='';postMediaType='';document.getElementById('caption').value='';document.getElementById('mediaPreview').style.display='none';document.getElementById('videoPreview').style.display='none';renderAll();alert('Posted!');showTab('profile');}
 function sendChat(boxId,inputId){const m=document.getElementById(inputId).value;if(!m)return;let box=document.getElementById(boxId);if(box.innerHTML.includes('No messages')) box.innerHTML='';box.innerHTML+=`<p><b>You:</b> ${m}</p>`;document.getElementById(inputId).value='';}
-function createGroup(){let n=document.getElementById('groupName').value;if(!n){alert('Type group name');return;}alert('Group '+n+' created. Add real people to join.');}
-function payWithPaystack(amiAmount,nairaAmount){
-  let currency=document.getElementById('payCountry').value;
-  let amountInCurrency=nairaAmount;
-  if(currency==='USD') amountInCurrency=nairaAmount/1500;
-  if(currency==='GHS') amountInCurrency=(nairaAmount/1500)*15;
-  if(currency==='KES') amountInCurrency=(nairaAmount/1500)*130;
-  if(currency==='ZAR') amountInCurrency=(nairaAmount/1500)*18;
-  let handler=PaystackPop.setup({
-    key:'pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a',
-    email:'user@vibezzy.com',
-    amount:Math.round(amountInCurrency*100),
-    currency:currency,
-    ref:'VBZ-'+Math.floor(Math.random()*1000000000),
-    callback:function(response){balance+=amiAmount;document.getElementById('balance').innerText=balance;alert('Payment successful! +'+amiAmount+' AMI. Ref: '+response.reference);},
-    onClose:function(){alert('Payment cancelled');}
-  });
-  handler.openIframe();
-}
+function createGroup(){let n=document.getElementById('groupName').value;if(!n){alert('Type group name');return;}alert('Group '+n+' created.');}
+function payWithPaystack(amiAmount,nairaAmount){let currency=document.getElementById('payCountry').value;let amountInCurrency=nairaAmount;if(currency==='USD') amountInCurrency=nairaAmount/1500;if(currency==='GHS') amountInCurrency=(nairaAmount/1500)*15;if(currency==='KES') amountInCurrency=(nairaAmount/1500)*130;if(currency==='ZAR') amountInCurrency=(nairaAmount/1500)*18;let handler=PaystackPop.setup({key:'pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a',email:'user@vibezzy.com',amount:Math.round(amountInCurrency*100),currency:currency,ref:'VBZ-'+Math.floor(Math.random()*1000000000),callback:function(response){balance+=amiAmount;document.getElementById('balance').innerText=balance;alert('Payment successful! +'+amiAmount+' AMI. Ref: '+response.reference);},onClose:function(){alert('Payment cancelled');}});handler.openIframe();}
 let savedUser=localStorage.getItem('vibezzy_user');
-let savedBio=localStorage.getItem('vibezzy_bio');
-if(savedUser) currentUser=savedUser;
-if(savedBio) profileBioText=savedBio;
-applyProfile();
-renderAll();
+if(savedUser) currentUser='@'+cleanUsername(savedUser);
+applyProfile();renderAll();
 </script></body></html>
