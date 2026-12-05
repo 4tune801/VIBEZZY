@@ -154,8 +154,8 @@ function updateLiveLock(){let txt=myFollowers>=10?'✅ You are unlocked! You can
 function updateSettings(){document.getElementById('settingsLink').innerText=getProfileLink();document.getElementById('settingsUser').innerText=currentUser;document.getElementById('settingsBio').innerText=profileBioText;updatePicInfo();updateLiveLock();}
 function togglePass(id){let el=document.getElementById(id);el.type=el.type==='password'?'text':'password';}
 function showAuth(t){document.getElementById('signupBox').style.display=t==='signup'?'block':'none';document.getElementById('signinBox').style.display=t==='signin'?'block':'none';}
-function doSignup(){let e=document.getElementById('suEmail').value,u=document.getElementById('suUser').value,p=document.getElementById('suPass').value;if(!e||!u||!p){alert('Fill Email, Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username like michaelaliu01');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);applyProfile();enterApp();}
-function doSignin(){let u=document.getElementById('siUser').value,p=document.getElementById('siPass').value;if(!u||!p){alert('Fill Email/Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username or email');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);applyProfile();enterApp();}
+function doSignup(){let e=document.getElementById('suEmail').value,u=document.getElementById('suUser').value,p=document.getElementById('suPass').value;if(!e||!u||!p){alert('Fill Email, Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username like michaelaliu01');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);localStorage.setItem('vibezzy_logged_in','yes');applyProfile();enterApp();}
+function doSignin(){let u=document.getElementById('siUser').value,p=document.getElementById('siPass').value;if(!u||!p){alert('Fill Email/Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username or email');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);localStorage.setItem('vibezzy_logged_in','yes');applyProfile();enterApp();}
 function applyProfile(){document.getElementById('profileName').innerText=currentUser;document.getElementById('profileBio').innerText=profileBioText;document.getElementById('profilePic').src=profilePicData;document.getElementById('liveHost').innerText=currentUser;document.getElementById('walletId').innerText='Wallet for '+currentUser;document.getElementById('countFollowers').innerText=myFollowers;document.getElementById('countFollowing').innerText=myFollowing;updateSettings();}
 function enterApp(){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';renderAll();}
 function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');if(t==='settings') updateSettings();}
@@ -190,6 +190,12 @@ function sendChat(boxId,inputId){const m=document.getElementById(inputId).value;
 function createGroup(){let n=document.getElementById('groupName').value;if(!n){alert('Type group name');return;}alert('Group '+n+' created.');}
 function payWithPaystack(amiAmount,nairaAmount){let currency=document.getElementById('payCountry').value;let amountInCurrency=nairaAmount;if(currency==='USD') amountInCurrency=nairaAmount/1500;if(currency==='GHS') amountInCurrency=(nairaAmount/1500)*15;if(currency==='KES') amountInCurrency=(nairaAmount/1500)*130;if(currency==='ZAR') amountInCurrency=(nairaAmount/1500)*18;let handler=PaystackPop.setup({key:'pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a',email:'user@vibezzy.com',amount:Math.round(amountInCurrency*100),currency:currency,ref:'VBZ-'+Math.floor(Math.random()*1000000000),callback:function(response){balance+=amiAmount;document.getElementById('balance').innerText=balance;alert('Payment successful! +'+amiAmount+' AMI. Ref: '+response.reference);},onClose:function(){alert('Payment cancelled');}});handler.openIframe();}
 let savedUser=localStorage.getItem('vibezzy_user');
+let isLoggedIn=localStorage.getItem('vibezzy_logged_in');
 if(savedUser) currentUser='@'+cleanUsername(savedUser);
-applyProfile();renderAll();
+applyProfile();
+if(isLoggedIn==='yes' && savedUser){
+  document.getElementById('authScreen').style.display='none';
+  document.getElementById('mainApp').style.display='block';
+}
+renderAll();
 </script></body></html>
