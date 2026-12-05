@@ -1,134 +1,100 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vibezzy</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Vibezzy">
-<link rel="apple-touch-icon" href="logo.png">
-<script src="https://js.paystack.co/v1/inline.js"></script>
+<meta name="theme-color" content="#16a34a">
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;background:#000;color:#fff;margin:0;padding-bottom:70px}
-header{background:#0a0a0a;padding:10px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #222}
-.top{display:flex;justify-content:space-between;align-items:center;max-width:430px;margin:auto}
-.logo-img{width:42px;height:42px;border-radius:12px;object-fit:cover}
-.avatar{width:65px;height:65px;border-radius:50%;background:linear-gradient(45deg,#B6FF00,#00E676);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.card{background:#161616;padding:16px;border-radius:20px;max-width:430px;margin:12px auto}
-input{width:100%;padding:14px;border-radius:12px;border:none;background:#222;color:#fff;margin:6px 0;font-size:16px}
-button{background:linear-gradient(90deg,#B6FF00,#00E676);color:#000;border:none;padding:14px;border-radius:12px;width:100%;margin:6px 0;font-size:16px;font-weight:bold;cursor:pointer}
-button.sec{background:#222;color:#fff}
-.room{background:#222;padding:14px;border-radius:16px;margin:8px 0;cursor:pointer;text-align:left}
-.chatbox{background:#0a0a0a;height:280px;overflow:auto;padding:10px;border-radius:12px;text-align:left}
-.msg{background:#00E676;color:#000;padding:8px 10px;border-radius:12px;margin:6px 0;display:inline-block;max-width:85%}
-.msg.other{background:#333;color:#fff}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:20}
-.bottom div{text-align:center;font-size:12px;cursor:pointer}
-.bottom b{font-size:20px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#f0fdf4;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;width:100%;max-width:420px;border-radius:24px;padding:28px 24px;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
+.logo{width:110px;height:110px;object-fit:cover;border-radius:24px;margin:0 auto 12px;display:block}
+h1{font-size:28px;color:#111}
+h1 span{color:#16a34a}
+p.sub{color:#666;font-size:14px;margin:8px 0 20px}
+.tabs{display:flex;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px;border-radius:9px;font-weight:700;cursor:pointer}
+.tabs button.active{background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+input{width:100%;padding:13px 14px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:12px;font-size:15px;outline:none}
+input:focus{border-color:#16a34a}
+.btn{width:100%;background:#16a34a;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.small{font-size:12px;color:#888;margin-top:14px}
 .hidden{display:none}
-.profile-top{text-align:center}
-.stat{display:inline-block;margin:0 12px}
-.stat b{display:block;font-size:18px}
+.welcome{font-size:20px;font-weight:800}
 </style>
 </head>
 <body>
-<header><div class="top"><div style="display:flex;align-items:center;gap:8px"><img src="logo.png" class="logo-img"><b style="font-size:20px">VIBE<span style="color:#B6FF00">ZZY</span></b></div><span id="topCoins">🪙 0</span></div></header>
 
-<!-- AUTH -->
-<div id="auth" class="card" style="text-align:center">
-<img src="logo.png" style="width:110px;height:110px;border-radius:24px;object-fit:cover">
-<h1>VIBE<span style="color:#B6FF00">ZZY</span></h1>
-<p style="color:#aaa">Chat, Vibe, Earn - Like TikTok + WhatsApp</p>
-<input id="au_username" placeholder="@username e.g @djvibes" style="text-align:left">
-<input id="au_email" placeholder="Email" style="text-align:left">
-<input id="au_pass" type="password" placeholder="Password" style="text-align:left">
-<button onclick="signup()">Create Account - Sign Up</button>
-<button class="sec" onclick="signin()">Already have account? Sign In</button>
-<p id="authMsg" style="color:#00E676"></p>
+<div class="card" id="authCard">
+<img src="IMG-20261121-WA6427_3423c5b7.jpg" class="logo" alt="Vibezzy Logo">
+<h1>Vibe<span>zzy</span></h1>
+<p class="sub">Connect, chat and vibe with people around you.</p>
+
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showTab('login')">Login</button>
+<button id="signupTab" onclick="showTab('signup')">Sign Up</button>
 </div>
 
-<!-- HOME -->
-<div id="home" class="card hidden">
-<h3>🔥 For You - Live Now</h3>
-<div style="background:#222;border-radius:16px;padding:10px;margin:8px 0"><b>@djvibes 🎵</b><br><small>MUSIC SPLASH • LIVE</small><div style="font-size:50px;text-align:center">🎧</div><p>Afrobeats party live! Come vibe 🔥</p><button onclick="openRoom('MUSIC SPLASH','🎵')">Join Live</button></div>
-<div style="background:#222;border-radius:16px;padding:10px;margin:8px 0"><b>@movielover 🎬</b><br><small>MOVIE HOUSE • LIVE</small><div style="font-size:50px;text-align:center">🎬</div><p>Nollywood Night - Watch together!</p><button onclick="openRoom('MOVIE HOUSE','🎬')">Join Live</button></div>
-<div style="background:#222;border-radius:16px;padding:10px;margin:8px 0"><b>@gameking 🎮</b><br><small>GAME ZONE • LIVE</small><div style="font-size:50px;text-align:center">🎮</div><p>FIFA Tournament - Winner gets 500 coins!</p><button onclick="openRoom('GAME ZONE','🎮')">Join Live</button></div>
+<div id="loginForm">
+<input type="email" id="loginEmail" placeholder="Email address">
+<input type="password" id="loginPass" placeholder="Password">
+<button class="btn" onclick="login()">Login</button>
 </div>
 
-<!-- ROOMS -->
-<div id="rooms" class="card hidden">
-<h3>Choose Your Room 🔥</h3>
-<div class="room" onclick="openRoom('MUSIC SPLASH','🎵')">🎵 <b>MUSIC SPLASH</b><br><small>1,240 vibing • Afrobeats, Amapiano</small></div>
-<div class="room" onclick="openRoom('MOVIE HOUSE','🎬')">🎬 <b>MOVIE HOUSE</b><br><small>890 watching • Nollywood Night</small></div>
-<div class="room" onclick="openRoom('GAME ZONE','🎮')">🎮 <b>GAME ZONE</b><br><small>2,100 gaming • FIFA, Free Fire</small></div>
-<div class="room" onclick="openRoom('SPORT EMPIRE','⚽')">⚽ <b>SPORT EMPIRE</b><br><small>3,400 fans • Football Live Talk</small></div>
-<div class="room" onclick="openRoom('LIFESTYLE','✨')">✨ <b>LIFESTYLE</b><br><small>670 vibing • Fashion, Gist</small></div>
+<div id="signupForm" class="hidden">
+<input type="text" id="signupName" placeholder="Full name">
+<input type="email" id="signupEmail" placeholder="Email address">
+<input type="password" id="signupPass" placeholder="Create password">
+<button class="btn" onclick="signup()">Create Account</button>
 </div>
 
-<!-- ROOM CHAT -->
-<div id="roomPage" class="card hidden">
-<button class="sec" onclick="showTab('rooms')">⬅ Back</button>
-<h2 id="roomTitle">Room</h2>
-<div class="chatbox" id="chat"></div>
-<input id="msg" placeholder="Type message...">
-<button onclick="sendMsg()">Send ➤</button>
-<h4>🎁 Send Gift</h4>
-<button onclick="sendGift(10,'🌹 Rose')">🌹 Rose - 10 coins</button>
-<button onclick="sendGift(50,'🔥 Fire')">🔥 Fire - 50 coins</button>
-<button onclick="sendGift(100,'💎 Diamond')">💎 Diamond - 100 coins</button>
-<p id="roomStatus"></p>
+<p class="small">By continuing you agree to Vibezzy Terms.</p>
+<p class="small" id="msg"></p>
 </div>
 
-<!-- WALLET -->
-<div id="wallet" class="card hidden">
-<h3>🪙 Buy Coins - LIVE</h3>
-<p>Balance: <b id="coins2">0</b></p>
-<button onclick="buyCoins(100,500)">100 Coins - ₦500</button>
-<button onclick="buyCoins(500,2000)">500 Coins - ₦2,000</button>
-<button onclick="buyCoins(1000,3500)">1000 Coins - ₦3,500</button>
-<p id="payStatus"></p>
-</div>
-
-<!-- PROFILE -->
-<div id="profile" class="card hidden">
-<div class="profile-top">
-<div class="avatar" style="margin:auto"><img src="logo.png"></div>
-<h2 id="profName">@username</h2>
-<p id="profEmail" style="color:#aaa"></p>
-<div><span class="stat"><b>0</b>Following</span><span class="stat"><b>128</b>Followers</span><span class="stat"><b>0</b>Likes</span></div><br>
-<button onclick="showTab('wallet')">🪙 Buy Coins</button>
-<button class="sec" onclick="logout()">Log Out</button>
-</div>
-</div>
-
-<div id="bottomNav" class="bottom hidden">
-<div onclick="showTab('home')">🏠<br>Home</div>
-<div onclick="showTab('rooms')">🔥<br>Rooms</div>
-<div onclick="showTab('wallet')">🪙<br>Coins</div>
-<div onclick="showTab('profile')">👤<br>Profile</div>
+<div class="card hidden" id="homeCard">
+<img src="IMG-20261121-WA6427_3423c5b7.jpg" class="logo" alt="Vibezzy Logo">
+<p class="welcome">Welcome to Vibezzy 🎉</p>
+<p class="sub" id="welcomeText">You are logged in.</p>
+<button class="btn" style="background:#111" onclick="logout()">Logout</button>
 </div>
 
 <script>
-const PAYSTACK_KEY = "pk_live_85ffe733d83f5330ef9bd81bd6664d710597429a";
-let coins = parseInt(localStorage.getItem('vibezzy_coins')||0);
-let user = JSON.parse(localStorage.getItem('vibezzy_user')||'null');
-let currentRoom="MUSIC SPLASH";
-function updateUI(){ document.getElementById('topCoins').innerText="🪙 "+coins; document.getElementById('coins2').innerText=coins; if(user){ document.getElementById('profName').innerText=user.username; document.getElementById('profEmail').innerText=user.email; } }
-function signup(){ let u=document.getElementById('au_username').value.trim(); let e=document.getElementById('au_email').value.trim(); let p=document.getElementById('au_pass').value; if(!u||!e||!p){alert("Fill username, email and password");return;} if(!u.startsWith('@')) u='@'+u; user={username:u,email:e,password:p}; localStorage.setItem('vibezzy_user',JSON.stringify(user)); enterApp(); }
-function signin(){ let u=document.getElementById('au_username').value.trim(); let e=document.getElementById('au_email').value.trim(); let p=document.getElementById('au_pass').value; if(!user){alert("No account yet. Sign Up first!");return;} if((u===user.username||e===user.email||u===user.email) && p===user.password){ enterApp(); } else { alert("Wrong email/username or password"); } }
-function enterApp(){ document.getElementById('auth').classList.add('hidden'); document.getElementById('bottomNav').classList.remove('hidden'); updateUI(); showTab('home'); }
-function logout(){ localStorage.removeItem('vibezzy_user'); location.reload(); }
-function showTab(t){ ['home','rooms','roomPage','wallet','profile'].forEach(id=>document.getElementById(id).classList.add('hidden')); document.getElementById(t).classList.remove('hidden'); }
-function openRoom(name,emoji){ currentRoom=name; document.getElementById('roomTitle').innerText=emoji+" "+name; document.getElementById('chat').innerHTML="<p><span class='msg other'>👋 Welcome to "+name+"! DJ Vibez: Who is ready? 🔥</span></p>"; showTab('roomPage'); }
-function sendMsg(){ let m=document.getElementById('msg').value; if(!m) return; let name=user?user.username:"You"; document.getElementById('chat').innerHTML+="<p style='text-align:right'><span class='msg'><b>"+name+":</b> "+m+"</span></p>"; document.getElementById('msg').value=""; }
-function sendGift(cost,label){ if(coins<cost){alert("Not enough coins! Buy coins");showTab('wallet');return;} coins-=cost; localStorage.setItem('vibezzy_coins',coins); updateUI(); document.getElementById('chat').innerHTML+="<p><span class='msg other'>🎁 You sent "+label+"</span></p>"; }
-function buyCoins(c,n){ let email=user?user.email:prompt("Email:"); if(!email) return; let h=PaystackPop.setup({key:PAYSTACK_KEY,email:email,amount:n*100,currency:"NGN",ref:"VIBZ"+Math.floor(Math.random()*1000000000), callback:function(r){coins+=c;localStorage.setItem('vibezzy_coins',coins);updateUI();document.getElementById('payStatus').innerText="✅ +"+c+" coins LIVE! Ref: "+r.reference;}, onClose:function(){document.getElementById('payStatus').innerText="Payment cancelled";}}); h.openIframe(); }
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
-if(user){ enterApp(); }
-updateUI();
+function showTab(t){
+  document.getElementById('loginForm').classList.toggle('hidden', t!=='login');
+  document.getElementById('signupForm').classList.toggle('hidden', t!=='signup');
+  document.getElementById('loginTab').classList.toggle('active', t==='login');
+  document.getElementById('signupTab').classList.toggle('active', t==='signup');
+}
+function signup(){
+  const n=document.getElementById('signupName').value.trim();
+  const e=document.getElementById('signupEmail').value.trim();
+  const p=document.getElementById('signupPass').value;
+  if(!n||!e||!p){document.getElementById('msg').textContent='Please fill all fields';return;}
+  localStorage.setItem('vibezzy_user', JSON.stringify({name:n,email:e,pass:p}));
+  document.getElementById('msg').textContent='Account created! Now login.';
+  showTab('login');
+}
+function login(){
+  const e=document.getElementById('loginEmail').value.trim();
+  const p=document.getElementById('loginPass').value;
+  const u=JSON.parse(localStorage.getItem('vibezzy_user')||'null');
+  if(u && u.email===e && u.pass===p){
+    document.getElementById('authCard').classList.add('hidden');
+    document.getElementById('homeCard').classList.remove('hidden');
+    document.getElementById('welcomeText').textContent='Hello '+u.name+', you are logged in.';
+  } else {
+    document.getElementById('msg').textContent='Wrong email or password, or please sign up first.';
+  }
+}
+function logout(){
+  document.getElementById('homeCard').classList.add('hidden');
+  document.getElementById('authCard').classList.remove('hidden');
+}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
 </body>
 </html>
