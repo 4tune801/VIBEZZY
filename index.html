@@ -152,6 +152,16 @@ let allUsers=[];
 let myPosts=JSON.parse(localStorage.getItem('vibezzy_posts')||'[]');
 let likedPosts=JSON.parse(localStorage.getItem('vibezzy_liked')||'[]');
 let activePostIndex=-1;
+// Carry over old likes to new system - so Profile Liked shows them
+if(likedPosts.length>0){
+  likedPosts.forEach(function(old){
+    let found=myPosts.find(function(p){return p.caption===old.caption;});
+    if(found) found.liked=true;
+  });
+  likedPosts=myPosts.filter(function(p){return p.liked;});
+  localStorage.setItem('vibezzy_posts',JSON.stringify(myPosts));
+  localStorage.setItem('vibezzy_liked',JSON.stringify(likedPosts));
+}
 function cleanUsername(raw){if(!raw) return '';let u=raw.trim().toLowerCase();u=u.replace(/^@/,'');if(u.includes('@')) u=u.split('@')[0];u=u.replace(/\.com$/,'').replace(/gmail$/,'').replace(/[^a-z0-9_.]/g,'');return u;}
 function getProfileLink(){return 'https://vibezzy.vercel.app/?user='+encodeURIComponent(currentUser);}
 function daysSincePicChange(){let d=localStorage.getItem('vibezzy_pic_date');if(!d) return 999;return Math.floor((Date.now()-parseInt(d))/(1000*60*60*24));}
@@ -164,14 +174,14 @@ function doSignup(){let e=document.getElementById('suEmail').value,u=document.ge
 function doSignin(){let u=document.getElementById('siUser').value,p=document.getElementById('siPass').value;if(!u||!p){alert('Fill Email/Username and Password');return;}let clean=cleanUsername(u);if(!clean){alert('Type username or email');return;}currentUser='@'+clean;localStorage.setItem('vibezzy_user',currentUser);localStorage.setItem('vibezzy_logged_in','yes');applyProfile();enterApp();}
 function applyProfile(){document.getElementById('profileName').innerText=currentUser;document.getElementById('profileBio').innerText=profileBioText;document.getElementById('profilePic').src=profilePicData;document.getElementById('liveHost').innerText=currentUser;document.getElementById('walletId').innerText='Wallet for '+currentUser;document.getElementById('countFollowers').innerText=myFollowers;document.getElementById('countFollowing').innerText=myFollowing;updateSettings();}
 function enterApp(){document.getElementById('authScreen').style.display='none';document.getElementById('mainApp').style.display='block';renderAll();}
-function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');if(t==='settings') updateSettings();}
+function showTab(t){document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));document.getElementById('tab-'+t).classList.add('active');if(t==='settings') updateSettings();if(t==='profile') renderAll();}
 function openPlusMenu(){document.getElementById('plusSheet').style.display='block';}
 function closePlus(){document.getElementById('plusSheet').style.display='none';}
 function choosePost(){closePlus();showTab('home');setTimeout(()=>{let box=document.getElementById('createPostBox');box.scrollIntoView({behavior:'smooth'});document.getElementById('caption').focus();},100);}
 function chooseLive(){closePlus();showTab('live');document.getElementById('liveStatus').innerText='Rooms below. Tap Go Live if you have 10 followers.';}
 function chooseWallet(){closePlus();showTab('wallet');}
 function startLive(){if(myFollowers<10){alert('Live locked. Need 10 followers. You have '+myFollowers+'.');showTab('settings');return;}document.getElementById('liveStatus').innerText='🔴 You are LIVE now as '+currentUser;alert('You are LIVE!');}
-function switchProfileTab(which){document.getElementById('profileGrid').style.display=which==='posts'?'grid':'none';document.getElementById('likedGrid').style.display=which==='liked'?'grid':'none';document.getElementById('tabBtnPosts').classList.toggle('on',which==='posts');document.getElementById('tabBtnLiked').classList.toggle('on',which==='liked');}
+function switchProfileTab(which){renderAll();document.getElementById('profileGrid').style.display=which==='posts'?'grid':'none';document.getElementById('likedGrid').style.display=which==='liked'?'grid':'none';document.getElementById('tabBtnPosts').classList.toggle('on',which==='posts');document.getElementById('tabBtnLiked').classList.toggle('on',which==='liked');}
 function openEditProfile(){document.getElementById('editName').value=currentUser.replace('@','');document.getElementById('editBio').value=profileBioText;document.getElementById('editPicPreview').src=profilePicData;updatePicInfo();document.getElementById('editSheet').style.display='block';}
 function closeEdit(){document.getElementById('editSheet').style.display='none';}
 function tryChangePic(){let days=daysSincePicChange();if(days<30){alert('You changed your photo recently. You can change again in '+(30-days)+' days. This is the 30 day rule.');return;}document.getElementById('quickPicInput').click();}
