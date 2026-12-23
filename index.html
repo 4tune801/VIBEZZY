@@ -166,7 +166,7 @@
     }
 
     /* =========================
-       STEP 2, 3 & 4: WORLD / TAP SCREEN
+       WORLD / TAP SCREEN
        ========================= */
     #app {
       position: relative;
@@ -362,10 +362,10 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #B8860B 0%, #FFD700 65%, #FFF6B7 100%);
       box-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
-      transition: width 0.25s ease;
+      transition: width 0.12s ease;
     }
 
-    /* STEP 4: Inline Rank-Up Requirement Row (Buy Keke) */
+    /* Inline Rank-Up Requirement Row (Buy Keke) */
     .stage-req-row {
       margin-top: 7px;
       padding-top: 7px;
@@ -474,54 +474,14 @@
       pointer-events: none;
     }
 
-    /* Big Gold Coin Tap Button + 1s Cooldown Ring */
+    /* Big Gold Coin Tap Button (NO rotating ring/border) */
     .coin-tap-zone {
       position: relative;
-      width: clamp(118px, 30vw, 144px);
-      height: clamp(118px, 30vw, 144px);
+      width: clamp(122px, 31vw, 148px);
+      height: clamp(122px, 31vw, 148px);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .cooldown-ring {
-      position: absolute;
-      inset: -8px;
-      width: calc(100% + 16px);
-      height: calc(100% + 16px);
-      transform: rotate(-90deg);
-      pointer-events: none;
-    }
-
-    .cooldown-ring circle {
-      fill: none;
-      stroke-width: 4;
-      stroke-linecap: round;
-    }
-
-    .cooldown-track {
-      stroke: rgba(255, 215, 0, 0.14);
-    }
-
-    .cooldown-progress {
-      stroke: var(--gold);
-      stroke-dasharray: 440;
-      stroke-dashoffset: 440;
-      opacity: 0;
-    }
-
-    .cooldown-progress.active {
-      opacity: 1;
-      animation: cooldownSweep 1s linear forwards;
-    }
-
-    @keyframes cooldownSweep {
-      from {
-        stroke-dashoffset: 440;
-      }
-      to {
-        stroke-dashoffset: 0;
-      }
     }
 
     .tap-coin-btn {
@@ -541,8 +501,8 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: transform 0.08s ease, filter 0.15s ease;
       outline: none;
+      touch-action: manipulation;
     }
 
     .tap-coin-btn::before {
@@ -554,12 +514,14 @@
       pointer-events: none;
     }
 
-    .tap-coin-btn:active {
-      transform: scale(0.93);
+    .tap-coin-btn.pop {
+      animation: coinPop 0.1s ease-out;
     }
 
-    .tap-coin-btn.cooldown {
-      filter: brightness(0.86);
+    @keyframes coinPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.92); }
+      100% { transform: scale(1); }
     }
 
     .tap-coin-btn.exhausted {
@@ -574,6 +536,7 @@
       line-height: 1;
       color: #5C3D00;
       text-shadow: 0 1px 0 rgba(255, 246, 184, 0.85);
+      pointer-events: none;
     }
 
     .coin-subtext {
@@ -583,6 +546,7 @@
       color: #5C3D00;
       text-transform: uppercase;
       margin-top: 2px;
+      pointer-events: none;
     }
 
     .tap-hint {
@@ -609,7 +573,7 @@
       font-weight: 800;
       color: var(--gold);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 215, 0, 0.55);
-      animation: floatUpFade 0.75s ease-out forwards;
+      animation: floatUpFade 0.65s ease-out forwards;
     }
 
     @keyframes floatUpFade {
@@ -668,7 +632,7 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #C99700 0%, #FFD700 60%, #FFF3A8 100%);
       box-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
-      transition: width 0.2s ease;
+      transition: width 0.12s ease;
     }
 
     .daily-meta {
@@ -897,11 +861,6 @@
       </div>
 
       <div class="coin-tap-zone">
-        <svg class="cooldown-ring" viewBox="0 0 150 150" aria-hidden="true">
-          <circle class="cooldown-track" cx="75" cy="75" r="70"></circle>
-          <circle class="cooldown-progress" id="cooldown-ring-fill" cx="75" cy="75" r="70"></circle>
-        </svg>
-
         <button
           id="tap-coin-btn"
           class="tap-coin-btn"
@@ -925,7 +884,7 @@
         <div class="energy-bar-fill" id="energy-bar-fill"></div>
       </div>
       <div class="daily-meta">
-        <span>1 Tap = 1 Energy · Max 1/sec</span>
+        <span>1 Tap = 1 Energy · Max 1000/day</span>
         <span id="daily-taps-display">Today: 0/1000</span>
       </div>
     </section>
@@ -936,9 +895,8 @@
       const STORAGE_KEY = "vibezzy_game_state_v1";
       const MAX_ENERGY = 1000;
       const MAX_DAILY_TAPS = 1000;
-      const TAP_COOLDOWN_MS = 1000;
 
-      // Full 7-Stage Empire Progression (Steps 2, 3 & 4)
+      // Full 7-Stage Empire Progression
       const STAGES = [
         {
           name: "Hustler",
@@ -1027,7 +985,6 @@
           maxEnergy: MAX_ENERGY,
           dailyTaps: 0,
           lastTapDate: getTodayKey(),
-          lastTapTime: 0,
           stageIndex: 0,
           stage: STAGES[0].name,
           stageTaps: 0,
@@ -1111,7 +1068,6 @@
       const energyFillEl = document.getElementById("energy-bar-fill");
       const dailyTapsEl = document.getElementById("daily-taps-display");
       const tapBtn = document.getElementById("tap-coin-btn");
-      const cooldownRing = document.getElementById("cooldown-ring-fill");
       const tapHintEl = document.getElementById("tap-hint");
 
       const rankupBanner = document.getElementById("rankup-banner");
@@ -1121,8 +1077,6 @@
       const confettiCanvas = document.getElementById("confetti-canvas");
       const confettiCtx = confettiCanvas.getContext("2d");
 
-      let cooldownTimer = null;
-      let hintTimer = null;
       let confettiAnimId = null;
 
       function formatDollar(amount) {
@@ -1371,23 +1325,16 @@
         document.body.appendChild(el);
         setTimeout(function () {
           el.remove();
-        }, 760);
+        }, 660);
       }
 
-      function triggerCooldownVisual() {
-        tapBtn.classList.add("cooldown");
-        cooldownRing.classList.remove("active");
-        void cooldownRing.offsetWidth;
-        cooldownRing.classList.add("active");
-
-        if (cooldownTimer) clearTimeout(cooldownTimer);
-        cooldownTimer = setTimeout(function () {
-          tapBtn.classList.remove("cooldown");
-          cooldownRing.classList.remove("active");
-        }, TAP_COOLDOWN_MS);
+      function triggerCoinPop() {
+        tapBtn.classList.remove("pop");
+        void tapBtn.offsetWidth;
+        tapBtn.classList.add("pop");
       }
 
-      function handleTap(event) {
+      function handleTap(tapX, tapY) {
         checkDailyReset();
 
         if (gameState.energy <= 0 || gameState.dailyTaps >= MAX_DAILY_TAPS) {
@@ -1395,28 +1342,14 @@
           return;
         }
 
-        const now = Date.now();
-        if (now - gameState.lastTapTime < TAP_COOLDOWN_MS) {
-          setHint("Max 1 tap per second — wait a moment!", true);
-          if (hintTimer) clearTimeout(hintTimer);
-          hintTimer = setTimeout(function () {
-            if (gameState.energy > 0 && gameState.dailyTaps < MAX_DAILY_TAPS) {
-              setHint("Tap the gold coin to earn Game $", false);
-            }
-          }, 900);
-          return;
-        }
-
         const currentStage = STAGES[gameState.stageIndex];
         const earned = currentStage.perTap;
 
-        // Apply tap rewards & counters
+        // 1. INSTANT state updates (NO delay, NO cooldown)
         gameState.balance += earned;
         gameState.energy -= 1;
         gameState.dailyTaps += 1;
-        gameState.lastTapTime = now;
 
-        // Stage tap counter + Rank Up check (taps + optional asset requirement)
         let rankedUpTo = null;
         let waitingForReq = false;
         if (currentStage.tapsNeeded > 0 && gameState.stageIndex < STAGES.length - 1) {
@@ -1430,18 +1363,7 @@
           }
         }
 
-        saveState(gameState);
-
-        if (navigator.vibrate) {
-          navigator.vibrate(rankedUpTo ? [30, 40, 60] : 15);
-        }
-
-        // Floating +$ gain
-        const rect = tapBtn.getBoundingClientRect();
-        const clientX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
-        const clientY = event && event.clientY ? event.clientY : rect.top + rect.height * 0.35;
-        spawnFloatingGain(clientX, clientY, earned);
-
+        // 2. IMMEDIATELY update UI (balance, progress bar, energy) BEFORE animation
         if (waitingForReq && currentStage.requirement) {
           setHint(
             currentStage.tapsNeeded +
@@ -1457,16 +1379,58 @@
         } else {
           setHint("Tap the gold coin to earn Game $", false);
         }
-
-        triggerCooldownVisual();
         renderUI();
+
+        // 3. Save immediately to localStorage
+        saveState(gameState);
+
+        // 4. Visual feedback (quick 0.1s coin pop + floating +$) AFTER money is added
+        triggerCoinPop();
+
+        const rect = tapBtn.getBoundingClientRect();
+        const fx = typeof tapX === "number" && tapX > 0 ? tapX : rect.left + rect.width / 2;
+        const fy = typeof tapY === "number" && tapY > 0 ? tapY : rect.top + rect.height * 0.35;
+        spawnFloatingGain(fx, fy, earned);
+
+        if (navigator.vibrate) {
+          navigator.vibrate(rankedUpTo ? [30, 40, 60] : 10);
+        }
 
         if (rankedUpTo) {
           showRankUp(rankedUpTo);
         }
       }
 
-      tapBtn.addEventListener("click", handleTap);
+      // Instant response on pointerdown (or touchstart/mousedown fallback)
+      if (window.PointerEvent) {
+        tapBtn.addEventListener("pointerdown", function (e) {
+          if (e.pointerType === "mouse" && e.button !== 0) return;
+          e.preventDefault();
+          handleTap(e.clientX, e.clientY);
+        });
+      } else {
+        tapBtn.addEventListener(
+          "touchstart",
+          function (e) {
+            e.preventDefault();
+            const t = e.touches && e.touches[0];
+            handleTap(t ? t.clientX : null, t ? t.clientY : null);
+          },
+          { passive: false }
+        );
+        tapBtn.addEventListener("mousedown", function (e) {
+          if (e.button !== 0) return;
+          handleTap(e.clientX, e.clientY);
+        });
+      }
+
+      // Keyboard accessibility (Enter / Space)
+      tapBtn.addEventListener("keydown", function (e) {
+        if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
+          e.preventDefault();
+          handleTap(null, null);
+        }
+      });
 
       // Initial render
       renderUI();
