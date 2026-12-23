@@ -166,7 +166,7 @@
     }
 
     /* =========================
-       STEP 2: WORLD / TAP SCREEN
+       STEP 2 & 3: WORLD / TAP SCREEN
        ========================= */
     #app {
       position: relative;
@@ -175,7 +175,7 @@
       max-width: 480px;
       height: 100dvh;
       margin: 0 auto;
-      padding: calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -193,7 +193,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 9px 14px;
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
@@ -273,14 +273,14 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .stat-card {
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 7px 6px;
       text-align: center;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -304,9 +304,68 @@
 
     .stat-val.stage-val {
       color: var(--white);
+      font-size: 13px;
     }
 
-    /* Center Stage: Hustler Avatar standing above Big Gold Coin Tap Button */
+    /* STEP 3: Stage Progress Bar Card */
+    .stage-progress-card {
+      margin-top: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .stage-progress-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .stage-route {
+      color: var(--white);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stage-route .stage-mult {
+      color: var(--gold);
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .stage-taps-count {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stage-bar-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .stage-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #B8860B 0%, #FFD700 65%, #FFF6B7 100%);
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
+      transition: width 0.25s ease;
+    }
+
+    /* Center Stage: Avatar standing above Big Gold Coin Tap Button */
     .center-stage {
       flex: 1;
       display: flex;
@@ -328,17 +387,28 @@
     }
 
     .avatar-img {
-      height: clamp(160px, 31dvh, 250px);
+      height: clamp(142px, 27dvh, 226px);
       width: auto;
       max-width: 72vw;
       object-fit: contain;
       mix-blend-mode: lighten;
       pointer-events: none;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .avatar-img.rank-pop {
+      animation: avatarRankPop 0.65s ease;
+    }
+
+    @keyframes avatarRankPop {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      60% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .avatar-floor-glow {
       width: 140px;
-      height: 16px;
+      height: 14px;
       margin-top: -6px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, rgba(255, 215, 0, 0) 72%);
@@ -348,8 +418,8 @@
     /* Big Gold Coin Tap Button + 1s Cooldown Ring */
     .coin-tap-zone {
       position: relative;
-      width: clamp(128px, 33vw, 154px);
-      height: clamp(128px, 33vw, 154px);
+      width: clamp(120px, 31vw, 146px);
+      height: clamp(120px, 31vw, 146px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -440,7 +510,7 @@
 
     .coin-dollar {
       font-family: "Cinzel", Georgia, serif;
-      font-size: 50px;
+      font-size: 46px;
       font-weight: 900;
       line-height: 1;
       color: #5C3D00;
@@ -457,7 +527,7 @@
     }
 
     .tap-hint {
-      margin-top: 10px;
+      margin-top: 8px;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
@@ -470,7 +540,7 @@
       color: var(--gold);
     }
 
-    /* Floating +$1 text on tap */
+    /* Floating +$ text on tap */
     .float-gain {
       position: fixed;
       z-index: 50;
@@ -499,7 +569,7 @@
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 10px 14px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
@@ -508,7 +578,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
       font-size: 13px;
       font-weight: 700;
     }
@@ -527,7 +597,7 @@
 
     .energy-bar-track {
       width: 100%;
-      height: 10px;
+      height: 9px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       overflow: hidden;
@@ -548,6 +618,104 @@
       justify-content: space-between;
       font-size: 11px;
       color: var(--muted);
+    }
+
+    /* =========================
+       STEP 3: RANK UP + GOLD CONFETTI
+       ========================= */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 950;
+      pointer-events: none;
+    }
+
+    #rankup-banner {
+      position: fixed;
+      inset: 0;
+      z-index: 960;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    #rankup-banner.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .rankup-card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(165deg, #171408 0%, #0a0a0a 75%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 0 42px rgba(255, 215, 0, 0.42), inset 0 0 24px rgba(255, 215, 0, 0.12);
+      transform: scale(0.88);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #rankup-banner.show .rankup-card {
+      transform: scale(1);
+    }
+
+    .rankup-crown {
+      width: 46px;
+      height: 32px;
+      margin: 0 auto 10px;
+      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.75));
+    }
+
+    .rankup-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.35;
+      color: var(--gold);
+      text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
+      margin-bottom: 10px;
+    }
+
+    .rankup-perks {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 18px;
+      opacity: 0.92;
+    }
+
+    .rankup-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 50%, #C99700 100%);
+      color: #2b1d00;
+      font-family: "Outfit", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
+    }
+
+    .rankup-btn:active {
+      transform: scale(0.97);
     }
   </style>
 </head>
@@ -589,44 +757,75 @@
     <p class="brand-tagline">Build Your Future Empire</p>
   </div>
 
-  <!-- STEP 2: WORLD / Tap Screen ONLY -->
+  <!-- Gold Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Rank Up Popup -->
+  <div id="rankup-banner" role="dialog" aria-modal="true" aria-labelledby="rankup-title">
+    <div class="rankup-card">
+      <svg class="rankup-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
+        <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
+      </svg>
+      <h2 class="rankup-title" id="rankup-title">RANK UP! You are now STREET BOSS!</h2>
+      <p class="rankup-perks" id="rankup-perks">Per Tap: $10 · Multiplier: x1.5</p>
+      <button type="button" class="rankup-btn" id="rankup-close-btn">Keep Grinding</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 & 3: WORLD / Tap Screen -->
   <main id="app" aria-label="VIBEZZY World Tap Screen">
-    <header class="top-bar">
-      <div class="mini-brand">
-        <div class="mini-logo-circle" aria-hidden="true">
-          <svg class="mini-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" />
-          </svg>
-          <span class="mini-v">V</span>
+    <div>
+      <header class="top-bar">
+        <div class="mini-brand">
+          <div class="mini-logo-circle" aria-hidden="true">
+            <svg class="mini-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" />
+            </svg>
+            <span class="mini-v">V</span>
+          </div>
+          <span class="mini-brand-name">VIBEZZY</span>
         </div>
-        <span class="mini-brand-name">VIBEZZY</span>
-      </div>
 
-      <div class="balance-pill" aria-live="polite">
-        <span class="balance-label">Game $</span>
-        <span class="balance-value" id="balance-display">$0</span>
-      </div>
-    </header>
+        <div class="balance-pill" aria-live="polite">
+          <span class="balance-label">Game $</span>
+          <span class="balance-value" id="balance-display">$0</span>
+        </div>
+      </header>
 
-    <section class="stats-row" aria-label="Player Stats">
-      <div class="stat-card">
-        <div class="stat-label">Per Tap $</div>
-        <div class="stat-val" id="per-tap-display">$1</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Per Hour $</div>
-        <div class="stat-val" id="per-hour-display">$0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Stage</div>
-        <div class="stat-val stage-val" id="stage-display">Hustler</div>
-      </div>
-    </section>
+      <section class="stats-row" aria-label="Player Stats">
+        <div class="stat-card">
+          <div class="stat-label">Per Tap $</div>
+          <div class="stat-val" id="per-tap-display">$1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Per Hour $</div>
+          <div class="stat-val" id="per-hour-display">$0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Stage</div>
+          <div class="stat-val stage-val" id="stage-display">Hustler</div>
+        </div>
+      </section>
+
+      <!-- STEP 3: Stage Progress Bar -->
+      <section class="stage-progress-card" aria-label="Stage Progress">
+        <div class="stage-progress-header">
+          <span class="stage-route" id="stage-route-display">
+            Hustler → Street Boss <span class="stage-mult">(x1)</span>
+          </span>
+          <span class="stage-taps-count" id="stage-taps-display">0/1000 taps</span>
+        </div>
+        <div class="stage-bar-track">
+          <div class="stage-bar-fill" id="stage-bar-fill"></div>
+        </div>
+      </section>
+    </div>
 
     <section class="center-stage">
       <div class="avatar-wrap">
         <img
-          id="hustler-avatar"
+          id="stage-avatar"
           class="avatar-img"
           src="IMG-20261223-WA2658.jpg"
           alt="Hustler Stage Avatar"
@@ -676,6 +875,63 @@
       const MAX_DAILY_TAPS = 1000;
       const TAP_COOLDOWN_MS = 1000;
 
+      // Full 7-Stage Empire Progression
+      const STAGES = [
+        {
+          name: "Hustler",
+          perTap: 1,
+          multiplier: 1,
+          tapsNeeded: 1000,
+          avatar: "IMG-20261223-WA2658.jpg"
+        },
+        {
+          name: "Street Boss",
+          perTap: 10,
+          multiplier: 1.5,
+          tapsNeeded: 2500,
+          avatar: "IMG-20261224-WA2040.jpg"
+        },
+        {
+          name: "Big Boy",
+          perTap: 50,
+          multiplier: 2,
+          tapsNeeded: 5000,
+          avatar: "IMG-20261224-WA2040.jpg"
+        },
+        {
+          name: "Alhaji",
+          perTap: 250,
+          multiplier: 3,
+          tapsNeeded: 10000,
+          avatar: "IMG-20261224-WA2040.jpg"
+        },
+        {
+          name: "Billionaire",
+          perTap: 1000,
+          multiplier: 5,
+          tapsNeeded: 25000,
+          avatar: "IMG-20261224-WA2040.jpg"
+        },
+        {
+          name: "Dangote Level",
+          perTap: 5000,
+          multiplier: 8,
+          tapsNeeded: 50000,
+          avatar: "IMG-20261224-WA2040.jpg"
+        },
+        {
+          name: "Legend",
+          perTap: 25000,
+          multiplier: 12,
+          tapsNeeded: 0,
+          avatar: "IMG-20261224-WA2040.jpg"
+        }
+      ];
+
+      // Preload Street Boss image so swap on rank up is instant
+      const preloadBoss = new Image();
+      preloadBoss.src = "IMG-20261224-WA2040.jpg";
+
       function getTodayKey() {
         const now = new Date();
         const y = now.getFullYear();
@@ -689,14 +945,16 @@
           version: 1,
           currencyName: "Game $",
           balance: 0,
-          perTap: 1,
+          perTap: STAGES[0].perTap,
           perHour: 0,
           energy: MAX_ENERGY,
           maxEnergy: MAX_ENERGY,
           dailyTaps: 0,
           lastTapDate: getTodayKey(),
           lastTapTime: 0,
-          stage: "Hustler",
+          stageIndex: 0,
+          stage: STAGES[0].name,
+          stageTaps: 0,
           createdAt: Date.now()
         };
       }
@@ -715,11 +973,18 @@
             merged.energy = MAX_ENERGY;
           }
 
-          merged.maxEnergy = MAX_ENERGY;
-          merged.stage = "Hustler";
-          if (typeof merged.perTap !== "number" || merged.perTap < 1) {
-            merged.perTap = 1;
+          if (typeof merged.stageIndex !== "number" || merged.stageIndex < 0 || merged.stageIndex >= STAGES.length) {
+            merged.stageIndex = 0;
           }
+          const currentStage = STAGES[merged.stageIndex];
+          merged.stage = currentStage.name;
+          merged.perTap = currentStage.perTap;
+
+          if (typeof merged.stageTaps !== "number" || merged.stageTaps < 0) {
+            merged.stageTaps = 0;
+          }
+
+          merged.maxEnergy = MAX_ENERGY;
           if (typeof merged.balance !== "number" || merged.balance < 0) {
             merged.balance = 0;
           }
@@ -752,6 +1017,10 @@
       const perTapEl = document.getElementById("per-tap-display");
       const perHourEl = document.getElementById("per-hour-display");
       const stageEl = document.getElementById("stage-display");
+      const stageRouteEl = document.getElementById("stage-route-display");
+      const stageTapsEl = document.getElementById("stage-taps-display");
+      const stageBarFillEl = document.getElementById("stage-bar-fill");
+      const avatarEl = document.getElementById("stage-avatar");
       const energyEl = document.getElementById("energy-display");
       const energyFillEl = document.getElementById("energy-bar-fill");
       const dailyTapsEl = document.getElementById("daily-taps-display");
@@ -759,8 +1028,16 @@
       const cooldownRing = document.getElementById("cooldown-ring-fill");
       const tapHintEl = document.getElementById("tap-hint");
 
+      const rankupBanner = document.getElementById("rankup-banner");
+      const rankupTitleEl = document.getElementById("rankup-title");
+      const rankupPerksEl = document.getElementById("rankup-perks");
+      const rankupCloseBtn = document.getElementById("rankup-close-btn");
+      const confettiCanvas = document.getElementById("confetti-canvas");
+      const confettiCtx = confettiCanvas.getContext("2d");
+
       let cooldownTimer = null;
       let hintTimer = null;
+      let confettiAnimId = null;
 
       function formatDollar(amount) {
         return "$" + Number(amount).toLocaleString("en-US");
@@ -787,11 +1064,127 @@
         }
       }
 
+      function launchGoldConfetti() {
+        if (!confettiCtx) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCanvas.width = w * dpr;
+        confettiCanvas.height = h * dpr;
+        confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ["#FFD700", "#FFF3A8", "#D4AF37", "#C99700", "#FFFFFF"];
+        const pieces = [];
+        for (let i = 0; i < 110; i++) {
+          pieces.push({
+            x: Math.random() * w,
+            y: -20 - Math.random() * (h * 0.45),
+            vx: (Math.random() - 0.5) * 4,
+            vy: 2.5 + Math.random() * 4.5,
+            size: 5 + Math.random() * 7,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.2,
+            color: colors[i % colors.length],
+            alpha: 1
+          });
+        }
+
+        if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+        const start = performance.now();
+
+        function frame(now) {
+          const elapsed = now - start;
+          confettiCtx.clearRect(0, 0, w, h);
+
+          let alive = 0;
+          for (let i = 0; i < pieces.length; i++) {
+            const p = pieces[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vRot;
+            if (elapsed > 2200) {
+              p.alpha = Math.max(0, p.alpha - 0.025);
+            }
+            if (p.y < h + 30 && p.alpha > 0) {
+              alive++;
+              confettiCtx.save();
+              confettiCtx.globalAlpha = p.alpha;
+              confettiCtx.translate(p.x, p.y);
+              confettiCtx.rotate(p.rot);
+              confettiCtx.fillStyle = p.color;
+              confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+              confettiCtx.restore();
+            }
+          }
+
+          if (alive > 0 && elapsed < 4200) {
+            confettiAnimId = requestAnimationFrame(frame);
+          } else {
+            confettiCtx.clearRect(0, 0, w, h);
+            confettiAnimId = null;
+          }
+        }
+
+        confettiAnimId = requestAnimationFrame(frame);
+      }
+
+      function showRankUp(newStage) {
+        rankupTitleEl.textContent = "RANK UP! You are now " + newStage.name.toUpperCase() + "!";
+        rankupPerksEl.textContent =
+          "Per Tap: " + formatDollar(newStage.perTap) + " · Multiplier: x" + newStage.multiplier;
+        rankupBanner.classList.add("show");
+        launchGoldConfetti();
+      }
+
+      rankupCloseBtn.addEventListener("click", function () {
+        rankupBanner.classList.remove("show");
+      });
+
       function renderUI() {
+        const currentStage = STAGES[gameState.stageIndex];
+        const nextStage = STAGES[gameState.stageIndex + 1] || null;
+
         balanceEl.textContent = formatDollar(gameState.balance);
-        perTapEl.textContent = formatDollar(gameState.perTap);
+        perTapEl.textContent = formatDollar(currentStage.perTap);
         perHourEl.textContent = formatDollar(gameState.perHour);
-        stageEl.textContent = gameState.stage;
+        stageEl.textContent = currentStage.name;
+
+        // Avatar sync
+        if (avatarEl.getAttribute("src") !== currentStage.avatar) {
+          avatarEl.setAttribute("src", currentStage.avatar);
+          avatarEl.alt = currentStage.name + " Stage Avatar";
+          avatarEl.classList.remove("rank-pop");
+          void avatarEl.offsetWidth;
+          avatarEl.classList.add("rank-pop");
+        }
+
+        // Stage Progress Bar
+        if (nextStage) {
+          stageRouteEl.innerHTML =
+            currentStage.name +
+            " → " +
+            nextStage.name +
+            ' <span class="stage-mult">(x' +
+            currentStage.multiplier +
+            ")</span>";
+          stageTapsEl.textContent = gameState.stageTaps + "/" + currentStage.tapsNeeded + " taps";
+          const stagePct = Math.max(
+            0,
+            Math.min(100, (gameState.stageTaps / currentStage.tapsNeeded) * 100)
+          );
+          stageBarFillEl.style.width = stagePct + "%";
+        } else {
+          stageRouteEl.innerHTML =
+            currentStage.name +
+            ' <span class="stage-mult">(MAX · x' +
+            currentStage.multiplier +
+            ")</span>";
+          stageTapsEl.textContent = "MAX STAGE";
+          stageBarFillEl.style.width = "100%";
+        }
+
+        // Energy & Daily Taps
         energyEl.textContent = gameState.energy + "/" + gameState.maxEnergy;
         dailyTapsEl.textContent = "Today: " + gameState.dailyTaps + "/" + MAX_DAILY_TAPS;
 
@@ -851,27 +1244,48 @@
           return;
         }
 
-        // Valid tap: +$1 (perTap), -1 Energy, +1 Daily Tap
-        gameState.balance += gameState.perTap;
+        const currentStage = STAGES[gameState.stageIndex];
+        const earned = currentStage.perTap;
+
+        // Apply tap rewards & counters
+        gameState.balance += earned;
         gameState.energy -= 1;
         gameState.dailyTaps += 1;
         gameState.lastTapTime = now;
-        saveState(gameState);
 
-        // Haptic feedback on mobile if available
-        if (navigator.vibrate) {
-          navigator.vibrate(15);
+        // Stage tap counter + Rank Up check
+        let rankedUpTo = null;
+        if (currentStage.tapsNeeded > 0 && gameState.stageIndex < STAGES.length - 1) {
+          gameState.stageTaps += 1;
+          if (gameState.stageTaps >= currentStage.tapsNeeded) {
+            gameState.stageIndex += 1;
+            gameState.stageTaps = 0; // Counter resets after rank up
+            const nextStage = STAGES[gameState.stageIndex];
+            gameState.stage = nextStage.name;
+            gameState.perTap = nextStage.perTap;
+            rankedUpTo = nextStage;
+          }
         }
 
-        // Floating +$1 position
+        saveState(gameState);
+
+        if (navigator.vibrate) {
+          navigator.vibrate(rankedUpTo ? [30, 40, 60] : 15);
+        }
+
+        // Floating +$ gain
         const rect = tapBtn.getBoundingClientRect();
         const clientX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
         const clientY = event && event.clientY ? event.clientY : rect.top + rect.height * 0.35;
-        spawnFloatingGain(clientX, clientY, gameState.perTap);
+        spawnFloatingGain(clientX, clientY, earned);
 
         setHint("Tap the gold coin to earn Game $", false);
         triggerCooldownVisual();
         renderUI();
+
+        if (rankedUpTo) {
+          showRankUp(rankedUpTo);
+        }
       }
 
       tapBtn.addEventListener("click", handleTap);
