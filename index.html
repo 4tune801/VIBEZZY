@@ -2,20 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0a0a" />
   <title>VIBEZZY</title>
 
-  <!-- Catchy Luxury Fonts (Fast Mobile Load) -->
+  <!-- Catchy Luxury Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --bg-black: #0a0a0a;
       --gold: #FFD700;
+      --gold-deep: #C99700;
       --white: #ffffff;
+      --muted: rgba(255, 255, 255, 0.72);
+      --card-bg: rgba(15, 15, 15, 0.78);
+      --gold-border: rgba(255, 215, 0, 0.28);
     }
 
     * {
@@ -23,6 +27,8 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     html,
@@ -33,6 +39,7 @@
       color: var(--white);
       font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       overflow: hidden;
+      touch-action: manipulation;
     }
 
     /* =========================
@@ -56,7 +63,7 @@
       opacity: 0.58;
     }
 
-    /* 60% black overlay so text & buttons stay crisp */
+    /* 60% black overlay */
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -65,19 +72,8 @@
       pointer-events: none;
     }
 
-    /* Main app stage (empty in Step 1, ready for Step 2) */
-    #app {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
     /* =========================
-       SPLASH SCREEN (3 SECONDS)
-       Transparent so World Map stays behind the V
+       STEP 1: SPLASH SCREEN (3s)
        ========================= */
     #splash-screen {
       position: fixed;
@@ -107,9 +103,7 @@
       background: radial-gradient(circle at 50% 35%, rgba(255, 215, 0, 0.14), rgba(10, 10, 10, 0.72) 75%);
       backdrop-filter: blur(2px);
       -webkit-backdrop-filter: blur(2px);
-      box-shadow:
-        0 0 32px rgba(255, 215, 0, 0.3),
-        inset 0 0 20px rgba(255, 215, 0, 0.14);
+      box-shadow: 0 0 32px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.14);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -163,7 +157,6 @@
     }
 
     .brand-tagline {
-      font-family: "Outfit", sans-serif;
       font-size: 13px;
       font-weight: 500;
       letter-spacing: 2.2px;
@@ -171,10 +164,395 @@
       opacity: 0.92;
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
     }
+
+    /* =========================
+       STEP 2: WORLD / TAP SCREEN
+       ========================= */
+    #app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+
+    #app.visible {
+      opacity: 1;
+    }
+
+    /* Top Bar: Small VIBEZZY Logo + Game $ Balance */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mini-logo-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(10, 10, 10, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .mini-crown {
+      width: 10px;
+      height: 7px;
+      margin-bottom: -2px;
+    }
+
+    .mini-v {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--gold);
+    }
+
+    .mini-brand-name {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    .balance-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 1px solid rgba(255, 215, 0, 0.42);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
+    .balance-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .balance-value {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Stats Row: Per Tap $, Per Hour $, Stage */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-val.stage-val {
+      color: var(--white);
+    }
+
+    /* Center Stage: Hustler Avatar standing above Big Gold Coin Tap Button */
+    .center-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 0;
+      padding: 4px 0;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    .avatar-img {
+      height: clamp(160px, 31dvh, 250px);
+      width: auto;
+      max-width: 72vw;
+      object-fit: contain;
+      mix-blend-mode: lighten;
+      pointer-events: none;
+    }
+
+    .avatar-floor-glow {
+      width: 140px;
+      height: 16px;
+      margin-top: -6px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, rgba(255, 215, 0, 0) 72%);
+      pointer-events: none;
+    }
+
+    /* Big Gold Coin Tap Button + 1s Cooldown Ring */
+    .coin-tap-zone {
+      position: relative;
+      width: clamp(128px, 33vw, 154px);
+      height: clamp(128px, 33vw, 154px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cooldown-ring {
+      position: absolute;
+      inset: -8px;
+      width: calc(100% + 16px);
+      height: calc(100% + 16px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .cooldown-ring circle {
+      fill: none;
+      stroke-width: 4;
+      stroke-linecap: round;
+    }
+
+    .cooldown-track {
+      stroke: rgba(255, 215, 0, 0.14);
+    }
+
+    .cooldown-progress {
+      stroke: var(--gold);
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      opacity: 0;
+    }
+
+    .cooldown-progress.active {
+      opacity: 1;
+      animation: cooldownSweep 1s linear forwards;
+    }
+
+    @keyframes cooldownSweep {
+      from {
+        stroke-dashoffset: 440;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .tap-coin-btn {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid #FFF2A6;
+      background: radial-gradient(circle at 32% 28%, #FFF8C9 0%, #FFD700 38%, #D49B00 78%, #8F6500 100%);
+      box-shadow:
+        0 10px 28px rgba(255, 215, 0, 0.34),
+        0 4px 12px rgba(0, 0, 0, 0.85),
+        inset 0 3px 8px rgba(255, 255, 255, 0.6),
+        inset 0 -6px 14px rgba(102, 68, 0, 0.75);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.08s ease, filter 0.15s ease;
+      outline: none;
+    }
+
+    .tap-coin-btn::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      border: 2px dashed rgba(120, 82, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .tap-coin-btn:active {
+      transform: scale(0.93);
+    }
+
+    .tap-coin-btn.cooldown {
+      filter: brightness(0.86);
+    }
+
+    .tap-coin-btn.exhausted {
+      filter: grayscale(0.75) brightness(0.65);
+      cursor: not-allowed;
+    }
+
+    .coin-dollar {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1;
+      color: #5C3D00;
+      text-shadow: 0 1px 0 rgba(255, 246, 184, 0.85);
+    }
+
+    .coin-subtext {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #5C3D00;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .tap-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-height: 18px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    .tap-hint.warn {
+      color: var(--gold);
+    }
+
+    /* Floating +$1 text on tap */
+    .float-gain {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      font-family: "Outfit", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 215, 0, 0.55);
+      animation: floatUpFade 0.75s ease-out forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -20%) scale(0.95);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -150%) scale(1.18);
+      }
+    }
+
+    /* Bottom Energy Panel */
+    .energy-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .energy-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .energy-title {
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .energy-count {
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .energy-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    .energy-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #C99700 0%, #FFD700 60%, #FFF3A8 100%);
+      box-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
+      transition: width 0.2s ease;
+    }
+
+    .daily-meta {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
-  <!-- Fixed Subtle Dotted World Map Background (Stays behind V & entire app) -->
+  <!-- Fixed Subtle Dotted World Map Background -->
   <div class="world-bg" aria-hidden="true">
     <svg class="world-map-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -182,24 +560,14 @@
           <circle cx="3" cy="3" r="1.5" fill="#b38818" />
         </pattern>
       </defs>
-
-      <!-- Stylized World Continents filled with Dark Gold Dots -->
       <g fill="url(#goldDots)">
-        <!-- North America -->
         <path d="M110,95 L235,70 L325,95 L340,145 L290,195 L255,245 L215,255 L170,220 L125,165 Z" />
-        <!-- Greenland -->
         <path d="M360,45 L440,40 L455,85 L395,105 L360,85 Z" />
-        <!-- South America -->
         <path d="M265,280 L335,285 L380,335 L365,415 L315,495 L285,510 L270,435 L255,345 Z" />
-        <!-- Europe -->
         <path d="M510,95 L595,80 L640,105 L625,155 L560,175 L515,155 L495,125 Z" />
-        <!-- Africa -->
         <path d="M515,195 L615,190 L675,245 L665,335 L615,435 L565,445 L535,360 L500,275 Z" />
-        <!-- Asia -->
         <path d="M645,85 L845,75 L985,105 L1035,165 L980,245 L895,275 L795,285 L710,240 L645,175 Z" />
-        <!-- SE Asia Islands -->
         <path d="M870,305 L945,305 L960,330 L880,335 Z" />
-        <!-- Australia -->
         <path d="M885,365 L995,355 L1035,415 L995,465 L905,455 L875,410 Z" />
       </g>
     </svg>
@@ -208,18 +576,11 @@
   <!-- 60% Black Overlay -->
   <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- Splash Screen (3 seconds) -->
+  <!-- STEP 1: Splash Screen (3 seconds) -->
   <div id="splash-screen" role="dialog" aria-label="VIBEZZY Splash Screen">
     <div class="logo-circle">
-      <!-- Small Gold Crown on top of V -->
       <svg class="crown-svg" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path
-          d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z"
-          fill="#FFD700"
-          stroke="#FFD700"
-          stroke-width="2"
-          stroke-linejoin="round"
-        />
+        <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
         <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
       </svg>
       <div class="logo-v">V</div>
@@ -228,39 +589,300 @@
     <p class="brand-tagline">Build Your Future Empire</p>
   </div>
 
-  <!-- Main App Container (Ready for Step 2) -->
-  <main id="app"></main>
+  <!-- STEP 2: WORLD / Tap Screen ONLY -->
+  <main id="app" aria-label="VIBEZZY World Tap Screen">
+    <header class="top-bar">
+      <div class="mini-brand">
+        <div class="mini-logo-circle" aria-hidden="true">
+          <svg class="mini-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" />
+          </svg>
+          <span class="mini-v">V</span>
+        </div>
+        <span class="mini-brand-name">VIBEZZY</span>
+      </div>
+
+      <div class="balance-pill" aria-live="polite">
+        <span class="balance-label">Game $</span>
+        <span class="balance-value" id="balance-display">$0</span>
+      </div>
+    </header>
+
+    <section class="stats-row" aria-label="Player Stats">
+      <div class="stat-card">
+        <div class="stat-label">Per Tap $</div>
+        <div class="stat-val" id="per-tap-display">$1</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Per Hour $</div>
+        <div class="stat-val" id="per-hour-display">$0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Stage</div>
+        <div class="stat-val stage-val" id="stage-display">Hustler</div>
+      </div>
+    </section>
+
+    <section class="center-stage">
+      <div class="avatar-wrap">
+        <img
+          id="hustler-avatar"
+          class="avatar-img"
+          src="IMG-20261223-WA2658.jpg"
+          alt="Hustler Stage Avatar"
+        />
+        <div class="avatar-floor-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="coin-tap-zone">
+        <svg class="cooldown-ring" viewBox="0 0 150 150" aria-hidden="true">
+          <circle class="cooldown-track" cx="75" cy="75" r="70"></circle>
+          <circle class="cooldown-progress" id="cooldown-ring-fill" cx="75" cy="75" r="70"></circle>
+        </svg>
+
+        <button
+          id="tap-coin-btn"
+          class="tap-coin-btn"
+          type="button"
+          aria-label="Tap Gold Coin to Earn Game Dollars"
+        >
+          <span class="coin-dollar">$</span>
+          <span class="coin-subtext">TAP</span>
+        </button>
+      </div>
+
+      <p class="tap-hint" id="tap-hint">Tap the gold coin to earn Game $</p>
+    </section>
+
+    <section class="energy-panel" aria-label="Energy Status">
+      <div class="energy-header">
+        <span class="energy-title">⚡ Energy</span>
+        <span class="energy-count" id="energy-display">1000/1000</span>
+      </div>
+      <div class="energy-bar-track">
+        <div class="energy-bar-fill" id="energy-bar-fill"></div>
+      </div>
+      <div class="daily-meta">
+        <span>1 Tap = 1 Energy · Max 1/sec</span>
+        <span id="daily-taps-display">Today: 0/1000</span>
+      </div>
+    </section>
+  </main>
 
   <script>
     (function () {
       const STORAGE_KEY = "vibezzy_game_state_v1";
+      const MAX_ENERGY = 1000;
+      const MAX_DAILY_TAPS = 1000;
+      const TAP_COOLDOWN_MS = 1000;
 
-      // Initialize localStorage save state (Game $ only)
-      function initGameState() {
+      function getTodayKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return y + "-" + m + "-" + d;
+      }
+
+      function defaultState() {
+        return {
+          version: 1,
+          currencyName: "Game $",
+          balance: 0,
+          perTap: 1,
+          perHour: 0,
+          energy: MAX_ENERGY,
+          maxEnergy: MAX_ENERGY,
+          dailyTaps: 0,
+          lastTapDate: getTodayKey(),
+          lastTapTime: 0,
+          stage: "Hustler",
+          createdAt: Date.now()
+        };
+      }
+
+      function loadState() {
         try {
-          const existing = localStorage.getItem(STORAGE_KEY);
-          if (!existing) {
-            const initialState = {
-              version: 1,
-              currencyName: "Game $",
-              balance: 0,
-              createdAt: Date.now()
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(initialState));
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(defaultState(), parsed);
+
+          const today = getTodayKey();
+          if (merged.lastTapDate !== today) {
+            merged.lastTapDate = today;
+            merged.dailyTaps = 0;
+            merged.energy = MAX_ENERGY;
           }
+
+          merged.maxEnergy = MAX_ENERGY;
+          merged.stage = "Hustler";
+          if (typeof merged.perTap !== "number" || merged.perTap < 1) {
+            merged.perTap = 1;
+          }
+          if (typeof merged.balance !== "number" || merged.balance < 0) {
+            merged.balance = 0;
+          }
+          if (typeof merged.energy !== "number") {
+            merged.energy = MAX_ENERGY;
+          }
+          merged.energy = Math.max(0, Math.min(MAX_ENERGY, merged.energy));
+          return merged;
         } catch (err) {
-          console.warn("localStorage unavailable:", err);
+          console.warn("Failed to load save:", err);
+          return defaultState();
         }
       }
 
-      initGameState();
-
-      // Show splash screen for 3 seconds, then fade out
-      const splash = document.getElementById("splash-screen");
-      setTimeout(function () {
-        if (splash) {
-          splash.classList.add("hidden");
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.warn("Failed to save state:", err);
         }
+      }
+
+      let gameState = loadState();
+      saveState(gameState);
+
+      // DOM elements
+      const splash = document.getElementById("splash-screen");
+      const app = document.getElementById("app");
+      const balanceEl = document.getElementById("balance-display");
+      const perTapEl = document.getElementById("per-tap-display");
+      const perHourEl = document.getElementById("per-hour-display");
+      const stageEl = document.getElementById("stage-display");
+      const energyEl = document.getElementById("energy-display");
+      const energyFillEl = document.getElementById("energy-bar-fill");
+      const dailyTapsEl = document.getElementById("daily-taps-display");
+      const tapBtn = document.getElementById("tap-coin-btn");
+      const cooldownRing = document.getElementById("cooldown-ring-fill");
+      const tapHintEl = document.getElementById("tap-hint");
+
+      let cooldownTimer = null;
+      let hintTimer = null;
+
+      function formatDollar(amount) {
+        return "$" + Number(amount).toLocaleString("en-US");
+      }
+
+      function checkDailyReset() {
+        const today = getTodayKey();
+        if (gameState.lastTapDate !== today) {
+          gameState.lastTapDate = today;
+          gameState.dailyTaps = 0;
+          gameState.energy = MAX_ENERGY;
+          saveState(gameState);
+          return true;
+        }
+        return false;
+      }
+
+      function setHint(text, isWarn) {
+        tapHintEl.textContent = text;
+        if (isWarn) {
+          tapHintEl.classList.add("warn");
+        } else {
+          tapHintEl.classList.remove("warn");
+        }
+      }
+
+      function renderUI() {
+        balanceEl.textContent = formatDollar(gameState.balance);
+        perTapEl.textContent = formatDollar(gameState.perTap);
+        perHourEl.textContent = formatDollar(gameState.perHour);
+        stageEl.textContent = gameState.stage;
+        energyEl.textContent = gameState.energy + "/" + gameState.maxEnergy;
+        dailyTapsEl.textContent = "Today: " + gameState.dailyTaps + "/" + MAX_DAILY_TAPS;
+
+        const pct = Math.max(0, Math.min(100, (gameState.energy / gameState.maxEnergy) * 100));
+        energyFillEl.style.width = pct + "%";
+
+        if (gameState.energy <= 0 || gameState.dailyTaps >= MAX_DAILY_TAPS) {
+          tapBtn.classList.add("exhausted");
+          setHint("Daily limit reached (1000/1000). Come back tomorrow!", true);
+        } else {
+          tapBtn.classList.remove("exhausted");
+        }
+      }
+
+      function spawnFloatingGain(x, y, amount) {
+        const el = document.createElement("div");
+        el.className = "float-gain";
+        el.textContent = "+" + formatDollar(amount);
+        el.style.left = x + "px";
+        el.style.top = y + "px";
+        document.body.appendChild(el);
+        setTimeout(function () {
+          el.remove();
+        }, 760);
+      }
+
+      function triggerCooldownVisual() {
+        tapBtn.classList.add("cooldown");
+        cooldownRing.classList.remove("active");
+        void cooldownRing.offsetWidth;
+        cooldownRing.classList.add("active");
+
+        if (cooldownTimer) clearTimeout(cooldownTimer);
+        cooldownTimer = setTimeout(function () {
+          tapBtn.classList.remove("cooldown");
+          cooldownRing.classList.remove("active");
+        }, TAP_COOLDOWN_MS);
+      }
+
+      function handleTap(event) {
+        checkDailyReset();
+
+        if (gameState.energy <= 0 || gameState.dailyTaps >= MAX_DAILY_TAPS) {
+          renderUI();
+          return;
+        }
+
+        const now = Date.now();
+        if (now - gameState.lastTapTime < TAP_COOLDOWN_MS) {
+          setHint("Max 1 tap per second — wait a moment!", true);
+          if (hintTimer) clearTimeout(hintTimer);
+          hintTimer = setTimeout(function () {
+            if (gameState.energy > 0 && gameState.dailyTaps < MAX_DAILY_TAPS) {
+              setHint("Tap the gold coin to earn Game $", false);
+            }
+          }, 900);
+          return;
+        }
+
+        // Valid tap: +$1 (perTap), -1 Energy, +1 Daily Tap
+        gameState.balance += gameState.perTap;
+        gameState.energy -= 1;
+        gameState.dailyTaps += 1;
+        gameState.lastTapTime = now;
+        saveState(gameState);
+
+        // Haptic feedback on mobile if available
+        if (navigator.vibrate) {
+          navigator.vibrate(15);
+        }
+
+        // Floating +$1 position
+        const rect = tapBtn.getBoundingClientRect();
+        const clientX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+        const clientY = event && event.clientY ? event.clientY : rect.top + rect.height * 0.35;
+        spawnFloatingGain(clientX, clientY, gameState.perTap);
+
+        setHint("Tap the gold coin to earn Game $", false);
+        triggerCooldownVisual();
+        renderUI();
+      }
+
+      tapBtn.addEventListener("click", handleTap);
+
+      // Initial render
+      renderUI();
+
+      // Show Splash Screen for 3 seconds, then reveal World / Tap Screen
+      setTimeout(function () {
+        if (splash) splash.classList.add("hidden");
+        if (app) app.classList.add("visible");
       }, 3000);
     })();
   </script>
