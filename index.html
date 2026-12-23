@@ -166,7 +166,7 @@
     }
 
     /* =========================
-       STEP 2 & 3: WORLD / TAP SCREEN
+       STEP 2, 3 & 4: WORLD / TAP SCREEN
        ========================= */
     #app {
       position: relative;
@@ -187,7 +187,7 @@
       opacity: 1;
     }
 
-    /* Top Bar: Small VIBEZZY Logo + Game $ Balance */
+    /* Top Bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -268,7 +268,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Stats Row: Per Tap $, Per Hour $, Stage */
+    /* Stats Row */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -307,7 +307,7 @@
       font-size: 13px;
     }
 
-    /* STEP 3: Stage Progress Bar Card */
+    /* Stage Progress Bar Card */
     .stage-progress-card {
       margin-top: 8px;
       background: var(--card-bg);
@@ -365,6 +365,65 @@
       transition: width 0.25s ease;
     }
 
+    /* STEP 4: Inline Rank-Up Requirement Row (Buy Keke) */
+    .stage-req-row {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 215, 0, 0.16);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .stage-req-row.visible {
+      display: flex;
+    }
+
+    .stage-req-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stage-req-label.done {
+      color: var(--gold);
+    }
+
+    .buy-req-btn {
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 4px 11px;
+      background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%);
+      color: #2b1d00;
+      font-family: "Outfit", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.25);
+    }
+
+    .buy-req-btn:active {
+      transform: scale(0.95);
+    }
+
+    .buy-req-btn.locked {
+      background: rgba(255, 215, 0, 0.1);
+      color: var(--gold);
+      border-color: rgba(255, 215, 0, 0.35);
+      box-shadow: none;
+    }
+
+    .buy-req-btn.owned {
+      background: rgba(255, 215, 0, 0.16);
+      color: var(--gold);
+      border-color: rgba(255, 215, 0, 0.5);
+      cursor: default;
+      box-shadow: none;
+    }
+
     /* Center Stage: Avatar standing above Big Gold Coin Tap Button */
     .center-stage {
       flex: 1;
@@ -387,7 +446,7 @@
     }
 
     .avatar-img {
-      height: clamp(142px, 27dvh, 226px);
+      height: clamp(134px, 25dvh, 218px);
       width: auto;
       max-width: 72vw;
       object-fit: contain;
@@ -418,8 +477,8 @@
     /* Big Gold Coin Tap Button + 1s Cooldown Ring */
     .coin-tap-zone {
       position: relative;
-      width: clamp(120px, 31vw, 146px);
-      height: clamp(120px, 31vw, 146px);
+      width: clamp(118px, 30vw, 144px);
+      height: clamp(118px, 30vw, 144px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -621,7 +680,7 @@
     }
 
     /* =========================
-       STEP 3: RANK UP + GOLD CONFETTI
+       RANK UP + GOLD CONFETTI
        ========================= */
     #confetti-canvas {
       position: fixed;
@@ -767,13 +826,13 @@
         <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
         <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
       </svg>
-      <h2 class="rankup-title" id="rankup-title">RANK UP! You are now STREET BOSS!</h2>
-      <p class="rankup-perks" id="rankup-perks">Per Tap: $10 · Multiplier: x1.5</p>
+      <h2 class="rankup-title" id="rankup-title">RANK UP! You are now BIG BOY!</h2>
+      <p class="rankup-perks" id="rankup-perks">Per Tap: $50 · Multiplier: x2</p>
       <button type="button" class="rankup-btn" id="rankup-close-btn">Keep Grinding</button>
     </div>
   </div>
 
-  <!-- STEP 2 & 3: WORLD / Tap Screen -->
+  <!-- WORLD / Tap Screen -->
   <main id="app" aria-label="VIBEZZY World Tap Screen">
     <div>
       <header class="top-bar">
@@ -808,7 +867,7 @@
         </div>
       </section>
 
-      <!-- STEP 3: Stage Progress Bar -->
+      <!-- Stage Progress Bar + Requirement (e.g. Keke) -->
       <section class="stage-progress-card" aria-label="Stage Progress">
         <div class="stage-progress-header">
           <span class="stage-route" id="stage-route-display">
@@ -818,6 +877,10 @@
         </div>
         <div class="stage-bar-track">
           <div class="stage-bar-fill" id="stage-bar-fill"></div>
+        </div>
+        <div class="stage-req-row" id="stage-req-row">
+          <span class="stage-req-label" id="stage-req-label">Requirement: Buy Keke</span>
+          <button type="button" class="buy-req-btn" id="buy-req-btn">Buy Keke ($5,000)</button>
         </div>
       </section>
     </div>
@@ -875,62 +938,75 @@
       const MAX_DAILY_TAPS = 1000;
       const TAP_COOLDOWN_MS = 1000;
 
-      // Full 7-Stage Empire Progression
+      // Full 7-Stage Empire Progression (Steps 2, 3 & 4)
       const STAGES = [
         {
           name: "Hustler",
           perTap: 1,
           multiplier: 1,
           tapsNeeded: 1000,
-          avatar: "IMG-20261223-WA2658.jpg"
+          avatar: "IMG-20261223-WA2658.jpg",
+          requirement: null
         },
         {
           name: "Street Boss",
           perTap: 10,
           multiplier: 1.5,
-          tapsNeeded: 2500,
-          avatar: "IMG-20261224-WA2040.jpg"
+          tapsNeeded: 1000,
+          avatar: "IMG-20261224-WA2040.jpg",
+          requirement: {
+            key: "keke",
+            label: "Keke",
+            price: 5000
+          }
         },
         {
           name: "Big Boy",
           perTap: 50,
           multiplier: 2,
-          tapsNeeded: 5000,
-          avatar: "IMG-20261224-WA2040.jpg"
+          tapsNeeded: 2500,
+          avatar: "IMG-20261224-WA3250.jpg",
+          requirement: null
         },
         {
           name: "Alhaji",
           perTap: 250,
           multiplier: 3,
-          tapsNeeded: 10000,
-          avatar: "IMG-20261224-WA2040.jpg"
+          tapsNeeded: 5000,
+          avatar: "IMG-20261224-WA3250.jpg",
+          requirement: null
         },
         {
           name: "Billionaire",
           perTap: 1000,
           multiplier: 5,
-          tapsNeeded: 25000,
-          avatar: "IMG-20261224-WA2040.jpg"
+          tapsNeeded: 10000,
+          avatar: "IMG-20261224-WA3250.jpg",
+          requirement: null
         },
         {
           name: "Dangote Level",
           perTap: 5000,
           multiplier: 8,
-          tapsNeeded: 50000,
-          avatar: "IMG-20261224-WA2040.jpg"
+          tapsNeeded: 25000,
+          avatar: "IMG-20261224-WA3250.jpg",
+          requirement: null
         },
         {
           name: "Legend",
           perTap: 25000,
           multiplier: 12,
           tapsNeeded: 0,
-          avatar: "IMG-20261224-WA2040.jpg"
+          avatar: "IMG-20261224-WA3250.jpg",
+          requirement: null
         }
       ];
 
-      // Preload Street Boss image so swap on rank up is instant
-      const preloadBoss = new Image();
-      preloadBoss.src = "IMG-20261224-WA2040.jpg";
+      // Preload Street Boss & Big Boy images for instant swap on rank up
+      ["IMG-20261224-WA2040.jpg", "IMG-20261224-WA3250.jpg"].forEach(function (src) {
+        const img = new Image();
+        img.src = src;
+      });
 
       function getTodayKey() {
         const now = new Date();
@@ -955,6 +1031,9 @@
           stageIndex: 0,
           stage: STAGES[0].name,
           stageTaps: 0,
+          ownedAssets: {
+            keke: false
+          },
           createdAt: Date.now()
         };
       }
@@ -965,6 +1044,7 @@
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           const merged = Object.assign(defaultState(), parsed);
+          merged.ownedAssets = Object.assign({ keke: false }, parsed.ownedAssets || {});
 
           const today = getTodayKey();
           if (merged.lastTapDate !== today) {
@@ -982,6 +1062,9 @@
 
           if (typeof merged.stageTaps !== "number" || merged.stageTaps < 0) {
             merged.stageTaps = 0;
+          }
+          if (currentStage.tapsNeeded > 0 && merged.stageTaps > currentStage.tapsNeeded) {
+            merged.stageTaps = currentStage.tapsNeeded;
           }
 
           merged.maxEnergy = MAX_ENERGY;
@@ -1020,6 +1103,9 @@
       const stageRouteEl = document.getElementById("stage-route-display");
       const stageTapsEl = document.getElementById("stage-taps-display");
       const stageBarFillEl = document.getElementById("stage-bar-fill");
+      const stageReqRowEl = document.getElementById("stage-req-row");
+      const stageReqLabelEl = document.getElementById("stage-req-label");
+      const buyReqBtn = document.getElementById("buy-req-btn");
       const avatarEl = document.getElementById("stage-avatar");
       const energyEl = document.getElementById("energy-display");
       const energyFillEl = document.getElementById("energy-bar-fill");
@@ -1062,6 +1148,21 @@
         } else {
           tapHintEl.classList.remove("warn");
         }
+      }
+
+      function isRequirementMet(stage) {
+        if (!stage.requirement) return true;
+        return Boolean(gameState.ownedAssets && gameState.ownedAssets[stage.requirement.key]);
+      }
+
+      function performRankUp() {
+        if (gameState.stageIndex >= STAGES.length - 1) return null;
+        gameState.stageIndex += 1;
+        gameState.stageTaps = 0; // Counter resets after rank up
+        const nextStage = STAGES[gameState.stageIndex];
+        gameState.stage = nextStage.name;
+        gameState.perTap = nextStage.perTap;
+        return nextStage;
       }
 
       function launchGoldConfetti() {
@@ -1141,6 +1242,44 @@
         rankupBanner.classList.remove("show");
       });
 
+      function handleBuyRequirement() {
+        const currentStage = STAGES[gameState.stageIndex];
+        if (!currentStage.requirement) return;
+
+        const req = currentStage.requirement;
+        if (isRequirementMet(currentStage)) return;
+
+        if (gameState.balance < req.price) {
+          setHint("Need " + formatDollar(req.price) + " Game $ to buy " + req.label + "!", true);
+          return;
+        }
+
+        gameState.balance -= req.price;
+        gameState.ownedAssets[req.key] = true;
+
+        let rankedUpTo = null;
+        if (currentStage.tapsNeeded > 0 && gameState.stageTaps >= currentStage.tapsNeeded) {
+          rankedUpTo = performRankUp();
+        }
+
+        saveState(gameState);
+
+        if (navigator.vibrate) {
+          navigator.vibrate(rankedUpTo ? [30, 40, 60] : 20);
+        }
+
+        if (rankedUpTo) {
+          setHint("Tap the gold coin to earn Game $", false);
+          renderUI();
+          showRankUp(rankedUpTo);
+        } else {
+          setHint(req.label + " bought! Finish " + currentStage.tapsNeeded + " taps to rank up!", true);
+          renderUI();
+        }
+      }
+
+      buyReqBtn.addEventListener("click", handleBuyRequirement);
+
       function renderUI() {
         const currentStage = STAGES[gameState.stageIndex];
         const nextStage = STAGES[gameState.stageIndex + 1] || null;
@@ -1182,6 +1321,30 @@
             ")</span>";
           stageTapsEl.textContent = "MAX STAGE";
           stageBarFillEl.style.width = "100%";
+        }
+
+        // Stage Rank-Up Requirement Row (e.g. Keke for Street Boss -> Big Boy)
+        if (currentStage.requirement) {
+          const req = currentStage.requirement;
+          const owned = isRequirementMet(currentStage);
+          stageReqRowEl.classList.add("visible");
+
+          if (owned) {
+            stageReqLabelEl.textContent = "Requirement: ✓ " + req.label + " Owned";
+            stageReqLabelEl.classList.add("done");
+            buyReqBtn.textContent = "✓ Owned";
+            buyReqBtn.className = "buy-req-btn owned";
+            buyReqBtn.disabled = true;
+          } else {
+            stageReqLabelEl.textContent = "Requirement: Buy " + req.label;
+            stageReqLabelEl.classList.remove("done");
+            buyReqBtn.textContent = "Buy " + req.label + " (" + formatDollar(req.price) + ")";
+            buyReqBtn.className =
+              gameState.balance >= req.price ? "buy-req-btn" : "buy-req-btn locked";
+            buyReqBtn.disabled = false;
+          }
+        } else {
+          stageReqRowEl.classList.remove("visible");
         }
 
         // Energy & Daily Taps
@@ -1253,17 +1416,17 @@
         gameState.dailyTaps += 1;
         gameState.lastTapTime = now;
 
-        // Stage tap counter + Rank Up check
+        // Stage tap counter + Rank Up check (taps + optional asset requirement)
         let rankedUpTo = null;
+        let waitingForReq = false;
         if (currentStage.tapsNeeded > 0 && gameState.stageIndex < STAGES.length - 1) {
-          gameState.stageTaps += 1;
+          gameState.stageTaps = Math.min(currentStage.tapsNeeded, gameState.stageTaps + 1);
           if (gameState.stageTaps >= currentStage.tapsNeeded) {
-            gameState.stageIndex += 1;
-            gameState.stageTaps = 0; // Counter resets after rank up
-            const nextStage = STAGES[gameState.stageIndex];
-            gameState.stage = nextStage.name;
-            gameState.perTap = nextStage.perTap;
-            rankedUpTo = nextStage;
+            if (isRequirementMet(currentStage)) {
+              rankedUpTo = performRankUp();
+            } else {
+              waitingForReq = true;
+            }
           }
         }
 
@@ -1279,7 +1442,22 @@
         const clientY = event && event.clientY ? event.clientY : rect.top + rect.height * 0.35;
         spawnFloatingGain(clientX, clientY, earned);
 
-        setHint("Tap the gold coin to earn Game $", false);
+        if (waitingForReq && currentStage.requirement) {
+          setHint(
+            currentStage.tapsNeeded +
+              "/" +
+              currentStage.tapsNeeded +
+              " taps done! Buy " +
+              currentStage.requirement.label +
+              " (" +
+              formatDollar(currentStage.requirement.price) +
+              ") to rank up!",
+            true
+          );
+        } else {
+          setHint("Tap the gold coin to earn Game $", false);
+        }
+
         triggerCooldownVisual();
         renderUI();
 
