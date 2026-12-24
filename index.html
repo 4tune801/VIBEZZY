@@ -37,15 +37,15 @@
     .brand-title { font-family: "Cinzel", Georgia, serif; font-size: 38px; font-weight: 900; letter-spacing: 7px; text-transform: uppercase; margin-bottom: 10px; background: linear-gradient(180deg, #FFF4B8 0%, #FFD700 50%, #D49B00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     .brand-tagline { font-size: 13px; font-weight: 500; letter-spacing: 2.2px; color: var(--white); opacity: 0.92; }
 
-    /* App Container */
+    /* App Shell */
     #app { position: relative; z-index: 2; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; opacity: 0; transition: opacity 0.45s ease; }
     #app.visible { opacity: 1; }
 
-    /* 4 Separate Pages: ONLY active page shows; others display: none */
-    .page { display: none; width: 100%; height: 100dvh; padding: calc(10px + env(safe-area-inset-top)) 14px calc(78px + env(safe-area-inset-bottom)); flex-direction: column; }
+    /* 5 Separate Pages: ONLY active page shows; others display: none */
+    .page { display: none; width: 100%; height: 100dvh; padding: calc(10px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom)); flex-direction: column; }
     .page.active { display: flex; }
 
-    /* Shared Buttons & Cards */
+    /* Shared Cards & Buttons */
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
     .gold-btn { border: 1px solid var(--gold); border-radius: 999px; padding: 7px 13px; background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%); color: #2b1d00; font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(255,215,0,0.25); flex-shrink: 0; }
     .gold-btn:active { transform: scale(0.96); }
@@ -53,7 +53,7 @@
     .gold-btn.maxed { background: rgba(255,255,255,0.08); color: var(--gold); border-color: rgba(255,215,0,0.35); box-shadow: none; cursor: default; }
 
     /* ====================
-       PAGE 1: WORLD ONLY
+       WORLD PAGE
        ==================== */
     #page-world { justify-content: space-between; overflow: hidden; }
     .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 16px; }
@@ -85,12 +85,12 @@
 
     .world-center { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4px 0; }
     .avatar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin-bottom: 6px; }
-    .avatar-img { height: clamp(148px, 28dvh, 236px); width: auto; max-width: 74vw; object-fit: contain; mix-blend-mode: lighten; pointer-events: none; transition: transform 0.35s ease, opacity 0.25s ease; }
+    .avatar-img { height: clamp(144px, 27dvh, 232px); width: auto; max-width: 74vw; object-fit: contain; mix-blend-mode: lighten; pointer-events: none; transition: transform 0.35s ease, opacity 0.25s ease; }
     .avatar-img.rank-pop { animation: avatarRankPop 0.65s ease; }
     @keyframes avatarRankPop { 0%{transform:scale(0.92);opacity:0.6} 60%{transform:scale(1.06);opacity:1} 100%{transform:scale(1);opacity:1} }
     .avatar-floor-glow { width: 144px; height: 14px; margin-top: -6px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,215,0,0.3) 0%, rgba(255,215,0,0) 72%); pointer-events: none; }
 
-    .coin-tap-zone { position: relative; width: clamp(124px, 31vw, 150px); height: clamp(124px, 31vw, 150px); display: flex; align-items: center; justify-content: center; }
+    .coin-tap-zone { position: relative; width: clamp(122px, 30vw, 148px); height: clamp(122px, 30vw, 148px); display: flex; align-items: center; justify-content: center; }
     .tap-coin-btn { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #FFF2A6; background: radial-gradient(circle at 32% 28%, #FFF8C9 0%, #FFD700 38%, #D49B00 78%, #8F6500 100%); box-shadow: 0 10px 26px rgba(255,215,0,0.34), 0 4px 12px rgba(0,0,0,0.85), inset 0 3px 8px rgba(255,255,255,0.6), inset 0 -6px 14px rgba(102,68,0,0.75); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; outline: none; touch-action: manipulation; }
     .tap-coin-btn::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed rgba(120,82,0,0.45); pointer-events: none; }
     .tap-coin-btn.pop { animation: coinPop 0.1s ease-out; }
@@ -103,16 +103,33 @@
     @keyframes floatUpFade { 0%{opacity:1;transform:translate(-50%,-20%) scale(0.95)} 100%{opacity:0;transform:translate(-50%,-150%) scale(1.18)} }
 
     /* ====================
-       PAGE HEADERS (INVEST / TASKS / PROFILE)
+       SHARED SUBPAGE HEADERS
        ==================== */
     .page-header { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; margin-bottom: 10px; border-radius: 14px; }
     .page-title { font-family: "Cinzel", Georgia, serif; font-size: 17px; font-weight: 900; color: var(--gold); letter-spacing: 1.5px; }
     .page-sub-right { text-align: right; font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
     .page-sub-right span { color: var(--gold); font-weight: 800; }
-    .page-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+    .page-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
 
     /* ====================
-       PAGE 2: INVEST ONLY
+       EMPIRE PAGE (BIKES WITH REAL PICTURES)
+       ==================== */
+    .empire-section-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; margin-bottom: 8px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+    .empire-section-title { color: var(--white); letter-spacing: 0.8px; text-transform: uppercase; }
+    .empire-section-count { color: var(--gold); }
+
+    .bike-card { padding: 10px 12px; display: flex; align-items: center; gap: 12px; }
+    .bike-card.locked-bike { border-color: rgba(255,255,255,0.16); opacity: 0.9; }
+    .bike-img { width: 96px; height: 70px; object-fit: contain; mix-blend-mode: lighten; background: transparent; flex-shrink: 0; pointer-events: none; }
+    .bike-info { flex: 1; min-width: 0; }
+    .bike-name { font-size: 14px; font-weight: 800; color: var(--white); line-height: 1.2; }
+    .bike-price { font-size: 12px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .bike-stats { font-size: 11px; font-weight: 600; color: #ffe875; margin-top: 2px; }
+    .bike-unlock { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .bike-unlock.locked { color: #ffb3b3; }
+
+    /* ====================
+       INVEST PAGE
        ==================== */
     .biz-box { padding: 11px 12px; }
     .biz-box.locked-biz { border-color: rgba(255,255,255,0.16); opacity: 0.92; }
@@ -133,7 +150,7 @@
     .upg-btn { padding: 6px 10px; font-size: 11px; }
 
     /* ====================
-       PAGE 3: TASKS ONLY
+       TASK PAGE
        ==================== */
     .task-card { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .task-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -145,7 +162,7 @@
     .task-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #B8860B, #FFD700); transition: width 0.2s ease; }
 
     /* ====================
-       PAGE 4: PROFILE ONLY
+       PROFILE PAGE
        ==================== */
     .profile-hero { padding: 14px; display: flex; align-items: center; gap: 14px; }
     .profile-avatar-box { width: 78px; height: 96px; border-radius: 14px; border: 1.5px solid var(--gold); background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
@@ -158,23 +175,41 @@
     .profile-nw span { color: var(--gold); font-weight: 800; }
 
     .profile-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .p-stat { padding: 12px; text-align: center; }
+    .p-stat { padding: 11px; text-align: center; }
     .p-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
-    .p-stat-val { font-size: 17px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .p-stat-val { font-size: 16px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
 
     .settings-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
     .settings-heading { font-family: "Cinzel", Georgia, serif; font-size: 13px; font-weight: 900; color: var(--gold); letter-spacing: 1px; }
     .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; }
     .danger-btn { border: 1px solid rgba(255,95,95,0.6); border-radius: 999px; padding: 7px 14px; background: rgba(255,70,70,0.16); color: #ff9c9c; font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    /* Fixed 4-Tab Bottom Navigation */
-    .bottom-nav { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px; z-index: 100; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; background: rgba(12, 12, 12, 0.94); border: 1px solid var(--border); border-radius: 16px; padding: 5px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0,0,0,0.8); }
-    .nav-btn { border: 1px solid transparent; border-radius: 11px; padding: 7px 4px; background: transparent; color: var(--muted); font-family: "Outfit", sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background 0.15s ease, color 0.15s ease; }
+    /* Fixed 5-Tab Bottom Navigation: EMPIRE | INVEST | WORLD (Middle Big Gold) | TASK | PROFILE */
+    .bottom-nav { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 460px; z-index: 100; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4px; background: rgba(12, 12, 12, 0.95); border: 1px solid var(--border); border-radius: 18px; padding: 5px 6px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0,0,0,0.85); }
+    .nav-btn { border: 1px solid transparent; border-radius: 11px; padding: 7px 2px; background: transparent; color: var(--muted); font-family: "Outfit", sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease; }
     .nav-icon { font-size: 15px; line-height: 1; }
     .nav-btn.active { background: linear-gradient(135deg, rgba(255,215,0,0.22), rgba(201,151,0,0.14)); border-color: rgba(255,215,0,0.52); color: var(--gold); }
 
+    /* Middle Big Gold WORLD Button */
+    .nav-btn.nav-world-center {
+      margin-top: -16px;
+      padding: 10px 4px;
+      border-radius: 16px;
+      border: 2px solid #FFF2A6;
+      background: linear-gradient(145deg, #FFF5B5 0%, #FFD700 48%, #C99700 100%);
+      color: #2b1d00;
+      font-size: 10.5px;
+      font-weight: 900;
+      box-shadow: 0 4px 18px rgba(255,215,0,0.45), 0 4px 10px rgba(0,0,0,0.8);
+    }
+    .nav-btn.nav-world-center .nav-icon { font-size: 18px; }
+    .nav-btn.nav-world-center.active {
+      box-shadow: 0 0 24px rgba(255,215,0,0.75), 0 4px 12px rgba(0,0,0,0.85);
+      transform: translateY(-2px);
+    }
+
     /* Toast */
-    #toast { position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); z-index: 980; background: rgba(15, 13, 5, 0.96); border: 1.5px solid var(--gold); color: var(--gold); padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 24px rgba(0,0,0,0.85), 0 0 18px rgba(255,215,0,0.3); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    #toast { position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); z-index: 980; background: rgba(15, 13, 5, 0.96); border: 1.5px solid var(--gold); color: var(--gold); padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 24px rgba(0,0,0,0.85), 0 0 18px rgba(255,215,0,0.3); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Modals + Confetti */
@@ -246,7 +281,35 @@
 
   <!-- App Shell -->
   <main id="app">
-    <!-- PAGE 1: WORLD PAGE ONLY -->
+    <!-- PAGE 1: EMPIRE PAGE ONLY -->
+    <section id="page-empire" class="page" aria-label="EMPIRE Page">
+      <header class="page-header card">
+        <span class="page-title">EMPIRE</span>
+        <div class="page-sub-right">
+          Game $: <span id="empire-balance">$0</span><br />
+          Empire Value: <span id="empire-value-display">$0</span>
+        </div>
+      </header>
+      <div class="empire-section-bar card">
+        <span class="empire-section-title">BIKES</span>
+        <span class="empire-section-count" id="bikes-count-display">Bikes: 0/8 owned</span>
+      </div>
+      <div class="page-scroll" id="bikes-list"></div>
+    </section>
+
+    <!-- PAGE 2: INVEST PAGE ONLY -->
+    <section id="page-invest" class="page" aria-label="INVEST Page">
+      <header class="page-header card">
+        <span class="page-title">INVEST</span>
+        <div class="page-sub-right">
+          Game $: <span id="invest-balance">$0</span><br />
+          Business Value: <span id="assets-value-display">$0</span>
+        </div>
+      </header>
+      <div class="page-scroll" id="biz-list"></div>
+    </section>
+
+    <!-- PAGE 3: WORLD PAGE ONLY (Default) -->
     <section id="page-world" class="page active" aria-label="WORLD Page">
       <div>
         <header class="top-bar card">
@@ -296,20 +359,8 @@
       </div>
     </section>
 
-    <!-- PAGE 2: INVEST PAGE ONLY -->
-    <section id="page-invest" class="page" aria-label="INVEST Page">
-      <header class="page-header card">
-        <span class="page-title">INVEST</span>
-        <div class="page-sub-right">
-          Game $: <span id="invest-balance">$0</span><br />
-          Business Value: <span id="assets-value-display">$0</span>
-        </div>
-      </header>
-      <div class="page-scroll" id="biz-list"></div>
-    </section>
-
-    <!-- PAGE 3: TASKS PAGE ONLY -->
-    <section id="page-tasks" class="page" aria-label="TASKS Page">
+    <!-- PAGE 4: TASK PAGE ONLY -->
+    <section id="page-tasks" class="page" aria-label="TASK Page">
       <header class="page-header card">
         <span class="page-title">DAILY TASKS</span>
         <div class="page-sub-right">
@@ -320,7 +371,7 @@
       <div class="page-scroll" id="tasks-list"></div>
     </section>
 
-    <!-- PAGE 4: PROFILE PAGE ONLY -->
+    <!-- PAGE 5: PROFILE PAGE ONLY -->
     <section id="page-profile" class="page" aria-label="PROFILE Page">
       <header class="page-header card">
         <span class="page-title">PROFILE</span>
@@ -345,7 +396,7 @@
           <div class="p-stat card"><div class="p-stat-label">Total Taps</div><div class="p-stat-val" id="profile-total-taps">0</div></div>
           <div class="p-stat card"><div class="p-stat-label">Total Businesses</div><div class="p-stat-val" id="profile-total-biz">0</div></div>
           <div class="p-stat card"><div class="p-stat-label">Total Earnings</div><div class="p-stat-val" id="profile-total-earnings">$0</div></div>
-          <div class="p-stat card"><div class="p-stat-label">Per Hour $</div><div class="p-stat-val" id="profile-per-hour">$0/hr</div></div>
+          <div class="p-stat card"><div class="p-stat-label">Empire Bikes</div><div class="p-stat-val" id="profile-total-bikes">0 / 8</div></div>
         </div>
 
         <div class="settings-card card">
@@ -362,11 +413,12 @@
       </div>
     </section>
 
-    <!-- Fixed 4-Tab Bottom Navigation -->
+    <!-- Fixed 5-Tab Bottom Navigation: EMPIRE | INVEST | WORLD (Middle Big Gold) | TASK | PROFILE -->
     <nav class="bottom-nav" aria-label="Main Navigation">
-      <button type="button" class="nav-btn active" data-page="world"><span class="nav-icon">🌍</span><span>WORLD</span></button>
+      <button type="button" class="nav-btn" data-page="empire"><span class="nav-icon">👑</span><span>EMPIRE</span></button>
       <button type="button" class="nav-btn" data-page="invest"><span class="nav-icon">💼</span><span>INVEST</span></button>
-      <button type="button" class="nav-btn" data-page="tasks"><span class="nav-icon">✅</span><span>TASKS</span></button>
+      <button type="button" class="nav-btn nav-world-center active" data-page="world"><span class="nav-icon">🌍</span><span>WORLD</span></button>
+      <button type="button" class="nav-btn" data-page="tasks"><span class="nav-icon">✅</span><span>TASK</span></button>
       <button type="button" class="nav-btn" data-page="profile"><span class="nav-icon">👤</span><span>PROFILE</span></button>
     </nav>
   </main>
@@ -383,6 +435,18 @@
         { name: "Big Boy", minNetWorth: 10000, baseTap: 50, multiplier: 2, avatar: "IMG-20261224-WA3250.jpg" },
         { name: "Alhaji", minNetWorth: 100000, baseTap: 200, multiplier: 3, avatar: "IMG-20261224-WA2196.jpg" },
         { name: "Odogwu", minNetWorth: 1000000, baseTap: 1000, multiplier: 5, avatar: "IMG-20261224-WA0326.jpg" }
+      ];
+
+      // 8 Real-Picture Empire Bikes
+      const BIKES_CATALOG = [
+        { id: "okada", name: "Okada", image: "IMG-20261224-WA8906.jpg", cost: 2000, addTap: 5, addHour: 100, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "vespa", name: "Vespa Scooter", image: "IMG-20261224-WA2481.jpg", cost: 3000, addTap: 6, addHour: 150, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "atv", name: "ATV Quad Bike", image: "IMG-20261224-WA4830.jpg", cost: 4000, addTap: 8, addHour: 200, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "power_bike", name: "Power Bike", image: "IMG-20261224-WA7462.jpg", cost: 5000, addTap: 10, addHour: 250, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "dirt_bike", name: "Dirt Bike", image: "IMG-20261224-WA1934.jpg", cost: 6500, addTap: 12, addHour: 300, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "big_power_bike", name: "Big Power Bike", image: "IMG-20261224-WA6542.jpg", cost: 8000, addTap: 15, addHour: 400, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "harley", name: "Harley Davidson", image: "IMG-20261224-WA1361.jpg", cost: 12000, addTap: 20, addHour: 600, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "ducati", name: "Ducati Superbike", image: "IMG-20261224-WA6264.jpg", cost: 18000, addTap: 28, addHour: 900, minRankIdx: 3, unlockLabel: "Alhaji" }
       ];
 
       const BUSINESS_CATALOG = [
@@ -446,7 +510,7 @@
 
       function defaultState() {
         return {
-          version: 4,
+          version: 5,
           currencyName: "Game $",
           username: "Boss",
           haptics: true,
@@ -455,6 +519,7 @@
           totalTaps: 0,
           owned: { keke: false, pos: false, barbing: false, stall: false, station: false },
           upgrades: { keke_rider: 0, pos_stock: 0, barbing_barber: 0, stall_goods: 0, station_pump: 0, station_tanker: 0, station_attendant: 0 },
+          empireBikes: {},
           daily: { date: getTodayKey(), taps: 0, claimed: {} },
           stageIndex: 0,
           lastOnlineTime: Date.now(),
@@ -490,6 +555,12 @@
 
           if (parsed.upgrades) {
             Object.keys(state.upgrades).forEach(function (k) { state.upgrades[k] = Math.max(0, Math.floor(Number(parsed.upgrades[k]) || 0)); });
+          }
+
+          if (parsed.empireBikes && typeof parsed.empireBikes === "object") {
+            BIKES_CATALOG.forEach(function (bk) {
+              if (parsed.empireBikes[bk.id]) state.empireBikes[bk.id] = true;
+            });
           }
 
           if (parsed.daily && parsed.daily.date === getTodayKey()) {
@@ -552,16 +623,30 @@
           perBiz[b.id] = { owned: isOwned, value: thisVal, tap: thisTap, hour: thisHour };
         }
 
-        const netWorth = state.balance + businessValue;
+        // Empire Bikes
+        let empireValue = 0, empireTap = 0, empireHour = 0, ownedBikesCount = 0;
+        for (let k = 0; k < BIKES_CATALOG.length; k++) {
+          const bk = BIKES_CATALOG[k];
+          if (state.empireBikes && state.empireBikes[bk.id]) {
+            ownedBikesCount++;
+            empireValue += bk.cost;
+            empireTap += bk.addTap;
+            empireHour += bk.addHour;
+          }
+        }
+
+        const netWorth = state.balance + businessValue + empireValue;
         const rankIdx = getRankIndex(netWorth);
         const rank = RANKS[rankIdx];
         return {
           businessValue: businessValue,
+          empireValue: empireValue,
+          ownedBikesCount: ownedBikesCount,
           netWorth: netWorth,
           rankIdx: rankIdx,
           rank: rank,
-          perTap: rank.baseTap + bizTap,
-          perHour: bizHour,
+          perTap: rank.baseTap + bizTap + empireTap,
+          perHour: bizHour + empireHour,
           ownedBizCount: ownedBizCount,
           totalUpgrades: totalUpgrades,
           perBiz: perBiz
@@ -604,12 +689,19 @@
       const splash = document.getElementById("splash-screen");
       const app = document.getElementById("app");
       const pages = {
-        world: document.getElementById("page-world"),
+        empire: document.getElementById("page-empire"),
         invest: document.getElementById("page-invest"),
+        world: document.getElementById("page-world"),
         tasks: document.getElementById("page-tasks"),
         profile: document.getElementById("page-profile")
       };
       const navButtons = document.querySelectorAll(".nav-btn");
+
+      // Empire DOM
+      const empireBalanceEl = document.getElementById("empire-balance");
+      const empireValueEl = document.getElementById("empire-value-display");
+      const bikesCountEl = document.getElementById("bikes-count-display");
+      const bikesListEl = document.getElementById("bikes-list");
 
       // World DOM
       const balanceEl = document.getElementById("balance-display");
@@ -643,7 +735,7 @@
       const profileTotalTapsEl = document.getElementById("profile-total-taps");
       const profileTotalBizEl = document.getElementById("profile-total-biz");
       const profileTotalEarnEl = document.getElementById("profile-total-earnings");
-      const profilePerHourEl = document.getElementById("profile-per-hour");
+      const profileTotalBikesEl = document.getElementById("profile-total-bikes");
       const toggleHapticsBtn = document.getElementById("toggle-haptics-btn");
       const resetGameBtn = document.getElementById("reset-game-btn");
 
@@ -791,6 +883,91 @@
         });
       });
 
+      // EMPIRE PAGE: Buy Bike ONCE + Render all 8 bikes with real pictures
+      function buyBike(bikeId) {
+        const bk = BIKES_CATALOG.find(function (x) { return x.id === bikeId; });
+        if (!bk) return;
+        if (gameState.empireBikes[bk.id]) return;
+
+        const m = computeMetrics(gameState);
+        if (m.rankIdx < bk.minRankIdx) {
+          const reqRank = RANKS[bk.minRankIdx];
+          showToast("Locked! Reach " + bk.unlockLabel + " (NET WORTH " + formatDollar(reqRank.minNetWorth, false) + ")");
+          return;
+        }
+        if (gameState.balance < bk.cost) {
+          showToast("Need " + formatDollar(bk.cost, false) + " Game $ for " + bk.name);
+          return;
+        }
+
+        gameState.balance -= bk.cost;
+        gameState.empireBikes[bk.id] = true;
+        gameState.lastOnlineTime = Date.now();
+        const rankedUp = checkAndApplyRankUp();
+        saveState(gameState);
+        renderActivePage();
+        showToast("Bought " + bk.name + "! +" + formatDollar(bk.addTap, false) + "/tap, +" + formatDollar(bk.addHour, false) + "/hr");
+        vibrate(20);
+        if (rankedUp) showRankUp(rankedUp);
+      }
+
+      function renderEmpire(m) {
+        empireBalanceEl.textContent = formatDollar(gameState.balance, m.perHour > 0);
+        empireValueEl.textContent = formatDollar(m.empireValue, false);
+        bikesCountEl.textContent = "Bikes: " + m.ownedBikesCount + "/" + BIKES_CATALOG.length + " owned";
+        bikesListEl.innerHTML = "";
+
+        for (let i = 0; i < BIKES_CATALOG.length; i++) {
+          const bk = BIKES_CATALOG[i];
+          const isOwned = Boolean(gameState.empireBikes[bk.id]);
+          const isLocked = !isOwned && m.rankIdx < bk.minRankIdx;
+
+          const card = document.createElement("div");
+          card.className = "bike-card card" + (isLocked ? " locked-bike" : "");
+
+          // Real image directly, NO box/placeholder/emoji, mix-blend-mode: lighten
+          const img = document.createElement("img");
+          img.className = "bike-img";
+          img.src = bk.image;
+          img.alt = bk.name;
+          img.loading = "eager";
+
+          const info = document.createElement("div");
+          info.className = "bike-info";
+          info.innerHTML =
+            '<div class="bike-name">' + bk.name + "</div>" +
+            '<div class="bike-price">' + formatDollar(bk.cost, false) + " GAME $</div>" +
+            '<div class="bike-stats">+' + formatDollar(bk.addTap, false) + "/tap · +" + formatDollar(bk.addHour, false) + "/hr</div>" +
+            '<div class="bike-unlock' + (isLocked ? " locked" : "") + '">Unlock: ' + bk.unlockLabel + "</div>";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (isOwned) {
+            btn.className = "gold-btn maxed";
+            btn.textContent = "OWNED";
+            btn.disabled = true;
+          } else if (isLocked) {
+            btn.className = "gold-btn dim";
+            btn.textContent = "🔒 " + bk.unlockLabel;
+            btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id));
+          } else if (gameState.balance < bk.cost) {
+            btn.className = "gold-btn dim";
+            btn.textContent = "BUY";
+            btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id));
+          } else {
+            btn.className = "gold-btn";
+            btn.textContent = "BUY";
+            btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id));
+          }
+
+          card.appendChild(img);
+          card.appendChild(info);
+          card.appendChild(btn);
+          bikesListEl.appendChild(card);
+        }
+      }
+
+      // WORLD PAGE
       function renderWorld(m) {
         const showCents = m.perHour > 0;
         const currentRank = m.rank;
@@ -825,6 +1002,7 @@
         }
       }
 
+      // INVEST PAGE
       function buyBusiness(bizId) {
         const b = BUSINESS_CATALOG.find(function (x) { return x.id === bizId; });
         if (!b || gameState.owned[b.id]) return;
@@ -1000,6 +1178,7 @@
         }
       }
 
+      // TASK PAGE
       function getTaskProgress(task, m) {
         if (task.type === "dailyTaps") return Math.min(task.target, gameState.daily.taps);
         if (task.type === "ownedBiz") return Math.min(task.target, m.ownedBizCount);
@@ -1085,6 +1264,7 @@
         }
       }
 
+      // PROFILE PAGE
       function renderProfile(m) {
         profileHeaderStageEl.textContent = m.rank.name;
         profileStageBadgeEl.textContent = m.rank.name;
@@ -1098,7 +1278,7 @@
         profileTotalTapsEl.textContent = gameState.totalTaps.toLocaleString("en-US");
         profileTotalBizEl.textContent = m.ownedBizCount + " / " + BUSINESS_CATALOG.length;
         profileTotalEarnEl.textContent = formatDollar(gameState.totalEarnings, false);
-        profilePerHourEl.textContent = formatDollar(m.perHour, false) + "/hr";
+        profileTotalBikesEl.textContent = m.ownedBikesCount + " / " + BIKES_CATALOG.length;
         toggleHapticsBtn.textContent = gameState.haptics ? "ON" : "OFF";
         toggleHapticsBtn.className = gameState.haptics ? "gold-btn" : "gold-btn dim";
       }
@@ -1140,8 +1320,9 @@
 
       function renderActivePage() {
         const m = computeMetrics(gameState);
-        if (activePage === "world") renderWorld(m);
+        if (activePage === "empire") renderEmpire(m);
         else if (activePage === "invest") renderInvest(m);
+        else if (activePage === "world") renderWorld(m);
         else if (activePage === "tasks") renderTasks(m);
         else if (activePage === "profile") renderProfile(m);
       }
