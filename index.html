@@ -238,8 +238,8 @@
   <div id="rankup-banner" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700"/></svg>
-      <h2 class="modal-title" id="rankup-title">RANK UP! You are now ALHAJI!</h2>
-      <p class="modal-sub" id="rankup-perks">Base Tap: $200 · Multiplier: x3</p>
+      <h2 class="modal-title" id="rankup-title">RANK UP! You are now ODOGWU!</h2>
+      <p class="modal-sub" id="rankup-perks">Base Tap: $1,000 · Multiplier: x5</p>
       <button type="button" class="modal-btn" id="rankup-close-btn">Keep Grinding</button>
     </div>
   </div>
@@ -375,13 +375,14 @@
     (function () {
       const STORAGE_KEY = "vibezzy_game_state_v1";
       const MAX_OFFLINE_SECONDS = 8 * 3600;
-      const BILLIONAIRE_GOAL = 1000000;
+      const LEGEND_GOAL = 10000000;
 
       const RANKS = [
         { name: "Hustler", minNetWorth: 0, baseTap: 1, multiplier: 1, avatar: "IMG-20261223-WA2658.jpg" },
         { name: "Street Boss", minNetWorth: 1000, baseTap: 10, multiplier: 1.5, avatar: "IMG-20261224-WA2040.jpg" },
         { name: "Big Boy", minNetWorth: 10000, baseTap: 50, multiplier: 2, avatar: "IMG-20261224-WA3250.jpg" },
-        { name: "Alhaji", minNetWorth: 100000, baseTap: 200, multiplier: 3, avatar: "IMG-20261224-WA2196.jpg" }
+        { name: "Alhaji", minNetWorth: 100000, baseTap: 200, multiplier: 3, avatar: "IMG-20261224-WA2196.jpg" },
+        { name: "Odogwu", minNetWorth: 1000000, baseTap: 1000, multiplier: 5, avatar: "IMG-20261224-WA0326.jpg" }
       ];
 
       const BUSINESS_CATALOG = [
@@ -431,7 +432,8 @@
         "IMG-20261223-WA2658.jpg",
         "IMG-20261224-WA2040.jpg",
         "IMG-20261224-WA3250.jpg",
-        "IMG-20261224-WA2196.jpg"
+        "IMG-20261224-WA2196.jpg",
+        "IMG-20261224-WA0326.jpg"
       ].forEach(function (src) {
         const img = new Image();
         img.src = src;
@@ -816,8 +818,8 @@
           stageBarFillEl.style.width = pct + "%";
         } else {
           stageRouteEl.innerHTML = currentRank.name + ' <span class="stage-mult">(x' + currentRank.multiplier + ")</span>";
-          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " / " + formatDollar(BILLIONAIRE_GOAL, false) + " to Billionaire";
-          const span = BILLIONAIRE_GOAL - currentRank.minNetWorth;
+          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " / " + formatDollar(LEGEND_GOAL, false) + " to Legend";
+          const span = LEGEND_GOAL - currentRank.minNetWorth;
           const pct = Math.max(0, Math.min(100, ((m.netWorth - currentRank.minNetWorth) / span) * 100));
           stageBarFillEl.style.width = pct + "%";
         }
