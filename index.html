@@ -15,7 +15,7 @@
       --gold-deep: #C99700;
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.72);
-      --card: rgba(15, 15, 15, 0.85);
+      --card: rgba(15, 15, 15, 0.86);
       --border: rgba(255, 215, 0, 0.28);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -40,8 +40,6 @@
     /* App Shell */
     #app { position: relative; z-index: 2; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; opacity: 0; transition: opacity 0.45s ease; }
     #app.visible { opacity: 1; }
-
-    /* 5 Separate Pages: ONLY active page shows; others display: none */
     .page { display: none; width: 100%; height: 100dvh; padding: calc(10px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom)); flex-direction: column; }
     .page.active { display: flex; }
 
@@ -50,11 +48,10 @@
     .gold-btn { border: 1px solid var(--gold); border-radius: 999px; padding: 7px 13px; background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%); color: #2b1d00; font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(255,215,0,0.25); flex-shrink: 0; }
     .gold-btn:active { transform: scale(0.96); }
     .gold-btn.dim { background: rgba(255,215,0,0.08); color: rgba(255,215,0,0.72); border-color: rgba(255,215,0,0.28); box-shadow: none; }
+    .gold-btn.grey { background: rgba(255,255,255,0.09); color: rgba(255,255,255,0.55); border-color: rgba(255,255,255,0.22); box-shadow: none; }
     .gold-btn.maxed { background: rgba(255,255,255,0.08); color: var(--gold); border-color: rgba(255,215,0,0.35); box-shadow: none; cursor: default; }
 
-    /* ====================
-       WORLD PAGE
-       ==================== */
+    /* WORLD PAGE */
     #page-world { justify-content: space-between; overflow: hidden; }
     .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 16px; }
     .mini-brand { display: flex; align-items: center; gap: 8px; }
@@ -102,25 +99,21 @@
     .float-gain { position: fixed; z-index: 50; pointer-events: none; font-size: 22px; font-weight: 800; color: var(--gold); text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 14px rgba(255,215,0,0.55); animation: floatUpFade 0.62s ease-out forwards; }
     @keyframes floatUpFade { 0%{opacity:1;transform:translate(-50%,-20%) scale(0.95)} 100%{opacity:0;transform:translate(-50%,-150%) scale(1.18)} }
 
-    /* ====================
-       SHARED SUBPAGE HEADERS
-       ==================== */
+    /* SHARED SUBPAGE HEADERS */
     .page-header { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; margin-bottom: 10px; border-radius: 14px; }
     .page-title { font-family: "Cinzel", Georgia, serif; font-size: 17px; font-weight: 900; color: var(--gold); letter-spacing: 1.5px; }
     .page-sub-right { text-align: right; font-size: 11px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
     .page-sub-right span { color: var(--gold); font-weight: 800; }
-    .page-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; padding-bottom: 10px; }
+    .page-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: flex; flex-direction: column; gap: 10px; padding-bottom: 12px; }
 
-    /* ====================
-       EMPIRE PAGE (BIKES WITH REAL PICTURES)
-       ==================== */
-    .empire-section-bar { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px; margin-bottom: 8px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+    /* EMPIRE PAGE (BIKES + CARS) */
+    .empire-section-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; }
     .empire-section-title { color: var(--white); letter-spacing: 0.8px; text-transform: uppercase; }
     .empire-section-count { color: var(--gold); }
-
     .bike-card { padding: 10px 12px; display: flex; align-items: center; gap: 12px; }
     .bike-card.locked-bike { border-color: rgba(255,255,255,0.16); opacity: 0.9; }
     .bike-img { width: 96px; height: 70px; object-fit: contain; mix-blend-mode: lighten; background: transparent; flex-shrink: 0; pointer-events: none; }
+    .car-svg-slot { width: 96px; height: 56px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .bike-info { flex: 1; min-width: 0; }
     .bike-name { font-size: 14px; font-weight: 800; color: var(--white); line-height: 1.2; }
     .bike-price { font-size: 12px; font-weight: 800; color: var(--gold); margin-top: 2px; }
@@ -128,9 +121,17 @@
     .bike-unlock { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 2px; }
     .bike-unlock.locked { color: #ffb3b3; }
 
-    /* ====================
-       INVEST PAGE
-       ==================== */
+    /* INVEST PAGE: CONTINENTS + BUSINESSES */
+    .section-label { font-family: "Cinzel", Georgia, serif; font-size: 13px; font-weight: 900; color: var(--gold); letter-spacing: 1px; padding: 2px 2px 0; }
+    .continent-card { padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; }
+    .continent-card.africa-active { border-color: rgba(255,215,0,0.62); box-shadow: 0 0 18px rgba(255,215,0,0.14); }
+    .continent-card.locked-cont { border-color: rgba(255,255,255,0.15); opacity: 0.78; }
+    .cont-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .cont-name { font-family: "Cinzel", Georgia, serif; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: 1px; }
+    .cont-sub { font-size: 11px; color: var(--muted); }
+    .cont-counts { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--white); }
+    .cont-counts span { color: var(--gold); }
+
     .biz-box { padding: 11px 12px; }
     .biz-box.locked-biz { border-color: rgba(255,255,255,0.16); opacity: 0.92; }
     .biz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -149,9 +150,7 @@
     .upg-stats { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
     .upg-btn { padding: 6px 10px; font-size: 11px; }
 
-    /* ====================
-       TASK PAGE
-       ==================== */
+    /* TASK PAGE */
     .task-card { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
     .task-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .task-info { flex: 1; min-width: 0; }
@@ -161,58 +160,81 @@
     .task-bar-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
     .task-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #B8860B, #FFD700); transition: width 0.2s ease; }
 
-    /* ====================
-       PROFILE PAGE
-       ==================== */
+    /* PROFILE PAGE */
     .profile-hero { padding: 14px; display: flex; align-items: center; gap: 14px; }
-    .profile-avatar-box { width: 78px; height: 96px; border-radius: 14px; border: 1.5px solid var(--gold); background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-    .profile-avatar-img { height: 92px; width: auto; object-fit: contain; mix-blend-mode: lighten; }
+    .profile-avatar-box { width: 88px; height: 108px; border-radius: 14px; border: 1.5px solid var(--gold); background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
+    .profile-avatar-img { height: 104px; width: auto; object-fit: contain; mix-blend-mode: lighten; }
     .profile-meta { flex: 1; min-width: 0; }
-    .profile-stage { display: inline-block; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #2b1d00; background: var(--gold); padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .profile-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .rank-pill { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #2b1d00; background: var(--gold); padding: 2px 8px; border-radius: 999px; }
+    .prestige-pill { font-size: 10px; font-weight: 800; color: var(--gold); background: rgba(255,215,0,0.14); border: 1px solid rgba(255,215,0,0.45); padding: 2px 8px; border-radius: 999px; }
     .username-row { display: flex; align-items: center; gap: 6px; }
     .username-input { width: 100%; min-width: 0; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.35); border-radius: 8px; color: var(--white); font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 700; padding: 5px 8px; outline: none; }
-    .profile-nw { font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 6px; }
-    .profile-nw span { color: var(--gold); font-weight: 800; }
+    .profile-bonus-line { font-size: 11px; font-weight: 700; color: #ffe875; margin-top: 6px; }
 
+    /* Prestige Card */
+    .prestige-card { padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+    .prestige-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; }
+    .prestige-run-text { color: var(--gold); font-variant-numeric: tabular-nums; }
+    .prestige-count-text { color: var(--white); }
+    .prestige-bar-track { width: 100%; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .prestige-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #B8860B, #FFD700); transition: width 0.2s ease; }
+    .prestige-btn { width: 100%; padding: 10px 14px; font-size: 13px; text-align: center; }
+    .prestige-note { font-size: 11px; color: var(--muted); text-align: center; }
+
+    /* Stats 2x2 */
     .profile-stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .p-stat { padding: 11px; text-align: center; }
-    .p-stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 3px; }
-    .p-stat-val { font-size: 16px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .p-stat { padding: 10px; text-align: center; }
+    .p-stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 2px; }
+    .p-stat-val { font-size: 15px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+
+    /* SKILL TREE (Hexagon Nodes + SVG Lines) */
+    .skill-tree-card { padding: 12px 10px; }
+    .skill-tree-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .skill-points-pill { font-size: 11px; font-weight: 800; color: var(--gold); background: rgba(255,215,0,0.14); border: 1px solid rgba(255,215,0,0.45); padding: 3px 10px; border-radius: 999px; }
+    .skill-sub-note { font-size: 10.5px; color: var(--muted); margin-bottom: 10px; text-align: center; }
+    .skill-tree-stage { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 6px 0; }
+    .skill-lines-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .skill-row { position: relative; z-index: 1; display: flex; justify-content: center; gap: 8px; }
+    .hex-node-wrap { display: flex; flex-direction: column; align-items: center; width: 64px; cursor: pointer; }
+    .hex-outer { width: 52px; height: 56px; background: rgba(255,215,0,0.45); clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); display: flex; align-items: center; justify-content: center; transition: transform 0.1s ease; }
+    .hex-node-wrap:active .hex-outer { transform: scale(0.92); }
+    .hex-node-wrap.maxed .hex-outer { background: var(--gold); box-shadow: 0 0 12px rgba(255,215,0,0.6); }
+    .hex-node-wrap.active-lvl .hex-outer { background: var(--gold); }
+    .hex-inner { width: 47px; height: 51px; background: linear-gradient(160deg, #1a1608, #0b0b0b); clip-path: polygon(50% 0%, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+    .hex-icon { font-size: 14px; line-height: 1; }
+    .hex-lvl { font-size: 10px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .hex-name { font-size: 9px; font-weight: 700; color: var(--white); text-align: center; margin-top: 3px; line-height: 1.1; }
+
+    /* COLLECTIONS & EARNINGS */
+    .collections-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .col-item { padding: 8px 6px; text-align: center; border-radius: 11px; }
+    .col-icon { font-size: 16px; line-height: 1.1; }
+    .col-name { font-size: 10px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .col-count { font-size: 12px; font-weight: 800; color: var(--gold); margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+    .earnings-card { padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .earn-row { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; color: var(--muted); border-bottom: 1px solid rgba(255,215,0,0.1); padding-bottom: 5px; }
+    .earn-row span:last-child { color: var(--white); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .earn-row.total { border-bottom: none; padding-bottom: 0; font-size: 14px; color: var(--white); }
+    .earn-row.total span:last-child { color: var(--gold); }
 
     .settings-card { padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .settings-heading { font-family: "Cinzel", Georgia, serif; font-size: 13px; font-weight: 900; color: var(--gold); letter-spacing: 1px; }
     .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 600; }
     .danger-btn { border: 1px solid rgba(255,95,95,0.6); border-radius: 999px; padding: 7px 14px; background: rgba(255,70,70,0.16); color: #ff9c9c; font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; }
 
-    /* Fixed 5-Tab Bottom Navigation: EMPIRE | INVEST | WORLD (Middle Big Gold) | TASK | PROFILE */
+    /* Fixed 5-Tab Bottom Navigation */
     .bottom-nav { position: fixed; bottom: calc(8px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 20px); max-width: 460px; z-index: 100; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4px; background: rgba(12, 12, 12, 0.95); border: 1px solid var(--border); border-radius: 18px; padding: 5px 6px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 8px 24px rgba(0,0,0,0.85); }
     .nav-btn { border: 1px solid transparent; border-radius: 11px; padding: 7px 2px; background: transparent; color: var(--muted); font-family: "Outfit", sans-serif; font-size: 9.5px; font-weight: 800; letter-spacing: 0.4px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: background 0.15s ease, color 0.15s ease, transform 0.12s ease; }
     .nav-icon { font-size: 15px; line-height: 1; }
     .nav-btn.active { background: linear-gradient(135deg, rgba(255,215,0,0.22), rgba(201,151,0,0.14)); border-color: rgba(255,215,0,0.52); color: var(--gold); }
-
-    /* Middle Big Gold WORLD Button */
-    .nav-btn.nav-world-center {
-      margin-top: -16px;
-      padding: 10px 4px;
-      border-radius: 16px;
-      border: 2px solid #FFF2A6;
-      background: linear-gradient(145deg, #FFF5B5 0%, #FFD700 48%, #C99700 100%);
-      color: #2b1d00;
-      font-size: 10.5px;
-      font-weight: 900;
-      box-shadow: 0 4px 18px rgba(255,215,0,0.45), 0 4px 10px rgba(0,0,0,0.8);
-    }
+    .nav-btn.nav-world-center { margin-top: -16px; padding: 10px 4px; border-radius: 16px; border: 2px solid #FFF2A6; background: linear-gradient(145deg, #FFF5B5 0%, #FFD700 48%, #C99700 100%); color: #2b1d00; font-size: 10.5px; font-weight: 900; box-shadow: 0 4px 18px rgba(255,215,0,0.45), 0 4px 10px rgba(0,0,0,0.8); }
     .nav-btn.nav-world-center .nav-icon { font-size: 18px; }
-    .nav-btn.nav-world-center.active {
-      box-shadow: 0 0 24px rgba(255,215,0,0.75), 0 4px 12px rgba(0,0,0,0.85);
-      transform: translateY(-2px);
-    }
+    .nav-btn.nav-world-center.active { box-shadow: 0 0 24px rgba(255,215,0,0.75), 0 4px 12px rgba(0,0,0,0.85); transform: translateY(-2px); }
 
-    /* Toast */
+    /* Toast & Modals */
     #toast { position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); z-index: 980; background: rgba(15, 13, 5, 0.96); border: 1.5px solid var(--gold); color: var(--gold); padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 24px rgba(0,0,0,0.85), 0 0 18px rgba(255,215,0,0.3); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
     #toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-    /* Modals + Confetti */
     #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 950; pointer-events: none; }
     .modal-backdrop { position: fixed; inset: 0; z-index: 960; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s ease, visibility 0.3s ease; }
     .modal-backdrop.show { opacity: 1; visibility: visible; pointer-events: auto; }
@@ -220,8 +242,8 @@
     .modal-card { width: 100%; max-width: 340px; background: linear-gradient(165deg, #171408 0%, #0a0a0a 75%); border: 2px solid var(--gold); border-radius: 22px; padding: 24px 20px; text-align: center; box-shadow: 0 0 42px rgba(255,215,0,0.42), inset 0 0 24px rgba(255,215,0,0.12); transform: scale(0.88); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); }
     .modal-backdrop.show .modal-card { transform: scale(1); }
     .modal-crown { width: 44px; height: 30px; margin: 0 auto 10px; filter: drop-shadow(0 0 12px rgba(255,215,0,0.75)); }
-    .modal-title { font-family: "Cinzel", Georgia, serif; font-size: 20px; font-weight: 900; letter-spacing: 1.4px; line-height: 1.35; color: var(--gold); margin-bottom: 8px; }
-    .modal-sub { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 16px; opacity: 0.92; line-height: 1.4; }
+    .modal-title { font-family: "Cinzel", Georgia, serif; font-size: 19px; font-weight: 900; letter-spacing: 1.3px; line-height: 1.35; color: var(--gold); margin-bottom: 8px; }
+    .modal-sub { font-size: 13.5px; font-weight: 600; color: var(--white); margin-bottom: 16px; opacity: 0.92; line-height: 1.4; }
     .offline-amount { font-family: "Cinzel", Georgia, serif; font-size: 30px; font-weight: 900; color: var(--gold); margin-bottom: 16px; }
     .modal-btn { width: 100%; padding: 12px 18px; border-radius: 999px; border: none; background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 50%, #C99700 100%); color: #2b1d00; font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
   </style>
@@ -269,19 +291,19 @@
     </div>
   </div>
 
-  <!-- Rank Up Popup -->
+  <!-- Rank Up / Prestige Popup -->
   <div id="rankup-banner" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700"/></svg>
-      <h2 class="modal-title" id="rankup-title">RANK UP! You are now ODOGWU!</h2>
-      <p class="modal-sub" id="rankup-perks">Base Tap: $1,000 · Multiplier: x5</p>
+      <h2 class="modal-title" id="rankup-title">RANK UP!</h2>
+      <p class="modal-sub" id="rankup-perks"></p>
       <button type="button" class="modal-btn" id="rankup-close-btn">Keep Grinding</button>
     </div>
   </div>
 
   <!-- App Shell -->
   <main id="app">
-    <!-- PAGE 1: EMPIRE PAGE ONLY -->
+    <!-- PAGE 1: EMPIRE -->
     <section id="page-empire" class="page" aria-label="EMPIRE Page">
       <header class="page-header card">
         <span class="page-title">EMPIRE</span>
@@ -290,14 +312,22 @@
           Empire Value: <span id="empire-value-display">$0</span>
         </div>
       </header>
-      <div class="empire-section-bar card">
-        <span class="empire-section-title">BIKES</span>
-        <span class="empire-section-count" id="bikes-count-display">Bikes: 0/8 owned</span>
+      <div class="page-scroll" id="empire-scroll">
+        <div class="empire-section-bar card">
+          <span class="empire-section-title">BIKES</span>
+          <span class="empire-section-count" id="bikes-count-display">Bikes: 0/8 owned</span>
+        </div>
+        <div id="bikes-list" style="display:flex;flex-direction:column;gap:9px;"></div>
+
+        <div class="empire-section-bar card" style="margin-top:6px;">
+          <span class="empire-section-title">CARS</span>
+          <span class="empire-section-count" id="cars-count-display">Cars: 0/20 owned</span>
+        </div>
+        <div id="cars-list" style="display:flex;flex-direction:column;gap:9px;"></div>
       </div>
-      <div class="page-scroll" id="bikes-list"></div>
     </section>
 
-    <!-- PAGE 2: INVEST PAGE ONLY -->
+    <!-- PAGE 2: INVEST -->
     <section id="page-invest" class="page" aria-label="INVEST Page">
       <header class="page-header card">
         <span class="page-title">INVEST</span>
@@ -306,10 +336,15 @@
           Business Value: <span id="assets-value-display">$0</span>
         </div>
       </header>
-      <div class="page-scroll" id="biz-list"></div>
+      <div class="page-scroll" id="invest-scroll">
+        <div class="section-label">CONTINENTS</div>
+        <div id="continents-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div class="section-label" id="invest-biz-heading" style="margin-top:4px;">AFRICA BUSINESSES</div>
+        <div id="biz-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
     </section>
 
-    <!-- PAGE 3: WORLD PAGE ONLY (Default) -->
+    <!-- PAGE 3: WORLD (Default) -->
     <section id="page-world" class="page active" aria-label="WORLD Page">
       <div>
         <header class="top-bar card">
@@ -359,7 +394,7 @@
       </div>
     </section>
 
-    <!-- PAGE 4: TASK PAGE ONLY -->
+    <!-- PAGE 4: TASK -->
     <section id="page-tasks" class="page" aria-label="TASK Page">
       <header class="page-header card">
         <span class="page-title">DAILY TASKS</span>
@@ -371,49 +406,100 @@
       <div class="page-scroll" id="tasks-list"></div>
     </section>
 
-    <!-- PAGE 5: PROFILE PAGE ONLY -->
+    <!-- PAGE 5: PROFILE -->
     <section id="page-profile" class="page" aria-label="PROFILE Page">
       <header class="page-header card">
         <span class="page-title">PROFILE</span>
         <div class="page-sub-right">Stage: <span id="profile-header-stage">Hustler</span></div>
       </header>
       <div class="page-scroll">
+        <!-- Top: Big Avatar, Name, Rank Card, Prestige Level -->
         <div class="profile-hero card">
           <div class="profile-avatar-box">
             <img id="profile-avatar" class="profile-avatar-img" src="IMG-20261223-WA2658.jpg" alt="Profile Avatar" />
           </div>
           <div class="profile-meta">
-            <span class="profile-stage" id="profile-stage-badge">Hustler</span>
+            <div class="profile-badges">
+              <span class="rank-pill" id="profile-rank-card">Hustler</span>
+              <span class="prestige-pill" id="profile-prestige-badge">Prestige 0</span>
+            </div>
             <div class="username-row">
               <input id="username-input" class="username-input" type="text" maxlength="18" value="Boss" aria-label="Username" />
               <button type="button" class="gold-btn" id="save-username-btn">Save</button>
             </div>
-            <div class="profile-nw">NET WORTH: <span id="profile-networth">$0</span></div>
+            <div class="profile-bonus-line" id="profile-bonus-line">Permanent Bonus: +0%</div>
           </div>
         </div>
 
-        <div class="profile-stats-grid">
-          <div class="p-stat card"><div class="p-stat-label">Total Taps</div><div class="p-stat-val" id="profile-total-taps">0</div></div>
-          <div class="p-stat card"><div class="p-stat-label">Total Businesses</div><div class="p-stat-val" id="profile-total-biz">0</div></div>
-          <div class="p-stat card"><div class="p-stat-label">Total Earnings</div><div class="p-stat-val" id="profile-total-earnings">$0</div></div>
-          <div class="p-stat card"><div class="p-stat-label">Empire Bikes</div><div class="p-stat-val" id="profile-total-bikes">0 / 8</div></div>
+        <!-- 1. PRESTIGE -->
+        <div class="section-label">PRESTIGE</div>
+        <div class="prestige-card card">
+          <div class="prestige-top">
+            <span class="prestige-run-text" id="prestige-run-display">EARNED THIS RUN: $0 / $10B - 0%</span>
+            <span class="prestige-count-text" id="prestige-count-display">Prestiges: 0</span>
+          </div>
+          <div class="prestige-bar-track"><div class="prestige-bar-fill" id="prestige-bar-fill"></div></div>
+          <button type="button" class="gold-btn grey prestige-btn" id="prestige-sell-btn">Sell the Empire • Prestige 1</button>
+          <div class="prestige-note" id="prestige-note">Reach $10B to Prestige (+25% Permanent Earnings Bonus)</div>
         </div>
 
+        <!-- Middle: STATS -->
+        <div class="section-label">STATS</div>
+        <div class="profile-stats-grid">
+          <div class="p-stat card"><div class="p-stat-label">Net Worth</div><div class="p-stat-val" id="profile-networth">$0</div></div>
+          <div class="p-stat card"><div class="p-stat-label">Peak Fortune</div><div class="p-stat-val" id="profile-peak-fortune">$0</div></div>
+          <div class="p-stat card"><div class="p-stat-label">Prestiges</div><div class="p-stat-val" id="profile-prestiges">0</div></div>
+          <div class="p-stat card"><div class="p-stat-label">Total Clicks</div><div class="p-stat-val" id="profile-total-clicks">0</div></div>
+        </div>
+
+        <!-- 2. SKILL TREE -->
+        <div class="section-label">SKILL TREE</div>
+        <div class="skill-tree-card card">
+          <div class="skill-tree-head">
+            <span style="font-size:12px;font-weight:700;color:var(--white);">1 Empire Point / $1B this run</span>
+            <span class="skill-points-pill" id="empire-points-display">Empire Points: 0</span>
+          </div>
+          <div class="skill-sub-note">Tap any hexagon to spend 1 Empire Point (+5% per level)</div>
+          <div class="skill-tree-stage" id="skill-tree-stage">
+            <svg class="skill-lines-svg" id="skill-lines-svg" preserveAspectRatio="none"></svg>
+            <div class="skill-row" id="skill-row-0"></div>
+            <div class="skill-row" id="skill-row-1"></div>
+            <div class="skill-row" id="skill-row-2"></div>
+            <div class="skill-row" id="skill-row-3"></div>
+          </div>
+        </div>
+
+        <!-- 3. COLLECTIONS -->
+        <div class="section-label">COLLECTIONS</div>
+        <div class="collections-grid" id="collections-grid"></div>
+
+        <!-- EARNINGS -->
+        <div class="section-label">EARNINGS</div>
+        <div class="earnings-card card">
+          <div class="earn-row"><span>Clicks</span><span id="earn-clicks">$0</span></div>
+          <div class="earn-row"><span>Passive</span><span id="earn-passive">$0</span></div>
+          <div class="earn-row"><span>Offline</span><span id="earn-offline">$0</span></div>
+          <div class="earn-row"><span>Bonuses</span><span id="earn-bonuses">$0</span></div>
+          <div class="earn-row"><span>Trading</span><span id="earn-trading">$0</span></div>
+          <div class="earn-row total"><span>Total Earned</span><span id="earn-total">$0</span></div>
+        </div>
+
+        <!-- SETTINGS -->
+        <div class="section-label">SETTINGS</div>
         <div class="settings-card card">
-          <div class="settings-heading">SETTINGS</div>
           <div class="setting-row">
             <span>Vibration / Haptics</span>
             <button type="button" class="gold-btn" id="toggle-haptics-btn">ON</button>
           </div>
           <div class="setting-row">
-            <span>Reset Game Progress</span>
+            <span>Reset All Progress</span>
             <button type="button" class="danger-btn" id="reset-game-btn">Reset</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Fixed 5-Tab Bottom Navigation: EMPIRE | INVEST | WORLD (Middle Big Gold) | TASK | PROFILE -->
+    <!-- Fixed 5-Tab Bottom Navigation -->
     <nav class="bottom-nav" aria-label="Main Navigation">
       <button type="button" class="nav-btn" data-page="empire"><span class="nav-icon">👑</span><span>EMPIRE</span></button>
       <button type="button" class="nav-btn" data-page="invest"><span class="nav-icon">💼</span><span>INVEST</span></button>
@@ -426,8 +512,10 @@
   <script>
     (function () {
       const STORAGE_KEY = "vibezzy_game_state_v1";
-      const MAX_OFFLINE_SECONDS = 8 * 3600;
+      const BASE_OFFLINE_SECONDS = 8 * 3600;
       const LEGEND_GOAL = 10000000;
+      const PRESTIGE_GOAL = 10000000000; // $10B
+      const EMPIRE_POINT_STEP = 1000000000; // $1B
 
       const RANKS = [
         { name: "Hustler", minNetWorth: 0, baseTap: 1, multiplier: 1, avatar: "IMG-20261223-WA2658.jpg" },
@@ -437,7 +525,6 @@
         { name: "Odogwu", minNetWorth: 1000000, baseTap: 1000, multiplier: 5, avatar: "IMG-20261224-WA0326.jpg" }
       ];
 
-      // 8 Real-Picture Empire Bikes
       const BIKES_CATALOG = [
         { id: "okada", name: "Okada", image: "IMG-20261224-WA8906.jpg", cost: 2000, addTap: 5, addHour: 100, minRankIdx: 2, unlockLabel: "Big Boy" },
         { id: "vespa", name: "Vespa Scooter", image: "IMG-20261224-WA2481.jpg", cost: 3000, addTap: 6, addHour: 150, minRankIdx: 2, unlockLabel: "Big Boy" },
@@ -449,31 +536,25 @@
         { id: "ducati", name: "Ducati Superbike", image: "IMG-20261224-WA6264.jpg", cost: 18000, addTap: 28, addHour: 900, minRankIdx: 3, unlockLabel: "Alhaji" }
       ];
 
+      // 10 Cars ready for pictures (part of 20-car collection)
+      const CARS_CATALOG = [
+        { id: "corolla", name: "Toyota Corolla", cost: 25000, addTap: 35, addHour: 1200, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "accord", name: "Honda Accord", cost: 40000, addTap: 50, addHour: 1800, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "c300", name: "Mercedes C300", cost: 75000, addTap: 85, addHour: 3200, minRankIdx: 2, unlockLabel: "Big Boy" },
+        { id: "rx350", name: "Lexus RX 350", cost: 120000, addTap: 130, addHour: 5000, minRankIdx: 3, unlockLabel: "Alhaji" },
+        { id: "velar", name: "Range Rover Velar", cost: 200000, addTap: 200, addHour: 8500, minRankIdx: 3, unlockLabel: "Alhaji" },
+        { id: "gwagon", name: "Mercedes G-Wagon", cost: 400000, addTap: 380, addHour: 16000, minRankIdx: 3, unlockLabel: "Alhaji" },
+        { id: "porsche911", name: "Porsche 911 Turbo", cost: 750000, addTap: 650, addHour: 30000, minRankIdx: 3, unlockLabel: "Alhaji" },
+        { id: "huracan", name: "Lamborghini Huracan", cost: 1500000, addTap: 1200, addHour: 60000, minRankIdx: 4, unlockLabel: "Odogwu" },
+        { id: "ferrari488", name: "Ferrari 488 GTB", cost: 2500000, addTap: 2000, addHour: 100000, minRankIdx: 4, unlockLabel: "Odogwu" },
+        { id: "cullinan", name: "Rolls-Royce Cullinan", cost: 5000000, addTap: 4000, addHour: 200000, minRankIdx: 4, unlockLabel: "Odogwu" }
+      ];
+
       const BUSINESS_CATALOG = [
-        {
-          id: "keke", name: "KEKE", cost: 500, baseTap: 2, baseHour: 50, unlockNetWorth: 0,
-          upgrades: [
-            { id: "keke_rider", label: "Riders", btnText: "Hire Rider", toastVerb: "Hired Rider", cost: 200, max: 5, addTap: 2, addHour: 50 }
-          ]
-        },
-        {
-          id: "pos", name: "POS STAND", cost: 1500, baseTap: 5, baseHour: 150, unlockNetWorth: 0,
-          upgrades: [
-            { id: "pos_stock", label: "Stock", btnText: "Buy Goods / Stock", toastVerb: "Bought Goods / Stock", cost: 300, max: 5, addTap: 5, addHour: 100 }
-          ]
-        },
-        {
-          id: "barbing", name: "BARBING SHOP", cost: 5000, baseTap: 15, baseHour: 500, unlockNetWorth: 0,
-          upgrades: [
-            { id: "barbing_barber", label: "Barbers", btnText: "Hire Barber", toastVerb: "Hired Barber", cost: 1000, max: 5, addTap: 10, addHour: 300 }
-          ]
-        },
-        {
-          id: "stall", name: "STALL / SUPERMARKET", cost: 10000, baseTap: 30, baseHour: 1000, unlockNetWorth: 0,
-          upgrades: [
-            { id: "stall_goods", label: "Goods", btnText: "Buy Goods", toastVerb: "Bought Goods", cost: 500, max: 10, addTap: 8, addHour: 200 }
-          ]
-        },
+        { id: "keke", name: "KEKE", cost: 500, baseTap: 2, baseHour: 50, unlockNetWorth: 0, upgrades: [{ id: "keke_rider", label: "Riders", btnText: "Hire Rider", toastVerb: "Hired Rider", cost: 200, max: 5, addTap: 2, addHour: 50 }] },
+        { id: "pos", name: "POS STAND", cost: 1500, baseTap: 5, baseHour: 150, unlockNetWorth: 0, upgrades: [{ id: "pos_stock", label: "Stock", btnText: "Buy Goods / Stock", toastVerb: "Bought Goods / Stock", cost: 300, max: 5, addTap: 5, addHour: 100 }] },
+        { id: "barbing", name: "BARBING SHOP", cost: 5000, baseTap: 15, baseHour: 500, unlockNetWorth: 0, upgrades: [{ id: "barbing_barber", label: "Barbers", btnText: "Hire Barber", toastVerb: "Hired Barber", cost: 1000, max: 5, addTap: 10, addHour: 300 }] },
+        { id: "stall", name: "STALL / SUPERMARKET", cost: 10000, baseTap: 30, baseHour: 1000, unlockNetWorth: 0, upgrades: [{ id: "stall_goods", label: "Goods", btnText: "Buy Goods", toastVerb: "Bought Goods", cost: 500, max: 10, addTap: 8, addHour: 200 }] },
         {
           id: "station", name: "FILLING STATION", cost: 50000, baseTap: 100, baseHour: 3000, unlockNetWorth: 50000,
           upgrades: [
@@ -484,6 +565,40 @@
         }
       ];
 
+      const CONTINENTS = [
+        { id: "africa", name: "AFRICA", desc: "This is where your empire begins", unlockedByDefault: true },
+        { id: "asia", name: "ASIA", desc: "Unlock when Africa is 50% complete", unlockedByDefault: false },
+        { id: "europe", name: "EUROPE", desc: "Unlock when Africa is 50% complete", unlockedByDefault: false },
+        { id: "north_america", name: "NORTH AMERICA", desc: "Unlock when Africa is 50% complete", unlockedByDefault: false },
+        { id: "south_america", name: "SOUTH AMERICA", desc: "Unlock when Africa is 50% complete", unlockedByDefault: false },
+        { id: "oceania", name: "OCEANIA", desc: "Unlock when Africa is 50% complete", unlockedByDefault: false }
+      ];
+
+      const SKILL_NODES = [
+        { id: "tap_power", name: "Tap Power", icon: "👆", max: 10, row: 0 },
+        { id: "passive_power", name: "Passive Power", icon: "⏱️", max: 10, row: 0 },
+        { id: "business_boost", name: "Business Boost", icon: "🏢", max: 15, row: 1 },
+        { id: "tap_boost", name: "Tap Boost", icon: "⚡", max: 15, row: 1 },
+        { id: "savings", name: "Savings", icon: "🏦", max: 6, row: 2 },
+        { id: "offline_boost", name: "Offline Boost", icon: "🌙", max: 10, row: 2 },
+        { id: "travel", name: "Travel", icon: "✈️", max: 10, row: 2 },
+        { id: "speed", name: "Speed", icon: "🚀", max: 10, row: 2 },
+        { id: "deal", name: "Deal", icon: "🤝", max: 10, row: 3 },
+        { id: "rank_badge", name: "Rank Badge", icon: "🏅", max: 10, row: 3 },
+        { id: "factory", name: "Factory", icon: "🏭", max: 15, row: 3 },
+        { id: "building", name: "Building", icon: "🏙️", max: 15, row: 3 },
+        { id: "globe", name: "Globe", icon: "🌐", max: 15, row: 3 }
+      ];
+
+      const SKILL_EDGES = [
+        ["tap_power", "business_boost"], ["tap_power", "tap_boost"],
+        ["passive_power", "business_boost"], ["passive_power", "tap_boost"],
+        ["business_boost", "savings"], ["business_boost", "offline_boost"],
+        ["tap_boost", "travel"], ["tap_boost", "speed"],
+        ["savings", "deal"], ["offline_boost", "rank_badge"],
+        ["offline_boost", "factory"], ["travel", "building"], ["speed", "globe"]
+      ];
+
       const DAILY_TASKS = [
         { id: "tap_50", title: "Warm Up Grind", desc: "Tap 50 times today", target: 50, type: "dailyTaps", reward: 100 },
         { id: "tap_100", title: "Street Hustle", desc: "Tap 100 times today", target: 100, type: "dailyTaps", reward: 250 },
@@ -492,15 +607,8 @@
         { id: "buy_3_upg", title: "Empire Expansion", desc: "Buy 3 Inside Upgrades", target: 3, type: "totalUpgrades", reward: 1500 }
       ];
 
-      [
-        "IMG-20261223-WA2658.jpg",
-        "IMG-20261224-WA2040.jpg",
-        "IMG-20261224-WA3250.jpg",
-        "IMG-20261224-WA2196.jpg",
-        "IMG-20261224-WA0326.jpg"
-      ].forEach(function (src) {
-        const img = new Image();
-        img.src = src;
+      ["IMG-20261223-WA2658.jpg", "IMG-20261224-WA2040.jpg", "IMG-20261224-WA3250.jpg", "IMG-20261224-WA2196.jpg", "IMG-20261224-WA0326.jpg"].forEach(function (src) {
+        const img = new Image(); img.src = src;
       });
 
       function getTodayKey() {
@@ -508,18 +616,33 @@
         return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
       }
 
+      function defaultSkills() {
+        const s = {};
+        SKILL_NODES.forEach(function (n) { s[n.id] = 0; });
+        return s;
+      }
+
       function defaultState() {
         return {
-          version: 5,
+          version: 6,
           currencyName: "Game $",
           username: "Boss",
           haptics: true,
           balance: 0,
-          totalEarnings: 0,
+          earnedThisRun: 0,
+          empirePointsAwardedThisRun: 0,
+          empirePoints: 0,
+          prestiges: 0,
+          isWorkerRun: false,
+          peakFortune: 0,
           totalTaps: 0,
+          earnings: { clicks: 0, passive: 0, offline: 0, bonuses: 0, trading: 0, total: 0 },
           owned: { keke: false, pos: false, barbing: false, stall: false, station: false },
           upgrades: { keke_rider: 0, pos_stock: 0, barbing_barber: 0, stall_goods: 0, station_pump: 0, station_tanker: 0, station_attendant: 0 },
           empireBikes: {},
+          empireCars: {},
+          africaStarted: true,
+          skills: defaultSkills(),
           daily: { date: getTodayKey(), taps: 0, claimed: {} },
           stageIndex: 0,
           lastOnlineTime: Date.now(),
@@ -537,38 +660,43 @@
           if (typeof parsed.username === "string" && parsed.username.trim()) state.username = parsed.username.trim().slice(0, 18);
           if (typeof parsed.haptics === "boolean") state.haptics = parsed.haptics;
           if (typeof parsed.balance === "number" && !isNaN(parsed.balance) && parsed.balance >= 0) state.balance = parsed.balance;
-          if (typeof parsed.totalEarnings === "number" && !isNaN(parsed.totalEarnings) && parsed.totalEarnings >= 0) {
-            state.totalEarnings = parsed.totalEarnings;
-          } else {
-            state.totalEarnings = state.balance;
+          if (typeof parsed.earnedThisRun === "number" && parsed.earnedThisRun >= 0) state.earnedThisRun = parsed.earnedThisRun;
+          else state.earnedThisRun = state.balance;
+
+          if (typeof parsed.prestiges === "number" && parsed.prestiges >= 0) state.prestiges = Math.floor(parsed.prestiges);
+          state.isWorkerRun = Boolean(parsed.isWorkerRun);
+          if (typeof parsed.empirePoints === "number" && parsed.empirePoints >= 0) state.empirePoints = Math.floor(parsed.empirePoints);
+          if (typeof parsed.empirePointsAwardedThisRun === "number" && parsed.empirePointsAwardedThisRun >= 0) {
+            state.empirePointsAwardedThisRun = Math.floor(parsed.empirePointsAwardedThisRun);
           }
+
           if (typeof parsed.totalTaps === "number" && parsed.totalTaps >= 0) state.totalTaps = Math.floor(parsed.totalTaps);
           if (typeof parsed.lastOnlineTime === "number" && !isNaN(parsed.lastOnlineTime)) state.lastOnlineTime = parsed.lastOnlineTime;
 
-          if (parsed.owned) {
-            Object.keys(state.owned).forEach(function (k) { state.owned[k] = Boolean(parsed.owned[k]); });
-          } else if (parsed.businesses) {
-            if ((parsed.businesses.keke || 0) >= 1) state.owned.keke = true;
-            if ((parsed.businesses.pos || 0) >= 1) state.owned.pos = true;
-            if ((parsed.businesses.barbing || 0) >= 1) state.owned.barbing = true;
-          }
-
-          if (parsed.upgrades) {
-            Object.keys(state.upgrades).forEach(function (k) { state.upgrades[k] = Math.max(0, Math.floor(Number(parsed.upgrades[k]) || 0)); });
-          }
-
-          if (parsed.empireBikes && typeof parsed.empireBikes === "object") {
-            BIKES_CATALOG.forEach(function (bk) {
-              if (parsed.empireBikes[bk.id]) state.empireBikes[bk.id] = true;
+          if (parsed.earnings) {
+            ["clicks", "passive", "offline", "bonuses", "trading", "total"].forEach(function (k) {
+              if (typeof parsed.earnings[k] === "number" && parsed.earnings[k] >= 0) state.earnings[k] = parsed.earnings[k];
             });
+          } else if (typeof parsed.totalEarnings === "number" && parsed.totalEarnings >= 0) {
+            state.earnings.total = parsed.totalEarnings;
+            state.earnings.clicks = parsed.totalEarnings;
           }
+
+          if (parsed.owned) Object.keys(state.owned).forEach(function (k) { state.owned[k] = Boolean(parsed.owned[k]); });
+          if (parsed.upgrades) Object.keys(state.upgrades).forEach(function (k) { state.upgrades[k] = Math.max(0, Math.floor(Number(parsed.upgrades[k]) || 0)); });
+          if (parsed.empireBikes) BIKES_CATALOG.forEach(function (bk) { if (parsed.empireBikes[bk.id]) state.empireBikes[bk.id] = true; });
+          if (parsed.empireCars) CARS_CATALOG.forEach(function (cr) { if (parsed.empireCars[cr.id]) state.empireCars[cr.id] = true; });
+          if (typeof parsed.africaStarted === "boolean") state.africaStarted = parsed.africaStarted;
+          if (parsed.skills) Object.keys(state.skills).forEach(function (k) { state.skills[k] = Math.max(0, Math.floor(Number(parsed.skills[k]) || 0)); });
 
           if (parsed.daily && parsed.daily.date === getTodayKey()) {
             state.daily.taps = Math.max(0, Math.floor(Number(parsed.daily.taps) || 0));
             state.daily.claimed = parsed.daily.claimed || {};
           }
 
-          state.stageIndex = getRankIndex(computeMetrics(state).netWorth);
+          const m = computeMetrics(state);
+          state.peakFortune = Math.max(Number(parsed.peakFortune) || 0, m.netWorth);
+          state.stageIndex = m.rankIdx;
           return state;
         } catch (err) {
           console.warn("Load error:", err);
@@ -582,9 +710,7 @@
 
       function ensureDaily() {
         const today = getTodayKey();
-        if (!gameState.daily || gameState.daily.date !== today) {
-          gameState.daily = { date: today, taps: 0, claimed: {} };
-        }
+        if (!gameState.daily || gameState.daily.date !== today) gameState.daily = { date: today, taps: 0, claimed: {} };
       }
 
       function getRankIndex(netWorth) {
@@ -598,57 +724,72 @@
       function computeMetrics(state) {
         let businessValue = 0, bizTap = 0, bizHour = 0, ownedBizCount = 0, totalUpgrades = 0;
         const perBiz = {};
-
         for (let i = 0; i < BUSINESS_CATALOG.length; i++) {
           const b = BUSINESS_CATALOG[i];
           const isOwned = Boolean(state.owned[b.id]);
           let thisVal = 0, thisTap = 0, thisHour = 0;
           if (isOwned) {
             ownedBizCount++;
-            thisVal += b.cost;
-            thisTap += b.baseTap;
-            thisHour += b.baseHour;
+            thisVal += b.cost; thisTap += b.baseTap; thisHour += b.baseHour;
             for (let j = 0; j < b.upgrades.length; j++) {
               const u = b.upgrades[j];
               const cnt = Math.min(u.max, Math.max(0, state.upgrades[u.id] || 0));
               totalUpgrades += cnt;
-              thisVal += cnt * u.cost;
-              thisTap += cnt * u.addTap;
-              thisHour += cnt * u.addHour;
+              thisVal += cnt * u.cost; thisTap += cnt * u.addTap; thisHour += cnt * u.addHour;
             }
           }
-          businessValue += thisVal;
-          bizTap += thisTap;
-          bizHour += thisHour;
+          businessValue += thisVal; bizTap += thisTap; bizHour += thisHour;
           perBiz[b.id] = { owned: isOwned, value: thisVal, tap: thisTap, hour: thisHour };
         }
 
-        // Empire Bikes
-        let empireValue = 0, empireTap = 0, empireHour = 0, ownedBikesCount = 0;
+        let empireValue = 0, empireTap = 0, empireHour = 0, ownedBikesCount = 0, ownedCarsCount = 0;
         for (let k = 0; k < BIKES_CATALOG.length; k++) {
           const bk = BIKES_CATALOG[k];
           if (state.empireBikes && state.empireBikes[bk.id]) {
-            ownedBikesCount++;
-            empireValue += bk.cost;
-            empireTap += bk.addTap;
-            empireHour += bk.addHour;
+            ownedBikesCount++; empireValue += bk.cost; empireTap += bk.addTap; empireHour += bk.addHour;
+          }
+        }
+        for (let c = 0; c < CARS_CATALOG.length; c++) {
+          const cr = CARS_CATALOG[c];
+          if (state.empireCars && state.empireCars[cr.id]) {
+            ownedCarsCount++; empireValue += cr.cost; empireTap += cr.addTap; empireHour += cr.addHour;
           }
         }
 
         const netWorth = state.balance + businessValue + empireValue;
-        const rankIdx = getRankIndex(netWorth);
-        const rank = RANKS[rankIdx];
+        const sk = state.skills || {};
+        const prestigeMult = 1 + 0.25 * (state.prestiges || 0);
+        const bizMult = 1 + 0.05 * (sk.business_boost || 0);
+        const tapSkillMult = 1 + 0.05 * ((sk.tap_power || 0) + (sk.tap_boost || 0) + (sk.rank_badge || 0));
+        const passiveSkillMult = 1 + 0.05 * ((sk.passive_power || 0) + (sk.speed || 0) + (sk.savings || 0));
+        const empireSkillMult = 1 + 0.05 * ((sk.travel || 0) + (sk.deal || 0) + (sk.factory || 0) + (sk.building || 0) + (sk.globe || 0));
+        const offlineSkillMult = 1 + 0.05 * (sk.offline_boost || 0);
+
+        // Handle WORKER - METAL CARD right after Prestige
+        const workerMode = Boolean(state.isWorkerRun && netWorth < 2500 && ownedBizCount === 0);
+        const rankIdx = workerMode ? 0 : getRankIndex(netWorth);
+        const rank = workerMode
+          ? { name: "WORKER", cardLabel: "WORKER - METAL CARD", minNetWorth: 0, baseTap: 1, multiplier: 1, avatar: "IMG-20261223-WA2658.jpg" }
+          : Object.assign({ cardLabel: RANKS[rankIdx].name }, RANKS[rankIdx]);
+
+        const rawTap = (rank.baseTap + bizTap * bizMult + empireTap * empireSkillMult) * tapSkillMult * prestigeMult;
+        const perTap = rawTap < 10 ? Math.round(rawTap * 100) / 100 : Math.round(rawTap);
+        const perHour = (bizHour * bizMult + empireHour * empireSkillMult) * passiveSkillMult * prestigeMult;
+        const maxOfflineSec = BASE_OFFLINE_SECONDS * offlineSkillMult;
+
+        // Africa completion (5 businesses + 29 upgrades = 34 items, or 50% of businesses/upgrades)
+        const africaDone = ownedBizCount + totalUpgrades;
+        const africaPct = Math.min(100, Math.round((africaDone / 10) * 100)); // 50% at 5+ milestones
+        const otherContinentsUnlocked = africaPct >= 50;
+        const continentsUnlockedCount = (state.africaStarted ? 1 : 0) + (otherContinentsUnlocked ? 5 : 0);
+
         return {
-          businessValue: businessValue,
-          empireValue: empireValue,
-          ownedBikesCount: ownedBikesCount,
-          netWorth: netWorth,
-          rankIdx: rankIdx,
-          rank: rank,
-          perTap: rank.baseTap + bizTap + empireTap,
-          perHour: bizHour + empireHour,
-          ownedBizCount: ownedBizCount,
-          totalUpgrades: totalUpgrades,
+          businessValue: businessValue, empireValue: empireValue,
+          ownedBikesCount: ownedBikesCount, ownedCarsCount: ownedCarsCount,
+          netWorth: netWorth, workerMode: workerMode, rankIdx: rankIdx, rank: rank,
+          perTap: perTap, perHour: perHour, maxOfflineSec: maxOfflineSec, offlineSkillMult: offlineSkillMult,
+          prestigeMult: prestigeMult, ownedBizCount: ownedBizCount, totalUpgrades: totalUpgrades,
+          africaPct: africaPct, otherContinentsUnlocked: otherContinentsUnlocked, continentsUnlockedCount: continentsUnlockedCount,
           perBiz: perBiz
         };
       }
@@ -663,47 +804,57 @@
       let confirmResetPending = false;
       let resetTimer = null;
 
+      function grantIncome(amount, sourceKey) {
+        if (amount <= 0) return;
+        gameState.balance += amount;
+        gameState.earnedThisRun += amount;
+        gameState.earnings[sourceKey] = (gameState.earnings[sourceKey] || 0) + amount;
+        gameState.earnings.total += amount;
+
+        // Award 1 Empire Point per $1B earned this run
+        const totalMilestone = Math.floor(gameState.earnedThisRun / EMPIRE_POINT_STEP);
+        if (totalMilestone > gameState.empirePointsAwardedThisRun) {
+          const gained = totalMilestone - gameState.empirePointsAwardedThisRun;
+          gameState.empirePointsAwardedThisRun = totalMilestone;
+          gameState.empirePoints += gained;
+          showToast("+" + gained + " Empire Point earned!");
+        }
+
+        const m = computeMetrics(gameState);
+        if (m.netWorth > gameState.peakFortune) gameState.peakFortune = m.netWorth;
+      }
+
       function checkOfflineEarnings() {
         const m = computeMetrics(gameState);
-        if (m.perHour <= 0) {
-          gameState.lastOnlineTime = Date.now();
-          saveState(gameState);
-          return;
-        }
+        if (m.perHour <= 0) { gameState.lastOnlineTime = Date.now(); saveState(gameState); return; }
         const now = Date.now();
         const elapsedSec = Math.max(0, (now - gameState.lastOnlineTime) / 1000);
         if (elapsedSec < 5) return;
-        const cappedSec = Math.min(elapsedSec, MAX_OFFLINE_SECONDS);
-        const earned = (m.perHour / 3600) * cappedSec;
-        if (earned >= 0.01) {
-          pendingOfflineReward = earned;
-          pendingOfflineSeconds = cappedSec;
-        } else {
-          gameState.lastOnlineTime = now;
-          saveState(gameState);
-        }
+        const cappedSec = Math.min(elapsedSec, m.maxOfflineSec);
+        const earned = (m.perHour / 3600) * cappedSec * m.offlineSkillMult;
+        if (earned >= 0.01) { pendingOfflineReward = earned; pendingOfflineSeconds = cappedSec; }
+        else { gameState.lastOnlineTime = now; saveState(gameState); }
       }
       checkOfflineEarnings();
 
-      // DOM refs
+      // DOM Refs
       const splash = document.getElementById("splash-screen");
       const app = document.getElementById("app");
-      const pages = {
-        empire: document.getElementById("page-empire"),
-        invest: document.getElementById("page-invest"),
-        world: document.getElementById("page-world"),
-        tasks: document.getElementById("page-tasks"),
-        profile: document.getElementById("page-profile")
-      };
+      const pages = { empire: document.getElementById("page-empire"), invest: document.getElementById("page-invest"), world: document.getElementById("page-world"), tasks: document.getElementById("page-tasks"), profile: document.getElementById("page-profile") };
       const navButtons = document.querySelectorAll(".nav-btn");
 
-      // Empire DOM
       const empireBalanceEl = document.getElementById("empire-balance");
       const empireValueEl = document.getElementById("empire-value-display");
       const bikesCountEl = document.getElementById("bikes-count-display");
       const bikesListEl = document.getElementById("bikes-list");
+      const carsCountEl = document.getElementById("cars-count-display");
+      const carsListEl = document.getElementById("cars-list");
 
-      // World DOM
+      const investBalanceEl = document.getElementById("invest-balance");
+      const assetsValEl = document.getElementById("assets-value-display");
+      const continentsListEl = document.getElementById("continents-list");
+      const bizListEl = document.getElementById("biz-list");
+
       const balanceEl = document.getElementById("balance-display");
       const networthEl = document.getElementById("networth-display");
       const perTapEl = document.getElementById("per-tap-display");
@@ -715,31 +866,40 @@
       const avatarEl = document.getElementById("stage-avatar");
       const tapBtn = document.getElementById("tap-coin-btn");
 
-      // Invest DOM
-      const investBalanceEl = document.getElementById("invest-balance");
-      const assetsValEl = document.getElementById("assets-value-display");
-      const bizListEl = document.getElementById("biz-list");
-
-      // Tasks DOM
       const tasksBalanceEl = document.getElementById("tasks-balance");
       const tasksTodayTapsEl = document.getElementById("tasks-today-taps");
       const tasksListEl = document.getElementById("tasks-list");
 
-      // Profile DOM
       const profileHeaderStageEl = document.getElementById("profile-header-stage");
       const profileAvatarEl = document.getElementById("profile-avatar");
-      const profileStageBadgeEl = document.getElementById("profile-stage-badge");
+      const profileRankCardEl = document.getElementById("profile-rank-card");
+      const profilePrestigeBadgeEl = document.getElementById("profile-prestige-badge");
+      const profileBonusLineEl = document.getElementById("profile-bonus-line");
       const usernameInput = document.getElementById("username-input");
       const saveUsernameBtn = document.getElementById("save-username-btn");
+      const prestigeRunEl = document.getElementById("prestige-run-display");
+      const prestigeCountEl = document.getElementById("prestige-count-display");
+      const prestigeBarFillEl = document.getElementById("prestige-bar-fill");
+      const prestigeSellBtn = document.getElementById("prestige-sell-btn");
+      const prestigeNoteEl = document.getElementById("prestige-note");
       const profileNwEl = document.getElementById("profile-networth");
-      const profileTotalTapsEl = document.getElementById("profile-total-taps");
-      const profileTotalBizEl = document.getElementById("profile-total-biz");
-      const profileTotalEarnEl = document.getElementById("profile-total-earnings");
-      const profileTotalBikesEl = document.getElementById("profile-total-bikes");
+      const profilePeakEl = document.getElementById("profile-peak-fortune");
+      const profilePrestigesEl = document.getElementById("profile-prestiges");
+      const profileTotalClicksEl = document.getElementById("profile-total-clicks");
+      const empirePointsEl = document.getElementById("empire-points-display");
+      const skillRows = [document.getElementById("skill-row-0"), document.getElementById("skill-row-1"), document.getElementById("skill-row-2"), document.getElementById("skill-row-3")];
+      const skillLinesSvg = document.getElementById("skill-lines-svg");
+      const skillTreeStage = document.getElementById("skill-tree-stage");
+      const collectionsGridEl = document.getElementById("collections-grid");
+      const earnClicksEl = document.getElementById("earn-clicks");
+      const earnPassiveEl = document.getElementById("earn-passive");
+      const earnOfflineEl = document.getElementById("earn-offline");
+      const earnBonusesEl = document.getElementById("earn-bonuses");
+      const earnTradingEl = document.getElementById("earn-trading");
+      const earnTotalEl = document.getElementById("earn-total");
       const toggleHapticsBtn = document.getElementById("toggle-haptics-btn");
       const resetGameBtn = document.getElementById("reset-game-btn");
 
-      // Modals & Toast
       const toastEl = document.getElementById("toast");
       const offlineModal = document.getElementById("offline-modal");
       const offlineSubEl = document.getElementById("offline-sub");
@@ -753,25 +913,28 @@
       const confettiCtx = confettiCanvas.getContext("2d");
 
       function formatDollar(amount, showCents) {
-        if (showCents) {
-          return "$" + Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const val = Number(amount) || 0;
+        if (showCents || (val > 0 && Math.abs(val - Math.round(val)) > 0.005 && val < 1000)) {
+          return "$" + val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
-        return "$" + Math.floor(Number(amount)).toLocaleString("en-US");
+        return "$" + Math.floor(val).toLocaleString("en-US");
+      }
+
+      function formatCompact(val) {
+        if (val >= 1e9) return "$" + (val / 1e9).toFixed(val >= 1e10 ? 1 : 2).replace(/\.0+$/, "") + "B";
+        if (val >= 1e6) return "$" + (val / 1e6).toFixed(2).replace(/\.0+$/, "") + "M";
+        return formatDollar(val, false);
       }
 
       function formatDuration(totalSec) {
         const s = Math.floor(totalSec);
-        const h = Math.floor(s / 3600);
-        const m = Math.floor((s % 3600) / 60);
-        const rem = s % 60;
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
         if (h > 0) return h + "h " + m + "m";
         if (m > 0) return m + "m " + rem + "s";
         return rem + "s";
       }
 
-      function vibrate(pattern) {
-        if (gameState.haptics && navigator.vibrate) navigator.vibrate(pattern);
-      }
+      function vibrate(pattern) { if (gameState.haptics && navigator.vibrate) navigator.vibrate(pattern); }
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -784,15 +947,11 @@
         if (!confettiCtx) return;
         const dpr = window.devicePixelRatio || 1;
         const w = window.innerWidth, h = window.innerHeight;
-        confettiCanvas.width = w * dpr;
-        confettiCanvas.height = h * dpr;
+        confettiCanvas.width = w * dpr; confettiCanvas.height = h * dpr;
         confettiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
         const colors = ["#FFD700", "#FFF3A8", "#D4AF37", "#C99700", "#FFFFFF"];
         const pieces = [];
-        for (let i = 0; i < 110; i++) {
-          pieces.push({ x: Math.random() * w, y: -20 - Math.random() * (h * 0.45), vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5, size: 5 + Math.random() * 7, rot: Math.random() * 6.28, vRot: (Math.random() - 0.5) * 0.2, color: colors[i % colors.length], alpha: 1 });
-        }
+        for (let i = 0; i < 110; i++) pieces.push({ x: Math.random() * w, y: -20 - Math.random() * (h * 0.45), vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5, size: 5 + Math.random() * 7, rot: Math.random() * 6.28, vRot: (Math.random() - 0.5) * 0.2, color: colors[i % colors.length], alpha: 1 });
         if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
         const start = performance.now();
         function frame(now) {
@@ -800,18 +959,10 @@
           confettiCtx.clearRect(0, 0, w, h);
           let alive = 0;
           for (let i = 0; i < pieces.length; i++) {
-            const p = pieces[i];
-            p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
+            const p = pieces[i]; p.x += p.vx; p.y += p.vy; p.rot += p.vRot;
             if (elapsed > 2200) p.alpha = Math.max(0, p.alpha - 0.025);
             if (p.y < h + 30 && p.alpha > 0) {
-              alive++;
-              confettiCtx.save();
-              confettiCtx.globalAlpha = p.alpha;
-              confettiCtx.translate(p.x, p.y);
-              confettiCtx.rotate(p.rot);
-              confettiCtx.fillStyle = p.color;
-              confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
-              confettiCtx.restore();
+              alive++; confettiCtx.save(); confettiCtx.globalAlpha = p.alpha; confettiCtx.translate(p.x, p.y); confettiCtx.rotate(p.rot); confettiCtx.fillStyle = p.color; confettiCtx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55); confettiCtx.restore();
             }
           }
           if (alive > 0 && elapsed < 4200) confettiAnimId = requestAnimationFrame(frame);
@@ -820,9 +971,9 @@
         confettiAnimId = requestAnimationFrame(frame);
       }
 
-      function showRankUp(rank) {
-        rankupTitleEl.textContent = "RANK UP! You are now " + rank.name.toUpperCase() + "!";
-        rankupPerksEl.textContent = "Base Tap: " + formatDollar(rank.baseTap, false) + " · Multiplier: x" + rank.multiplier;
+      function showPopup(title, sub) {
+        rankupTitleEl.textContent = title;
+        rankupPerksEl.textContent = sub;
         rankupBanner.classList.add("show");
         launchGoldConfetti();
         vibrate([30, 40, 60]);
@@ -832,7 +983,8 @@
 
       function checkAndApplyRankUp() {
         const m = computeMetrics(gameState);
-        if (m.rankIdx > gameState.stageIndex) {
+        if (gameState.isWorkerRun && !m.workerMode) gameState.isWorkerRun = false;
+        if (!m.workerMode && m.rankIdx > gameState.stageIndex) {
           gameState.stageIndex = m.rankIdx;
           return m.rank;
         }
@@ -842,23 +994,22 @@
       function showOfflineModalIfPending() {
         if (!splashFinished || pendingOfflineReward < 0.01) return;
         const m = computeMetrics(gameState);
-        offlineSubEl.textContent = "Away for " + formatDuration(pendingOfflineSeconds) + " (max 8h) · " + formatDollar(m.perHour, false) + "/hr:";
+        const capHrs = (m.maxOfflineSec / 3600).toFixed(1).replace(/\.0$/, "");
+        offlineSubEl.textContent = "Away for " + formatDuration(pendingOfflineSeconds) + " (max " + capHrs + "h) · " + formatDollar(m.perHour, false) + "/hr:";
         offlineAmountEl.textContent = "+" + formatDollar(pendingOfflineReward, true);
         offlineModal.classList.add("show");
       }
 
       offlineClaimBtn.addEventListener("click", function () {
         if (pendingOfflineReward > 0) {
-          gameState.balance += pendingOfflineReward;
-          gameState.totalEarnings += pendingOfflineReward;
-          pendingOfflineReward = 0;
-          pendingOfflineSeconds = 0;
+          grantIncome(pendingOfflineReward, "offline");
+          pendingOfflineReward = 0; pendingOfflineSeconds = 0;
           gameState.lastOnlineTime = Date.now();
           const rankedUp = checkAndApplyRankUp();
           saveState(gameState);
           offlineModal.classList.remove("show");
           renderActivePage();
-          if (rankedUp) showRankUp(rankedUp);
+          if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
         } else {
           offlineModal.classList.remove("show");
         }
@@ -878,28 +1029,19 @@
       }
 
       navButtons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          switchPage(btn.getAttribute("data-page"));
-        });
+        btn.addEventListener("click", function () { switchPage(btn.getAttribute("data-page")); });
       });
 
-      // EMPIRE PAGE: Buy Bike ONCE + Render all 8 bikes with real pictures
+      // EMPIRE PAGE
       function buyBike(bikeId) {
         const bk = BIKES_CATALOG.find(function (x) { return x.id === bikeId; });
-        if (!bk) return;
-        if (gameState.empireBikes[bk.id]) return;
-
+        if (!bk || gameState.empireBikes[bk.id]) return;
         const m = computeMetrics(gameState);
         if (m.rankIdx < bk.minRankIdx) {
-          const reqRank = RANKS[bk.minRankIdx];
-          showToast("Locked! Reach " + bk.unlockLabel + " (NET WORTH " + formatDollar(reqRank.minNetWorth, false) + ")");
+          showToast("Locked! Reach " + bk.unlockLabel + " (NET WORTH " + formatDollar(RANKS[bk.minRankIdx].minNetWorth, false) + ")");
           return;
         }
-        if (gameState.balance < bk.cost) {
-          showToast("Need " + formatDollar(bk.cost, false) + " Game $ for " + bk.name);
-          return;
-        }
-
+        if (gameState.balance < bk.cost) { showToast("Need " + formatDollar(bk.cost, false) + " Game $ for " + bk.name); return; }
         gameState.balance -= bk.cost;
         gameState.empireBikes[bk.id] = true;
         gameState.lastOnlineTime = Date.now();
@@ -908,29 +1050,45 @@
         renderActivePage();
         showToast("Bought " + bk.name + "! +" + formatDollar(bk.addTap, false) + "/tap, +" + formatDollar(bk.addHour, false) + "/hr");
         vibrate(20);
-        if (rankedUp) showRankUp(rankedUp);
+        if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
+      }
+
+      function buyCar(carId) {
+        const cr = CARS_CATALOG.find(function (x) { return x.id === carId; });
+        if (!cr || gameState.empireCars[cr.id]) return;
+        const m = computeMetrics(gameState);
+        if (m.rankIdx < cr.minRankIdx) {
+          showToast("Locked! Reach " + cr.unlockLabel + " (NET WORTH " + formatDollar(RANKS[cr.minRankIdx].minNetWorth, false) + ")");
+          return;
+        }
+        if (gameState.balance < cr.cost) { showToast("Need " + formatDollar(cr.cost, false) + " Game $ for " + cr.name); return; }
+        gameState.balance -= cr.cost;
+        gameState.empireCars[cr.id] = true;
+        gameState.lastOnlineTime = Date.now();
+        const rankedUp = checkAndApplyRankUp();
+        saveState(gameState);
+        renderActivePage();
+        showToast("Bought " + cr.name + "! +" + formatDollar(cr.addTap, false) + "/tap, +" + formatDollar(cr.addHour, false) + "/hr");
+        vibrate(20);
+        if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
       }
 
       function renderEmpire(m) {
         empireBalanceEl.textContent = formatDollar(gameState.balance, m.perHour > 0);
         empireValueEl.textContent = formatDollar(m.empireValue, false);
-        bikesCountEl.textContent = "Bikes: " + m.ownedBikesCount + "/" + BIKES_CATALOG.length + " owned";
-        bikesListEl.innerHTML = "";
+        bikesCountEl.textContent = "Bikes: " + m.ownedBikesCount + "/8 owned";
+        carsCountEl.textContent = "Cars: " + m.ownedCarsCount + "/20 owned";
 
+        bikesListEl.innerHTML = "";
         for (let i = 0; i < BIKES_CATALOG.length; i++) {
           const bk = BIKES_CATALOG[i];
           const isOwned = Boolean(gameState.empireBikes[bk.id]);
           const isLocked = !isOwned && m.rankIdx < bk.minRankIdx;
-
           const card = document.createElement("div");
           card.className = "bike-card card" + (isLocked ? " locked-bike" : "");
 
-          // Real image directly, NO box/placeholder/emoji, mix-blend-mode: lighten
           const img = document.createElement("img");
-          img.className = "bike-img";
-          img.src = bk.image;
-          img.alt = bk.name;
-          img.loading = "eager";
+          img.className = "bike-img"; img.src = bk.image; img.alt = bk.name; img.loading = "eager";
 
           const info = document.createElement("div");
           info.className = "bike-info";
@@ -942,28 +1100,42 @@
 
           const btn = document.createElement("button");
           btn.type = "button";
-          if (isOwned) {
-            btn.className = "gold-btn maxed";
-            btn.textContent = "OWNED";
-            btn.disabled = true;
-          } else if (isLocked) {
-            btn.className = "gold-btn dim";
-            btn.textContent = "🔒 " + bk.unlockLabel;
-            btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id));
-          } else if (gameState.balance < bk.cost) {
-            btn.className = "gold-btn dim";
-            btn.textContent = "BUY";
-            btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id));
-          } else {
-            btn.className = "gold-btn";
-            btn.textContent = "BUY";
-            btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id));
-          }
+          if (isOwned) { btn.className = "gold-btn maxed"; btn.textContent = "OWNED"; btn.disabled = true; }
+          else if (isLocked) { btn.className = "gold-btn dim"; btn.textContent = "🔒 " + bk.unlockLabel; btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id)); }
+          else { btn.className = gameState.balance >= bk.cost ? "gold-btn" : "gold-btn dim"; btn.textContent = "BUY"; btn.addEventListener("click", (function (id) { return function () { buyBike(id); }; })(bk.id)); }
 
-          card.appendChild(img);
-          card.appendChild(info);
-          card.appendChild(btn);
+          card.appendChild(img); card.appendChild(info); card.appendChild(btn);
           bikesListEl.appendChild(card);
+        }
+
+        carsListEl.innerHTML = "";
+        for (let j = 0; j < CARS_CATALOG.length; j++) {
+          const cr = CARS_CATALOG[j];
+          const isOwned = Boolean(gameState.empireCars[cr.id]);
+          const isLocked = !isOwned && m.rankIdx < cr.minRankIdx;
+          const card = document.createElement("div");
+          card.className = "bike-card card" + (isLocked ? " locked-bike" : "");
+
+          const slot = document.createElement("div");
+          slot.className = "car-svg-slot";
+          slot.innerHTML = '<svg width="72" height="40" viewBox="0 0 80 44" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 28L18 14C20 10 24 8 29 8H50C55 8 59 10 62 15L70 26L74 28V34H66C66 37 63 40 59 40C55 40 52 37 52 34H28C28 37 25 40 21 40C17 40 14 37 14 34H6V28H10Z" stroke="#FFD700" stroke-width="2" fill="rgba(255,215,0,0.12)"/><circle cx="21" cy="34" r="4" fill="#FFD700"/><circle cx="59" cy="34" r="4" fill="#FFD700"/></svg>';
+
+          const info = document.createElement("div");
+          info.className = "bike-info";
+          info.innerHTML =
+            '<div class="bike-name">' + cr.name + "</div>" +
+            '<div class="bike-price">' + formatDollar(cr.cost, false) + " GAME $</div>" +
+            '<div class="bike-stats">+' + formatDollar(cr.addTap, false) + "/tap · +" + formatDollar(cr.addHour, false) + "/hr</div>" +
+            '<div class="bike-unlock' + (isLocked ? " locked" : "") + '">Unlock: ' + cr.unlockLabel + "</div>";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (isOwned) { btn.className = "gold-btn maxed"; btn.textContent = "OWNED"; btn.disabled = true; }
+          else if (isLocked) { btn.className = "gold-btn dim"; btn.textContent = "🔒 " + cr.unlockLabel; btn.addEventListener("click", (function (id) { return function () { buyCar(id); }; })(cr.id)); }
+          else { btn.className = gameState.balance >= cr.cost ? "gold-btn" : "gold-btn dim"; btn.textContent = "BUY"; btn.addEventListener("click", (function (id) { return function () { buyCar(id); }; })(cr.id)); }
+
+          card.appendChild(slot); card.appendChild(info); card.appendChild(btn);
+          carsListEl.appendChild(card);
         }
       }
 
@@ -971,7 +1143,7 @@
       function renderWorld(m) {
         const showCents = m.perHour > 0;
         const currentRank = m.rank;
-        const nextRank = RANKS[m.rankIdx + 1] || null;
+        const nextRank = m.workerMode ? RANKS[1] : (RANKS[m.rankIdx + 1] || null);
 
         balanceEl.textContent = formatDollar(gameState.balance, showCents);
         networthEl.textContent = formatDollar(m.netWorth, showCents);
@@ -982,15 +1154,14 @@
         if (avatarEl.getAttribute("src") !== currentRank.avatar) {
           avatarEl.setAttribute("src", currentRank.avatar);
           avatarEl.alt = currentRank.name + " Stage Avatar";
-          avatarEl.classList.remove("rank-pop");
-          void avatarEl.offsetWidth;
-          avatarEl.classList.add("rank-pop");
+          avatarEl.classList.remove("rank-pop"); void avatarEl.offsetWidth; avatarEl.classList.add("rank-pop");
         }
 
         if (nextRank) {
           stageRouteEl.innerHTML = currentRank.name + ' <span class="stage-mult">(x' + currentRank.multiplier + ")</span>";
-          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " / " + formatDollar(nextRank.minNetWorth, false) + " to " + nextRank.name;
-          const span = nextRank.minNetWorth - currentRank.minNetWorth;
+          const goal = m.workerMode ? 2500 : nextRank.minNetWorth;
+          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " / " + formatDollar(goal, false) + " to " + nextRank.name;
+          const span = goal - currentRank.minNetWorth;
           const pct = Math.max(0, Math.min(100, ((m.netWorth - currentRank.minNetWorth) / span) * 100));
           stageBarFillEl.style.width = pct + "%";
         } else {
@@ -1007,23 +1178,18 @@
         const b = BUSINESS_CATALOG.find(function (x) { return x.id === bizId; });
         if (!b || gameState.owned[b.id]) return;
         const m = computeMetrics(gameState);
-        if (b.unlockNetWorth > 0 && m.netWorth < b.unlockNetWorth) {
-          showToast("Locked! Need NET WORTH " + formatDollar(b.unlockNetWorth, false));
-          return;
-        }
-        if (gameState.balance < b.cost) {
-          showToast("Need " + formatDollar(b.cost, false) + " Game $ for " + b.name);
-          return;
-        }
+        if (b.unlockNetWorth > 0 && m.netWorth < b.unlockNetWorth) { showToast("Locked! Need NET WORTH " + formatDollar(b.unlockNetWorth, false)); return; }
+        if (gameState.balance < b.cost) { showToast("Need " + formatDollar(b.cost, false) + " Game $ for " + b.name); return; }
         gameState.balance -= b.cost;
         gameState.owned[b.id] = true;
+        gameState.africaStarted = true;
         gameState.lastOnlineTime = Date.now();
         const rankedUp = checkAndApplyRankUp();
         saveState(gameState);
         renderActivePage();
         showToast("Bought " + b.name + "! +" + formatDollar(b.baseTap, false) + "/tap, +" + formatDollar(b.baseHour, false) + "/hr");
         vibrate(20);
-        if (rankedUp) showRankUp(rankedUp);
+        if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
       }
 
       function buyUpgrade(bizId, upgId) {
@@ -1033,14 +1199,8 @@
         if (!u) return;
         const cnt = gameState.upgrades[u.id] || 0;
         if (cnt >= u.max) return;
-        if (u.requiresId && (gameState.upgrades[u.requiresId] || 0) < 1) {
-          showToast("Buy " + u.requiresName + " first!");
-          return;
-        }
-        if (gameState.balance < u.cost) {
-          showToast("Need " + formatDollar(u.cost, false) + " Game $ for " + u.btnText);
-          return;
-        }
+        if (u.requiresId && (gameState.upgrades[u.requiresId] || 0) < 1) { showToast("Buy " + u.requiresName + " first!"); return; }
+        if (gameState.balance < u.cost) { showToast("Need " + formatDollar(u.cost, false) + " Game $ for " + u.btnText); return; }
         gameState.balance -= u.cost;
         gameState.upgrades[u.id] = cnt + 1;
         gameState.lastOnlineTime = Date.now();
@@ -1049,84 +1209,102 @@
         renderActivePage();
         showToast(u.toastVerb + "! +" + formatDollar(u.addTap, false) + "/tap, +" + formatDollar(u.addHour, false) + "/hr");
         vibrate(15);
-        if (rankedUp) showRankUp(rankedUp);
+        if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
       }
 
       function renderInvest(m) {
         investBalanceEl.textContent = formatDollar(gameState.balance, m.perHour > 0);
         assetsValEl.textContent = formatDollar(m.businessValue, false);
-        bizListEl.innerHTML = "";
 
+        // Render Continents
+        continentsListEl.innerHTML = "";
+        for (let c = 0; c < CONTINENTS.length; c++) {
+          const cont = CONTINENTS[c];
+          const isAfrica = cont.id === "africa";
+          const unlocked = isAfrica || m.otherContinentsUnlocked;
+          const card = document.createElement("div");
+          card.className = "continent-card card " + (isAfrica ? "africa-active" : (unlocked ? "" : "locked-cont"));
+
+          const top = document.createElement("div");
+          top.className = "cont-top";
+          const info = document.createElement("div");
+          info.innerHTML =
+            '<div class="cont-name">' + cont.name + (isAfrica ? ' · ' + m.africaPct + '%' : '') + "</div>" +
+            '<div class="cont-sub">' + cont.desc + "</div>";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (isAfrica) {
+            btn.className = "gold-btn";
+            btn.textContent = "Start investing >";
+            btn.addEventListener("click", function () {
+              gameState.africaStarted = true;
+              saveState(gameState);
+              document.getElementById("invest-biz-heading").scrollIntoView({ behavior: "smooth" });
+            });
+          } else if (unlocked) {
+            btn.className = "gold-btn dim";
+            btn.textContent = "Coming Soon";
+          } else {
+            btn.className = "gold-btn grey";
+            btn.textContent = "🔒 LOCKED";
+            btn.addEventListener("click", function () { showToast("Unlock when Africa is 50% complete (" + m.africaPct + "%)"); });
+          }
+
+          top.appendChild(info);
+          top.appendChild(btn);
+          card.appendChild(top);
+
+          if (isAfrica) {
+            const counts = document.createElement("div");
+            counts.className = "cont-counts";
+            counts.innerHTML = "Business: <span>" + m.ownedBizCount + "</span> · Industries: <span>0</span> · Real Estate: <span>0</span>";
+            card.appendChild(counts);
+          }
+
+          continentsListEl.appendChild(card);
+        }
+
+        // Render Africa Businesses
+        bizListEl.innerHTML = "";
         for (let i = 0; i < BUSINESS_CATALOG.length; i++) {
           const b = BUSINESS_CATALOG[i];
           const info = m.perBiz[b.id];
           const isLocked = !info.owned && b.unlockNetWorth > 0 && m.netWorth < b.unlockNetWorth;
-
           const box = document.createElement("div");
           box.className = "biz-box card" + (isLocked ? " locked-biz" : "");
 
           const top = document.createElement("div");
           top.className = "biz-top";
-
           const left = document.createElement("div");
           left.className = "biz-info";
 
           const nameRow = document.createElement("div");
           nameRow.className = "biz-name-row";
-          const nameSpan = document.createElement("span");
-          nameSpan.className = "biz-name";
-          nameSpan.textContent = b.name;
-          nameRow.appendChild(nameSpan);
-
-          if (info.owned) {
-            const badge = document.createElement("span");
-            badge.className = "owned-badge";
-            badge.textContent = "OWNED";
-            nameRow.appendChild(badge);
-          } else if (isLocked) {
-            const lBadge = document.createElement("span");
-            lBadge.className = "locked-badge";
-            lBadge.textContent = "Locked · Net Worth " + formatDollar(b.unlockNetWorth, false);
-            nameRow.appendChild(lBadge);
-          }
-
+          nameRow.innerHTML = '<span class="biz-name">' + b.name + "</span>" +
+            (info.owned ? '<span class="owned-badge">OWNED</span>' : (isLocked ? '<span class="locked-badge">Locked · Net Worth ' + formatDollar(b.unlockNetWorth, false) + "</span>" : ""));
           const baseStats = document.createElement("div");
           baseStats.className = "biz-base-stats";
           baseStats.textContent = "Base: +" + formatDollar(b.baseTap, false) + "/tap · +" + formatDollar(b.baseHour, false) + "/hr";
-          left.appendChild(nameRow);
-          left.appendChild(baseStats);
+          left.appendChild(nameRow); left.appendChild(baseStats);
 
           if (info.owned) {
-            const parts = [];
-            for (let j = 0; j < b.upgrades.length; j++) {
-              const u = b.upgrades[j];
-              parts.push(u.label + ": " + (gameState.upgrades[u.id] || 0) + "/" + u.max);
-            }
+            const parts = b.upgrades.map(function (u) { return u.label + ": " + (gameState.upgrades[u.id] || 0) + "/" + u.max; });
             const totalLine = document.createElement("div");
             totalLine.className = "biz-total-line";
             totalLine.textContent = "OWNED · " + parts.join(" · ") + " · Total: +" + formatDollar(info.tap, false) + "/tap, +" + formatDollar(info.hour, false) + "/hr";
             left.appendChild(totalLine);
           }
-
           top.appendChild(left);
 
           if (!info.owned) {
             const buyBtn = document.createElement("button");
             buyBtn.type = "button";
-            if (isLocked) {
-              buyBtn.className = "gold-btn dim";
-              buyBtn.textContent = "🔒 " + formatDollar(b.cost, false);
-            } else if (gameState.balance < b.cost) {
-              buyBtn.className = "gold-btn dim";
-              buyBtn.textContent = "Buy " + formatDollar(b.cost, false);
-            } else {
-              buyBtn.className = "gold-btn";
-              buyBtn.textContent = "Buy " + formatDollar(b.cost, false);
-            }
+            if (isLocked) { buyBtn.className = "gold-btn dim"; buyBtn.textContent = "🔒 " + formatDollar(b.cost, false); }
+            else { buyBtn.className = gameState.balance >= b.cost ? "gold-btn" : "gold-btn dim"; buyBtn.textContent = "Buy " + formatDollar(b.cost, false); }
             buyBtn.addEventListener("click", function () { buyBusiness(b.id); });
             top.appendChild(buyBtn);
           }
-
           box.appendChild(top);
 
           if (info.owned) {
@@ -1137,43 +1315,21 @@
               const cnt = gameState.upgrades[u.id] || 0;
               const isMax = cnt >= u.max;
               const prereqMissing = Boolean(u.requiresId && (gameState.upgrades[u.requiresId] || 0) < 1);
-
               const row = document.createElement("div");
               row.className = "upg-row";
               const uInfo = document.createElement("div");
               uInfo.className = "upg-info";
-              uInfo.innerHTML =
-                '<div class="upg-title">' + u.btnText + ' <span class="upg-count">' + u.label + ": " + cnt + "/" + u.max + "</span></div>" +
-                '<div class="upg-stats">Each: +' + formatDollar(u.addTap, false) + "/tap · +" + formatDollar(u.addHour, false) + "/hr</div>";
-
+              uInfo.innerHTML = '<div class="upg-title">' + u.btnText + ' <span class="upg-count">' + u.label + ": " + cnt + "/" + u.max + '</span></div><div class="upg-stats">Each: +' + formatDollar(u.addTap, false) + "/tap · +" + formatDollar(u.addHour, false) + "/hr</div>';
               const uBtn = document.createElement("button");
               uBtn.type = "button";
-              if (isMax) {
-                uBtn.className = "gold-btn maxed upg-btn";
-                uBtn.textContent = "MAX";
-                uBtn.disabled = true;
-              } else if (prereqMissing) {
-                uBtn.className = "gold-btn dim upg-btn";
-                uBtn.textContent = "Need " + u.requiresName;
-              } else if (gameState.balance < u.cost) {
-                uBtn.className = "gold-btn dim upg-btn";
-                uBtn.textContent = formatDollar(u.cost, false);
-              } else {
-                uBtn.className = "gold-btn upg-btn";
-                uBtn.textContent = formatDollar(u.cost, false);
-              }
-
-              uBtn.addEventListener("click", (function (bizId, upgId) {
-                return function () { buyUpgrade(bizId, upgId); };
-              })(b.id, u.id));
-
-              row.appendChild(uInfo);
-              row.appendChild(uBtn);
-              upgWrap.appendChild(row);
+              if (isMax) { uBtn.className = "gold-btn maxed upg-btn"; uBtn.textContent = "MAX"; uBtn.disabled = true; }
+              else if (prereqMissing) { uBtn.className = "gold-btn dim upg-btn"; uBtn.textContent = "Need " + u.requiresName; }
+              else { uBtn.className = gameState.balance >= u.cost ? "gold-btn upg-btn" : "gold-btn dim upg-btn"; uBtn.textContent = formatDollar(u.cost, false); }
+              uBtn.addEventListener("click", (function (bizId, upgId) { return function () { buyUpgrade(bizId, upgId); }; })(b.id, u.id));
+              row.appendChild(uInfo); row.appendChild(uBtn); upgWrap.appendChild(row);
             }
             box.appendChild(upgWrap);
           }
-
           bizListEl.appendChild(box);
         }
       }
@@ -1192,20 +1348,15 @@
         const task = DAILY_TASKS.find(function (t) { return t.id === taskId; });
         if (!task) return;
         const m = computeMetrics(gameState);
-        const prog = getTaskProgress(task, m);
-        if (prog < task.target) {
-          showToast("Complete task first!");
-          return;
-        }
+        if (getTaskProgress(task, m) < task.target) { showToast("Complete task first!"); return; }
         gameState.daily.claimed[taskId] = true;
-        gameState.balance += task.reward;
-        gameState.totalEarnings += task.reward;
+        grantIncome(task.reward, "bonuses");
         const rankedUp = checkAndApplyRankUp();
         saveState(gameState);
         renderActivePage();
         showToast("Claimed " + formatDollar(task.reward, false) + " Game $!");
         vibrate(20);
-        if (rankedUp) showRankUp(rankedUp);
+        if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
       }
 
       function renderTasks(m) {
@@ -1213,108 +1364,194 @@
         tasksBalanceEl.textContent = formatDollar(gameState.balance, m.perHour > 0);
         tasksTodayTapsEl.textContent = gameState.daily.taps.toLocaleString("en-US");
         tasksListEl.innerHTML = "";
-
         for (let i = 0; i < DAILY_TASKS.length; i++) {
           const t = DAILY_TASKS[i];
           const prog = getTaskProgress(t, m);
           const isClaimed = Boolean(gameState.daily.claimed[t.id]);
           const isReady = prog >= t.target && !isClaimed;
-
-          const card = document.createElement("div");
-          card.className = "task-card card";
-
-          const top = document.createElement("div");
-          top.className = "task-top";
-
-          const info = document.createElement("div");
-          info.className = "task-info";
-          info.innerHTML =
-            '<div class="task-title">' + t.title + "</div>" +
-            '<div class="task-desc">' + t.desc + " (" + prog + "/" + t.target + ")</div>" +
-            '<div class="task-reward">Reward: +' + formatDollar(t.reward, false) + " Game $</div>";
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          if (isClaimed) {
-            btn.className = "gold-btn maxed";
-            btn.textContent = "✓ Claimed";
-            btn.disabled = true;
-          } else if (isReady) {
-            btn.className = "gold-btn";
-            btn.textContent = "Claim";
-            btn.addEventListener("click", (function (id) { return function () { claimTask(id); }; })(t.id));
-          } else {
-            btn.className = "gold-btn dim";
-            btn.textContent = prog + "/" + t.target;
-          }
-
-          top.appendChild(info);
-          top.appendChild(btn);
-
-          const track = document.createElement("div");
-          track.className = "task-bar-track";
-          const fill = document.createElement("div");
-          fill.className = "task-bar-fill";
-          fill.style.width = Math.min(100, (prog / t.target) * 100) + "%";
-          track.appendChild(fill);
-
-          card.appendChild(top);
-          card.appendChild(track);
+          const card = document.createElement("div"); card.className = "task-card card";
+          const top = document.createElement("div"); top.className = "task-top";
+          const info = document.createElement("div"); info.className = "task-info";
+          info.innerHTML = '<div class="task-title">' + t.title + '</div><div class="task-desc">' + t.desc + " (" + prog + "/" + t.target + ')</div><div class="task-reward">Reward: +' + formatDollar(t.reward, false) + " Game $</div>";
+          const btn = document.createElement("button"); btn.type = "button";
+          if (isClaimed) { btn.className = "gold-btn maxed"; btn.textContent = "✓ Claimed"; btn.disabled = true; }
+          else if (isReady) { btn.className = "gold-btn"; btn.textContent = "Claim"; btn.addEventListener("click", (function (id) { return function () { claimTask(id); }; })(t.id)); }
+          else { btn.className = "gold-btn dim"; btn.textContent = prog + "/" + t.target; }
+          top.appendChild(info); top.appendChild(btn);
+          const track = document.createElement("div"); track.className = "task-bar-track";
+          const fill = document.createElement("div"); fill.className = "task-bar-fill"; fill.style.width = Math.min(100, (prog / t.target) * 100) + "%";
+          track.appendChild(fill); card.appendChild(top); card.appendChild(track);
           tasksListEl.appendChild(card);
         }
       }
 
-      // PROFILE PAGE
+      // PRESTIGE + SKILL TREE + COLLECTIONS + EARNINGS (PROFILE)
+      function performPrestige() {
+        if (gameState.earnedThisRun < PRESTIGE_GOAL) {
+          showToast("Reach $10B earned this run to Prestige!");
+          return;
+        }
+        gameState.prestiges += 1;
+        gameState.balance = 1001;
+        gameState.earnedThisRun = 0;
+        gameState.empirePointsAwardedThisRun = 0;
+        gameState.isWorkerRun = true;
+        gameState.stageIndex = 0;
+        gameState.owned = { keke: false, pos: false, barbing: false, stall: false, station: false };
+        gameState.upgrades = { keke_rider: 0, pos_stock: 0, barbing_barber: 0, stall_goods: 0, station_pump: 0, station_tanker: 0, station_attendant: 0 };
+        gameState.empireBikes = {};
+        gameState.empireCars = {};
+        gameState.lastOnlineTime = Date.now();
+        saveState(gameState);
+        renderActivePage();
+        const bonusPct = gameState.prestiges * 25;
+        showPopup("EMPIRE SOLD!", "+" + bonusPct + "% Permanent Bonus. New Run Started as WORKER");
+      }
+
+      prestigeSellBtn.addEventListener("click", performPrestige);
+
+      function upgradeSkill(skillId) {
+        const node = SKILL_NODES.find(function (s) { return s.id === skillId; });
+        if (!node) return;
+        const lvl = gameState.skills[node.id] || 0;
+        if (lvl >= node.max) { showToast(node.name + " is MAX!"); return; }
+        if (gameState.empirePoints < 1) { showToast("Need Empire Point"); return; }
+
+        gameState.empirePoints -= 1;
+        gameState.skills[node.id] = lvl + 1;
+        saveState(gameState);
+        renderActivePage();
+        showToast(node.name + " upgraded to " + (lvl + 1) + "/" + node.max + " (+5%)");
+        vibrate(15);
+      }
+
+      function drawSkillLines() {
+        const stageRect = skillTreeStage.getBoundingClientRect();
+        if (!stageRect.width || !stageRect.height) return;
+        skillLinesSvg.setAttribute("viewBox", "0 0 " + stageRect.width + " " + stageRect.height);
+        let paths = "";
+        for (let i = 0; i < SKILL_EDGES.length; i++) {
+          const a = document.getElementById("hex-" + SKILL_EDGES[i][0]);
+          const b = document.getElementById("hex-" + SKILL_EDGES[i][1]);
+          if (!a || !b) continue;
+          const ar = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+          const x1 = ar.left - stageRect.left + ar.width / 2;
+          const y1 = ar.top - stageRect.top + 28;
+          const x2 = br.left - stageRect.left + br.width / 2;
+          const y2 = br.top - stageRect.top + 28;
+          paths += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="rgba(255,215,0,0.35)" stroke-width="2" />';
+        }
+        skillLinesSvg.innerHTML = paths;
+      }
+
+      function renderSkillTree() {
+        empirePointsEl.textContent = "Empire Points: " + gameState.empirePoints;
+        for (let r = 0; r < 4; r++) skillRows[r].innerHTML = "";
+        for (let i = 0; i < SKILL_NODES.length; i++) {
+          const node = SKILL_NODES[i];
+          const lvl = gameState.skills[node.id] || 0;
+          const wrap = document.createElement("div");
+          wrap.id = "hex-" + node.id;
+          wrap.className = "hex-node-wrap" + (lvl >= node.max ? " maxed" : (lvl > 0 ? " active-lvl" : ""));
+          wrap.innerHTML =
+            '<div class="hex-outer"><div class="hex-inner"><span class="hex-icon">' + node.icon + '</span><span class="hex-lvl">' + lvl + "/" + node.max + "</span></div></div>" +
+            '<div class="hex-name">' + node.name + "</div>";
+          wrap.addEventListener("click", (function (id) { return function () { upgradeSkill(id); }; })(node.id));
+          skillRows[node.row].appendChild(wrap);
+        }
+        requestAnimationFrame(drawSkillLines);
+      }
+
       function renderProfile(m) {
         profileHeaderStageEl.textContent = m.rank.name;
-        profileStageBadgeEl.textContent = m.rank.name;
-        if (profileAvatarEl.getAttribute("src") !== m.rank.avatar) {
-          profileAvatarEl.setAttribute("src", m.rank.avatar);
+        profileRankCardEl.textContent = m.rank.cardLabel;
+        profilePrestigeBadgeEl.textContent = "Prestige " + gameState.prestiges;
+        profileBonusLineEl.textContent = "Permanent Bonus: +" + (gameState.prestiges * 25) + "% · Tap: " + formatDollar(m.perTap, false);
+        if (profileAvatarEl.getAttribute("src") !== m.rank.avatar) profileAvatarEl.setAttribute("src", m.rank.avatar);
+        if (document.activeElement !== usernameInput) usernameInput.value = gameState.username;
+
+        // Prestige Card
+        const pPct = Math.min(100, (gameState.earnedThisRun / PRESTIGE_GOAL) * 100);
+        prestigeRunEl.textContent = "EARNED THIS RUN: " + formatCompact(gameState.earnedThisRun) + " / $10B - " + pPct.toFixed(1) + "%";
+        prestigeCountEl.textContent = "Prestiges: " + gameState.prestiges;
+        prestigeBarFillEl.style.width = pPct + "%";
+        const nextPrestigeNum = gameState.prestiges + 1;
+        prestigeSellBtn.textContent = "Sell the Empire • Prestige " + nextPrestigeNum;
+        if (gameState.earnedThisRun >= PRESTIGE_GOAL) {
+          prestigeSellBtn.className = "gold-btn prestige-btn";
+          prestigeNoteEl.textContent = "Ready! Sell Empire for +" + (nextPrestigeNum * 25) + "% Permanent Bonus";
+        } else {
+          prestigeSellBtn.className = "gold-btn grey prestige-btn";
+          prestigeNoteEl.textContent = "Reach $10B to Prestige";
         }
-        if (document.activeElement !== usernameInput) {
-          usernameInput.value = gameState.username;
-        }
+
+        // Stats
         profileNwEl.textContent = formatDollar(m.netWorth, m.perHour > 0);
-        profileTotalTapsEl.textContent = gameState.totalTaps.toLocaleString("en-US");
-        profileTotalBizEl.textContent = m.ownedBizCount + " / " + BUSINESS_CATALOG.length;
-        profileTotalEarnEl.textContent = formatDollar(gameState.totalEarnings, false);
-        profileTotalBikesEl.textContent = m.ownedBikesCount + " / " + BIKES_CATALOG.length;
+        profilePeakEl.textContent = formatDollar(gameState.peakFortune, false);
+        profilePrestigesEl.textContent = gameState.prestiges;
+        profileTotalClicksEl.textContent = gameState.totalTaps.toLocaleString("en-US");
+
+        // Skill Tree
+        renderSkillTree();
+
+        // Collections
+        const bizColCount = Math.min(30, m.ownedBizCount + m.totalUpgrades);
+        const collections = [
+          { icon: "🚗", name: "Cars", val: m.ownedCarsCount + " / 20" },
+          { icon: "🏍️", name: "Bikes", val: m.ownedBikesCount + " / 8" },
+          { icon: "⌚", name: "Watches", val: "0 / 10" },
+          { icon: "🖼️", name: "Art", val: "0 / 10" },
+          { icon: "📱", name: "Phones", val: "0 / 5" },
+          { icon: "🛥️", name: "Yachts", val: "0 / 8" },
+          { icon: "✈️", name: "Jets", val: "0 / 5" },
+          { icon: "💎", name: "Jewelry", val: "0 / 8" },
+          { icon: "🏢", name: "Business", val: bizColCount + " / 30" },
+          { icon: "🏭", name: "Industries", val: "0 / 30" },
+          { icon: "🏠", name: "Real Estate", val: "0 / 60" },
+          { icon: "🌍", name: "Continents", val: m.continentsUnlockedCount + " / 6" },
+          { icon: "👔", name: "Directors", val: "0 / 6" }
+        ];
+        collectionsGridEl.innerHTML = "";
+        for (let c = 0; c < collections.length; c++) {
+          const item = collections[c];
+          const el = document.createElement("div");
+          el.className = "col-item card";
+          el.innerHTML = '<div class="col-icon">' + item.icon + '</div><div class="col-name">' + item.name + '</div><div class="col-count">' + item.val + "</div>";
+          collectionsGridEl.appendChild(el);
+        }
+
+        // Earnings
+        earnClicksEl.textContent = formatDollar(gameState.earnings.clicks, false);
+        earnPassiveEl.textContent = formatDollar(gameState.earnings.passive, true);
+        earnOfflineEl.textContent = formatDollar(gameState.earnings.offline, true);
+        earnBonusesEl.textContent = formatDollar(gameState.earnings.bonuses, false);
+        earnTradingEl.textContent = formatDollar(gameState.earnings.trading, false);
+        earnTotalEl.textContent = formatDollar(gameState.earnings.total, true);
+
         toggleHapticsBtn.textContent = gameState.haptics ? "ON" : "OFF";
         toggleHapticsBtn.className = gameState.haptics ? "gold-btn" : "gold-btn dim";
       }
 
       saveUsernameBtn.addEventListener("click", function () {
         const clean = usernameInput.value.trim().slice(0, 18) || "Boss";
-        gameState.username = clean;
-        usernameInput.value = clean;
-        saveState(gameState);
-        showToast("Username saved: " + clean);
+        gameState.username = clean; usernameInput.value = clean;
+        saveState(gameState); showToast("Username saved: " + clean);
       });
 
       toggleHapticsBtn.addEventListener("click", function () {
-        gameState.haptics = !gameState.haptics;
-        saveState(gameState);
-        renderActivePage();
+        gameState.haptics = !gameState.haptics; saveState(gameState); renderActivePage();
         showToast("Haptics " + (gameState.haptics ? "ON" : "OFF"));
       });
 
       resetGameBtn.addEventListener("click", function () {
         if (!confirmResetPending) {
-          confirmResetPending = true;
-          resetGameBtn.textContent = "Tap Again to Confirm";
+          confirmResetPending = true; resetGameBtn.textContent = "Tap Again to Confirm";
           if (resetTimer) clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () {
-            confirmResetPending = false;
-            resetGameBtn.textContent = "Reset";
-          }, 3000);
+          resetTimer = setTimeout(function () { confirmResetPending = false; resetGameBtn.textContent = "Reset"; }, 3000);
           return;
         }
-        confirmResetPending = false;
-        resetGameBtn.textContent = "Reset";
-        gameState = defaultState();
-        saveState(gameState);
-        renderActivePage();
-        switchPage("world");
+        confirmResetPending = false; resetGameBtn.textContent = "Reset";
+        gameState = defaultState(); saveState(gameState); renderActivePage(); switchPage("world");
         showToast("Progress reset!");
       });
 
@@ -1328,19 +1565,15 @@
       }
 
       function spawnFloatingGain(x, y, amount) {
-        const el = document.createElement("div");
-        el.className = "float-gain";
+        const el = document.createElement("div"); el.className = "float-gain";
         el.textContent = "+" + formatDollar(amount, false);
-        el.style.left = x + "px";
-        el.style.top = y + "px";
+        el.style.left = x + "px"; el.style.top = y + "px";
         document.body.appendChild(el);
         setTimeout(function () { el.remove(); }, 630);
       }
 
       function triggerCoinPop() {
-        tapBtn.classList.remove("pop");
-        void tapBtn.offsetWidth;
-        tapBtn.classList.add("pop");
+        tapBtn.classList.remove("pop"); void tapBtn.offsetWidth; tapBtn.classList.add("pop");
       }
 
       function handleTap(tapX, tapY) {
@@ -1348,8 +1581,7 @@
         const m = computeMetrics(gameState);
         const earned = m.perTap;
 
-        gameState.balance += earned;
-        gameState.totalEarnings += earned;
+        grantIncome(earned, "clicks");
         gameState.totalTaps += 1;
         gameState.daily.taps += 1;
         gameState.lastOnlineTime = Date.now();
@@ -1365,46 +1597,35 @@
         spawnFloatingGain(fx, fy, earned);
 
         vibrate(10);
-        if (rankedUp) showRankUp(rankedUp);
+        if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
       }
 
       if (window.PointerEvent) {
         tapBtn.addEventListener("pointerdown", function (e) {
           if (e.pointerType === "mouse" && e.button !== 0) return;
-          e.preventDefault();
-          handleTap(e.clientX, e.clientY);
+          e.preventDefault(); handleTap(e.clientX, e.clientY);
         });
       } else {
         tapBtn.addEventListener("touchstart", function (e) {
-          e.preventDefault();
-          const t = e.touches && e.touches[0];
-          handleTap(t ? t.clientX : null, t ? t.clientY : null);
+          e.preventDefault(); const t = e.touches && e.touches[0]; handleTap(t ? t.clientX : null, t ? t.clientY : null);
         }, { passive: false });
-        tapBtn.addEventListener("mousedown", function (e) {
-          if (e.button !== 0) return;
-          handleTap(e.clientX, e.clientY);
-        });
+        tapBtn.addEventListener("mousedown", function (e) { if (e.button !== 0) return; handleTap(e.clientX, e.clientY); });
       }
 
       tapBtn.addEventListener("keydown", function (e) {
-        if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
-          e.preventDefault();
-          handleTap(null, null);
-        }
+        if ((e.key === "Enter" || e.key === " ") && !e.repeat) { e.preventDefault(); handleTap(null, null); }
       });
 
       setInterval(function () {
         if (!splashFinished || offlineModal.classList.contains("show")) return;
         const m = computeMetrics(gameState);
         if (m.perHour > 0) {
-          const tickEarn = m.perHour / 3600;
-          gameState.balance += tickEarn;
-          gameState.totalEarnings += tickEarn;
+          grantIncome(m.perHour / 3600, "passive");
           gameState.lastOnlineTime = Date.now();
           const rankedUp = checkAndApplyRankUp();
           renderActivePage();
           saveState(gameState);
-          if (rankedUp) showRankUp(rankedUp);
+          if (rankedUp) showPopup("RANK UP! You are now " + rankedUp.name.toUpperCase() + "!", "Base Tap: " + formatDollar(rankedUp.baseTap, false) + " · Multiplier: x" + rankedUp.multiplier);
         } else {
           gameState.lastOnlineTime = Date.now();
           saveState(gameState);
@@ -1412,19 +1633,12 @@
       }, 1000);
 
       document.addEventListener("visibilitychange", function () {
-        if (document.visibilityState === "hidden") {
-          gameState.lastOnlineTime = Date.now();
-          saveState(gameState);
-        } else if (document.visibilityState === "visible" && splashFinished) {
-          checkOfflineEarnings();
-          showOfflineModalIfPending();
-        }
+        if (document.visibilityState === "hidden") { gameState.lastOnlineTime = Date.now(); saveState(gameState); }
+        else if (document.visibilityState === "visible" && splashFinished) { checkOfflineEarnings(); showOfflineModalIfPending(); }
       });
 
-      window.addEventListener("pagehide", function () {
-        gameState.lastOnlineTime = Date.now();
-        saveState(gameState);
-      });
+      window.addEventListener("pagehide", function () { gameState.lastOnlineTime = Date.now(); saveState(gameState); });
+      window.addEventListener("resize", function () { if (activePage === "profile") drawSkillLines(); });
 
       switchPage("world");
 
