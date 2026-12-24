@@ -5,766 +5,159 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0a0a0a" />
   <title>VIBEZZY</title>
-
-  <!-- Catchy Luxury Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <style>
     :root {
-      --bg-black: #0a0a0a;
+      --bg: #0a0a0a;
       --gold: #FFD700;
       --gold-deep: #C99700;
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.72);
-      --card-bg: rgba(15, 15, 15, 0.8);
-      --gold-border: rgba(255, 215, 0, 0.28);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      background-color: var(--bg-black);
-      color: var(--white);
-      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow: hidden;
-      touch-action: manipulation;
-    }
-
-    /* =========================
-       MAIN BACKGROUND (FIXED)
-       ========================= */
-    .world-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background-color: var(--bg-black);
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .world-map-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.58;
-    }
-
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: rgba(0, 0, 0, 0.6);
-      pointer-events: none;
-    }
-
-    /* =========================
-       SPLASH SCREEN (3s)
-       ========================= */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      transition: opacity 0.55s ease, visibility 0.55s ease;
-    }
-
-    #splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .logo-circle {
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      border: 3px solid var(--gold);
-      background: radial-gradient(circle at 50% 35%, rgba(255, 215, 0, 0.14), rgba(10, 10, 10, 0.72) 75%);
-      backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px);
-      box-shadow: 0 0 32px rgba(255, 215, 0, 0.3), inset 0 0 20px rgba(255, 215, 0, 0.14);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 22px;
-      animation: luxuryPulse 2.4s ease-in-out infinite;
-    }
-
-    @keyframes luxuryPulse {
-      0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 28px rgba(255, 215, 0, 0.28), inset 0 0 18px rgba(255, 215, 0, 0.12);
-      }
-      50% {
-        transform: scale(1.03);
-        box-shadow: 0 0 42px rgba(255, 215, 0, 0.45), inset 0 0 24px rgba(255, 215, 0, 0.2);
-      }
-    }
-
-    .crown-svg {
-      width: 32px;
-      height: 22px;
-      margin-bottom: -4px;
-      filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.65));
-    }
-
-    .logo-v {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 62px;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--gold);
-      background: linear-gradient(145deg, #FFF6B7 0%, #FFD700 45%, #C99700 78%, #FFF099 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 14px rgba(255, 215, 0, 0.4));
-    }
-
-    .brand-title {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: 7px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-      color: var(--gold);
-      background: linear-gradient(180deg, #FFF4B8 0%, #FFD700 50%, #D49B00 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 16px rgba(255, 215, 0, 0.35));
-    }
-
-    .brand-tagline {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 2.2px;
-      color: var(--white);
-      opacity: 0.92;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);
-    }
-
-    /* =========================
-       MAIN WORLD / TAP SCREEN
-       ========================= */
-    #app {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 480px;
-      height: 100dvh;
-      margin: 0 auto;
-      padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      transition: opacity 0.45s ease;
-    }
-
-    #app.visible {
-      opacity: 1;
-    }
-
-    /* Top Bar: VIBEZZY Logo + GAME $ + NET WORTH right under GAME $ */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--gold-border);
-      border-radius: 16px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .mini-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .mini-logo-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: rgba(10, 10, 10, 0.85);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.25);
-      flex-shrink: 0;
-    }
-
-    .mini-crown {
-      width: 10px;
-      height: 7px;
-      margin-bottom: -2px;
-    }
-
-    .mini-v {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 14px;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--gold);
-    }
-
-    .mini-brand-name {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: var(--gold);
-    }
-
-    .wealth-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
-    }
-
-    .balance-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 215, 0, 0.12);
-      border: 1px solid rgba(255, 215, 0, 0.44);
-      border-radius: 999px;
-      padding: 4px 11px;
-    }
-
-    .balance-label {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
-    .balance-value {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .networth-line {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: 0.4px;
-      padding-right: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .networth-line span {
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    /* Stats Row: Per Tap $, Per Hour $, Stage */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 7px;
-    }
-
-    .stat-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 6px 6px;
-      text-align: center;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .stat-label {
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--muted);
-      margin-bottom: 1px;
-    }
-
-    .stat-val {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .stat-val.stage-val {
-      color: var(--white);
-      font-size: 13px;
-    }
-
-    /* Net Worth Rank Progress Bar */
-    .stage-progress-card {
-      margin-top: 7px;
-      background: var(--card-bg);
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
-      padding: 7px 11px;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-    }
-
-    .stage-progress-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 5px;
-      gap: 6px;
-    }
-
-    .stage-route {
-      color: var(--white);
-      white-space: nowrap;
-    }
-
-    .stage-route .stage-mult {
-      color: var(--gold);
-      font-weight: 800;
-      margin-left: 3px;
-    }
-
-    .stage-nw-progress {
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .stage-bar-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-    }
-
-    .stage-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #B8860B 0%, #FFD700 65%, #FFF6B7 100%);
-      box-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
-      transition: width 0.15s ease;
-    }
-
-    /* Center Stage: Avatar above Big Gold Coin Tap Button */
-    .center-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      min-height: 0;
-      padding: 2px 0;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      margin-bottom: 4px;
-    }
-
-    .avatar-img {
-      height: clamp(122px, 23dvh, 200px);
-      width: auto;
-      max-width: 70vw;
-      object-fit: contain;
-      mix-blend-mode: lighten;
-      pointer-events: none;
-      transition: transform 0.35s ease, opacity 0.25s ease;
-    }
-
-    .avatar-img.rank-pop {
-      animation: avatarRankPop 0.65s ease;
-    }
-
-    @keyframes avatarRankPop {
-      0% { transform: scale(0.92); opacity: 0.6; }
-      60% { transform: scale(1.06); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .avatar-floor-glow {
-      width: 132px;
-      height: 12px;
-      margin-top: -5px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, rgba(255, 215, 0, 0) 72%);
-      pointer-events: none;
-    }
-
-    /* Big Gold Coin Tap Button (NO rotating ring/border) */
-    .coin-tap-zone {
-      position: relative;
-      width: clamp(112px, 28vw, 138px);
-      height: clamp(112px, 28vw, 138px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .tap-coin-btn {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 4px solid #FFF2A6;
-      background: radial-gradient(circle at 32% 28%, #FFF8C9 0%, #FFD700 38%, #D49B00 78%, #8F6500 100%);
-      box-shadow:
-        0 10px 26px rgba(255, 215, 0, 0.34),
-        0 4px 12px rgba(0, 0, 0, 0.85),
-        inset 0 3px 8px rgba(255, 255, 255, 0.6),
-        inset 0 -6px 14px rgba(102, 68, 0, 0.75);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      outline: none;
-      touch-action: manipulation;
-    }
-
-    .tap-coin-btn::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      border: 2px dashed rgba(120, 82, 0, 0.45);
-      pointer-events: none;
-    }
-
-    .tap-coin-btn.pop {
-      animation: coinPop 0.1s ease-out;
-    }
-
-    @keyframes coinPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(0.92); }
-      100% { transform: scale(1); }
-    }
-
-    .coin-dollar {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 44px;
-      font-weight: 900;
-      line-height: 1;
-      color: #5C3D00;
-      text-shadow: 0 1px 0 rgba(255, 246, 184, 0.85);
-      pointer-events: none;
-    }
-
-    .coin-subtext {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      color: #5C3D00;
-      text-transform: uppercase;
-      margin-top: 2px;
-      pointer-events: none;
-    }
-
-    .tap-hint {
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      min-height: 16px;
-      text-align: center;
-      letter-spacing: 0.3px;
-    }
-
-    .tap-hint.warn {
-      color: var(--gold);
-    }
-
-    /* Floating +$ text on tap */
-    .float-gain {
-      position: fixed;
-      z-index: 50;
-      pointer-events: none;
-      font-family: "Outfit", sans-serif;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--gold);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 215, 0, 0.55);
-      animation: floatUpFade 0.62s ease-out forwards;
-    }
-
-    @keyframes floatUpFade {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -20%) scale(0.95);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -150%) scale(1.18);
-      }
-    }
-
-    /* =========================
-       BOTTOM BUSINESSES PANEL
-       ========================= */
-    .biz-panel {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-border);
-      border-radius: 16px;
-      padding: 9px 10px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .biz-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 7px;
-      padding: 0 2px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .biz-title {
-      color: var(--white);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
-
-    .biz-assets-val {
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .biz-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .biz-card {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 215, 0, 0.22);
-      border-radius: 12px;
-      padding: 7px 6px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 3px;
-    }
-
-    .biz-name {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--white);
-      line-height: 1.15;
-    }
-
-    .biz-owned {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .biz-owned span {
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .biz-income {
-      font-size: 10px;
-      font-weight: 700;
-      color: #ffe875;
-    }
-
-    .biz-buy-btn {
-      width: 100%;
-      margin-top: 2px;
-      padding: 5px 4px;
-      border-radius: 999px;
-      border: 1px solid var(--gold);
-      background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%);
-      color: #2b1d00;
-      font-family: "Outfit", sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 2px 8px rgba(255, 215, 0, 0.24);
-    }
-
-    .biz-buy-btn:active {
-      transform: scale(0.95);
-    }
-
-    .biz-buy-btn.locked {
-      background: rgba(255, 215, 0, 0.08);
-      color: rgba(255, 215, 0, 0.72);
-      border-color: rgba(255, 215, 0, 0.28);
-      box-shadow: none;
-    }
-
-    /* =========================
-       MODALS: RANK UP & OFFLINE CLAIM
-       ========================= */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 950;
-      pointer-events: none;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 960;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.3s ease, visibility 0.3s ease;
-    }
-
-    .modal-backdrop.show {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    #rankup-banner {
-      z-index: 970;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 340px;
-      background: linear-gradient(165deg, #171408 0%, #0a0a0a 75%);
-      border: 2px solid var(--gold);
-      border-radius: 22px;
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 0 42px rgba(255, 215, 0, 0.42), inset 0 0 24px rgba(255, 215, 0, 0.12);
-      transform: scale(0.88);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .modal-backdrop.show .modal-card {
-      transform: scale(1);
-    }
-
-    .modal-crown {
-      width: 44px;
-      height: 30px;
-      margin: 0 auto 10px;
-      filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.75));
-    }
-
-    .modal-title {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: 1.4px;
-      line-height: 1.35;
-      color: var(--gold);
-      text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
-      margin-bottom: 8px;
-    }
-
-    .modal-sub {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--white);
-      margin-bottom: 16px;
-      opacity: 0.92;
-      line-height: 1.4;
-    }
-
-    .offline-amount {
-      font-family: "Cinzel", Georgia, serif;
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--gold);
-      margin-bottom: 16px;
-      text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
-    }
-
-    .modal-btn {
-      width: 100%;
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 50%, #C99700 100%);
-      color: #2b1d00;
-      font-family: "Outfit", sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
-    }
-
-    .modal-btn:active {
-      transform: scale(0.97);
-    }
+      --card: rgba(15, 15, 15, 0.84);
+      --border: rgba(255, 215, 0, 0.28);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+    html, body { width: 100%; height: 100%; background: var(--bg); color: var(--white); font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; overflow: hidden; touch-action: manipulation; }
+
+    /* Fixed Background */
+    .world-bg { position: fixed; inset: 0; z-index: 0; background: var(--bg); overflow: hidden; pointer-events: none; }
+    .world-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.58; }
+    .bg-overlay { position: fixed; inset: 0; z-index: 1; background: rgba(0, 0, 0, 0.6); pointer-events: none; }
+
+    /* Splash (3s) */
+    #splash-screen { position: fixed; inset: 0; z-index: 9999; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; transition: opacity 0.55s ease, visibility 0.55s ease; }
+    #splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .logo-circle { width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--gold); background: radial-gradient(circle at 50% 35%, rgba(255,215,0,0.14), rgba(10,10,10,0.72) 75%); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); box-shadow: 0 0 32px rgba(255,215,0,0.3), inset 0 0 20px rgba(255,215,0,0.14); display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 22px; animation: luxuryPulse 2.4s ease-in-out infinite; }
+    @keyframes luxuryPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.03)} }
+    .crown-svg { width: 32px; height: 22px; margin-bottom: -4px; filter: drop-shadow(0 0 8px rgba(255,215,0,0.65)); }
+    .logo-v { font-family: "Cinzel", Georgia, serif; font-size: 62px; font-weight: 900; line-height: 1; background: linear-gradient(145deg, #FFF6B7 0%, #FFD700 45%, #C99700 78%, #FFF099 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 0 14px rgba(255,215,0,0.4)); }
+    .brand-title { font-family: "Cinzel", Georgia, serif; font-size: 38px; font-weight: 900; letter-spacing: 7px; text-transform: uppercase; margin-bottom: 10px; background: linear-gradient(180deg, #FFF4B8 0%, #FFD700 50%, #D49B00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-tagline { font-size: 13px; font-weight: 500; letter-spacing: 2.2px; color: var(--white); opacity: 0.92; }
+
+    /* App Shell */
+    #app { position: relative; z-index: 2; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 14px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; opacity: 0; transition: opacity 0.45s ease; }
+    #app.visible { opacity: 1; }
+    .header-group { flex-shrink: 0; }
+
+    /* Top Bar */
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .mini-brand { display: flex; align-items: center; gap: 8px; }
+    .mini-logo-circle { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(10,10,10,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mini-crown { width: 10px; height: 7px; margin-bottom: -2px; }
+    .mini-v { font-family: "Cinzel", Georgia, serif; font-size: 14px; font-weight: 900; line-height: 1; color: var(--gold); }
+    .mini-brand-name { font-family: "Cinzel", Georgia, serif; font-size: 16px; font-weight: 900; letter-spacing: 2px; color: var(--gold); }
+    .wealth-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+    .balance-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.44); border-radius: 999px; padding: 4px 11px; }
+    .balance-label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .balance-value { font-size: 16px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .networth-line { font-size: 11px; font-weight: 700; color: var(--white); letter-spacing: 0.4px; padding-right: 4px; font-variant-numeric: tabular-nums; }
+    .networth-line span { color: var(--gold); font-weight: 800; }
+
+    /* Stats Row */
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; }
+    .stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 6px; text-align: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .stat-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); margin-bottom: 1px; }
+    .stat-val { font-size: 14px; font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .stat-val.stage-val { color: var(--white); font-size: 13px; }
+
+    /* Net Worth Progress Card */
+    .stage-progress-card { margin-top: 7px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 7px 11px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .stage-progress-header { display: flex; align-items: center; justify-content: space-between; font-size: 11px; font-weight: 700; margin-bottom: 5px; gap: 6px; }
+    .stage-route { color: var(--white); white-space: nowrap; }
+    .stage-mult { color: var(--gold); font-weight: 800; margin-left: 3px; }
+    .stage-nw-progress { color: var(--gold); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stage-bar-track { width: 100%; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    .stage-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #B8860B 0%, #FFD700 65%, #FFF6B7 100%); box-shadow: 0 0 10px rgba(255,215,0,0.45); transition: width 0.15s ease; }
+
+    /* Views Container */
+    .views-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: 8px; }
+    .view-panel { display: none; flex: 1; min-height: 0; }
+    .view-panel.active { display: flex; flex-direction: column; }
+
+    /* WORLD Screen */
+    #view-world { align-items: center; justify-content: center; padding: 4px 0; }
+    .avatar-wrap { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin-bottom: 6px; }
+    .avatar-img { height: clamp(148px, 28dvh, 236px); width: auto; max-width: 74vw; object-fit: contain; mix-blend-mode: lighten; pointer-events: none; transition: transform 0.35s ease, opacity 0.25s ease; }
+    .avatar-img.rank-pop { animation: avatarRankPop 0.65s ease; }
+    @keyframes avatarRankPop { 0%{transform:scale(0.92);opacity:0.6} 60%{transform:scale(1.06);opacity:1} 100%{transform:scale(1);opacity:1} }
+    .avatar-floor-glow { width: 144px; height: 14px; margin-top: -6px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(255,215,0,0.3) 0%, rgba(255,215,0,0) 72%); pointer-events: none; }
+
+    .coin-tap-zone { position: relative; width: clamp(124px, 31vw, 150px); height: clamp(124px, 31vw, 150px); display: flex; align-items: center; justify-content: center; }
+    .tap-coin-btn { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #FFF2A6; background: radial-gradient(circle at 32% 28%, #FFF8C9 0%, #FFD700 38%, #D49B00 78%, #8F6500 100%); box-shadow: 0 10px 26px rgba(255,215,0,0.34), 0 4px 12px rgba(0,0,0,0.85), inset 0 3px 8px rgba(255,255,255,0.6), inset 0 -6px 14px rgba(102,68,0,0.75); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; outline: none; touch-action: manipulation; }
+    .tap-coin-btn::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 2px dashed rgba(120,82,0,0.45); pointer-events: none; }
+    .tap-coin-btn.pop { animation: coinPop 0.1s ease-out; }
+    @keyframes coinPop { 0%{transform:scale(1)} 45%{transform:scale(0.92)} 100%{transform:scale(1)} }
+    .coin-dollar { font-family: "Cinzel", Georgia, serif; font-size: 48px; font-weight: 900; line-height: 1; color: #5C3D00; text-shadow: 0 1px 0 rgba(255,246,184,0.85); pointer-events: none; }
+    .coin-subtext { font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #5C3D00; text-transform: uppercase; margin-top: 2px; pointer-events: none; }
+    .tap-hint { margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; }
+
+    /* Floating +$ text */
+    .float-gain { position: fixed; z-index: 50; pointer-events: none; font-size: 22px; font-weight: 800; color: var(--gold); text-shadow: 0 2px 10px rgba(0,0,0,0.95), 0 0 14px rgba(255,215,0,0.55); animation: floatUpFade 0.62s ease-out forwards; }
+    @keyframes floatUpFade { 0%{opacity:1;transform:translate(-50%,-20%) scale(0.95)} 100%{opacity:0;transform:translate(-50%,-150%) scale(1.18)} }
+
+    /* INVEST Screen */
+    #view-invest { overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 8px; }
+    .invest-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 0 2px; }
+    .invest-title { font-family: "Cinzel", Georgia, serif; font-size: 15px; font-weight: 900; color: var(--gold); letter-spacing: 1.5px; }
+    .invest-val { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .invest-val span { color: var(--gold); }
+    .biz-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .biz-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .biz-box.locked-biz { border-color: rgba(255,255,255,0.16); opacity: 0.92; }
+    .biz-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .biz-info { flex: 1; min-width: 0; }
+    .biz-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .biz-name { font-size: 15px; font-weight: 800; color: var(--white); }
+    .owned-badge { font-size: 10px; font-weight: 800; color: #2b1d00; background: var(--gold); padding: 2px 7px; border-radius: 999px; letter-spacing: 0.5px; }
+    .locked-badge { font-size: 10px; font-weight: 700; color: #ffb3b3; background: rgba(255,80,80,0.15); border: 1px solid rgba(255,80,80,0.35); padding: 2px 7px; border-radius: 999px; }
+    .biz-base-stats { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .biz-total-line { font-size: 11px; font-weight: 700; color: #ffe875; margin-top: 5px; line-height: 1.35; }
+
+    .gold-btn { border: 1px solid var(--gold); border-radius: 999px; padding: 7px 13px; background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%); color: #2b1d00; font-family: "Outfit", sans-serif; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 3px 10px rgba(255,215,0,0.25); flex-shrink: 0; }
+    .gold-btn:active { transform: scale(0.96); }
+    .gold-btn.dim { background: rgba(255,215,0,0.08); color: rgba(255,215,0,0.72); border-color: rgba(255,215,0,0.28); box-shadow: none; }
+    .gold-btn.maxed { background: rgba(255,255,255,0.08); color: var(--gold); border-color: rgba(255,215,0,0.35); box-shadow: none; cursor: default; }
+
+    /* Inside Upgrades */
+    .upgrades-wrap { margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(255,215,0,0.18); display: flex; flex-direction: column; gap: 7px; }
+    .upg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,215,0,0.16); border-radius: 10px; padding: 7px 9px; }
+    .upg-info { flex: 1; min-width: 0; }
+    .upg-title { font-size: 12px; font-weight: 700; color: var(--white); }
+    .upg-count { color: var(--gold); font-weight: 800; margin-left: 4px; }
+    .upg-stats { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+    .upg-btn { padding: 6px 10px; font-size: 11px; }
+
+    /* Bottom Navigation */
+    .bottom-nav { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 6px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .nav-btn { border: 1px solid transparent; border-radius: 12px; padding: 9px 10px; background: transparent; color: var(--muted); font-family: "Outfit", sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 1px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.15s ease, color 0.15s ease; }
+    .nav-btn.active { background: linear-gradient(135deg, rgba(255,215,0,0.22), rgba(201,151,0,0.14)); border-color: rgba(255,215,0,0.5); color: var(--gold); }
+
+    /* Toast Notification */
+    #toast { position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); z-index: 980; background: rgba(15, 13, 5, 0.96); border: 1.5px solid var(--gold); color: var(--gold); padding: 9px 15px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 8px 24px rgba(0,0,0,0.85), 0 0 18px rgba(255,215,0,0.3); opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Modals + Confetti */
+    #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 950; pointer-events: none; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 960; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s ease, visibility 0.3s ease; }
+    .modal-backdrop.show { opacity: 1; visibility: visible; pointer-events: auto; }
+    #rankup-banner { z-index: 970; }
+    .modal-card { width: 100%; max-width: 340px; background: linear-gradient(165deg, #171408 0%, #0a0a0a 75%); border: 2px solid var(--gold); border-radius: 22px; padding: 24px 20px; text-align: center; box-shadow: 0 0 42px rgba(255,215,0,0.42), inset 0 0 24px rgba(255,215,0,0.12); transform: scale(0.88); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1); }
+    .modal-backdrop.show .modal-card { transform: scale(1); }
+    .modal-crown { width: 44px; height: 30px; margin: 0 auto 10px; filter: drop-shadow(0 0 12px rgba(255,215,0,0.75)); }
+    .modal-title { font-family: "Cinzel", Georgia, serif; font-size: 20px; font-weight: 900; letter-spacing: 1.4px; line-height: 1.35; color: var(--gold); margin-bottom: 8px; }
+    .modal-sub { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 16px; opacity: 0.92; line-height: 1.4; }
+    .offline-amount { font-family: "Cinzel", Georgia, serif; font-size: 30px; font-weight: 900; color: var(--gold); margin-bottom: 16px; }
+    .modal-btn { width: 100%; padding: 12px 18px; border-radius: 999px; border: none; background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 50%, #C99700 100%); color: #2b1d00; font-family: "Outfit", sans-serif; font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; }
   </style>
 </head>
 <body>
-  <!-- Fixed Subtle Dotted World Map Background -->
+  <!-- Fixed World Map Background -->
   <div class="world-bg" aria-hidden="true">
     <svg class="world-map-svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="goldDots" width="9" height="9" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="1.5" fill="#b38818" />
-        </pattern>
-      </defs>
+      <defs><pattern id="goldDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#b38818" /></pattern></defs>
       <g fill="url(#goldDots)">
         <path d="M110,95 L235,70 L325,95 L340,145 L290,195 L255,245 L215,255 L170,220 L125,165 Z" />
         <path d="M360,45 L440,40 L455,85 L395,105 L360,85 Z" />
@@ -777,141 +170,108 @@
       </g>
     </svg>
   </div>
-
-  <!-- 60% Black Overlay -->
   <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- Splash Screen (3 seconds) -->
+  <!-- Splash Screen (3s) -->
   <div id="splash-screen" role="dialog" aria-label="VIBEZZY Splash Screen">
     <div class="logo-circle">
-      <svg class="crown-svg" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
-        <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
-      </svg>
+      <svg class="crown-svg" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700"/></svg>
       <div class="logo-v">V</div>
     </div>
     <h1 class="brand-title">VIBEZZY</h1>
     <p class="brand-tagline">Build Your Future Empire</p>
   </div>
 
-  <!-- Gold Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Offline Earnings CLAIM Modal -->
-  <div id="offline-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+  <!-- Offline Claim Modal -->
+  <div id="offline-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
-        <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
-      </svg>
-      <h2 class="modal-title" id="offline-title">WELCOME BACK BOSS!</h2>
-      <p class="modal-sub" id="offline-sub">Your businesses worked while you were away (max 8h):</p>
+      <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700"/></svg>
+      <h2 class="modal-title">WELCOME BACK BOSS!</h2>
+      <p class="modal-sub" id="offline-sub">Your businesses worked while you were away:</p>
       <div class="offline-amount" id="offline-amount-display">+$0</div>
       <button type="button" class="modal-btn" id="offline-claim-btn">CLAIM</button>
     </div>
   </div>
 
   <!-- Rank Up Popup -->
-  <div id="rankup-banner" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rankup-title">
+  <div id="rankup-banner" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
-        <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
-      </svg>
+      <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700"/></svg>
       <h2 class="modal-title" id="rankup-title">RANK UP! You are now STREET BOSS!</h2>
-      <p class="modal-sub" id="rankup-perks">Per Tap: $10 · Multiplier: x1.5</p>
+      <p class="modal-sub" id="rankup-perks">Base Per Tap: $10 · Multiplier: x1.5</p>
       <button type="button" class="modal-btn" id="rankup-close-btn">Keep Grinding</button>
     </div>
   </div>
 
-  <!-- WORLD / Tap Screen -->
-  <main id="app" aria-label="VIBEZZY World Tap Screen">
-    <div>
+  <!-- App Container -->
+  <main id="app">
+    <div class="header-group">
       <header class="top-bar">
         <div class="mini-brand">
           <div class="mini-logo-circle" aria-hidden="true">
-            <svg class="mini-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" />
-            </svg>
+            <svg class="mini-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700"/></svg>
             <span class="mini-v">V</span>
           </div>
           <span class="mini-brand-name">VIBEZZY</span>
         </div>
-
         <div class="wealth-stack" aria-live="polite">
           <div class="balance-pill">
             <span class="balance-label">Game $</span>
             <span class="balance-value" id="balance-display">$0</span>
           </div>
-          <div class="networth-line">
-            NET WORTH: <span id="networth-display">$0</span>
-          </div>
+          <div class="networth-line">NET WORTH: <span id="networth-display">$0</span></div>
         </div>
       </header>
 
-      <section class="stats-row" aria-label="Player Stats">
-        <div class="stat-card">
-          <div class="stat-label">Per Tap $</div>
-          <div class="stat-val" id="per-tap-display">$1</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Per Hour $</div>
-          <div class="stat-val" id="per-hour-display">$0/hr</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">Stage</div>
-          <div class="stat-val stage-val" id="stage-display">Hustler</div>
-        </div>
+      <section class="stats-row">
+        <div class="stat-card"><div class="stat-label">Per Tap $</div><div class="stat-val" id="per-tap-display">$1</div></div>
+        <div class="stat-card"><div class="stat-label">Per Hour $</div><div class="stat-val" id="per-hour-display">$0/hr</div></div>
+        <div class="stat-card"><div class="stat-label">Stage</div><div class="stat-val stage-val" id="stage-display">Hustler</div></div>
       </section>
 
-      <!-- Net Worth Progress Bar to Next Rank -->
-      <section class="stage-progress-card" aria-label="Net Worth Rank Progress">
+      <section class="stage-progress-card">
         <div class="stage-progress-header">
-          <span class="stage-route" id="stage-route-display">
-            Hustler <span class="stage-mult">(x1)</span>
-          </span>
+          <span class="stage-route" id="stage-route-display">Hustler <span class="stage-mult">(x1)</span></span>
           <span class="stage-nw-progress" id="stage-nw-display">NET WORTH $0 / $1,000 to Street Boss</span>
         </div>
-        <div class="stage-bar-track">
-          <div class="stage-bar-fill" id="stage-bar-fill"></div>
-        </div>
+        <div class="stage-bar-track"><div class="stage-bar-fill" id="stage-bar-fill"></div></div>
       </section>
     </div>
 
-    <section class="center-stage">
-      <div class="avatar-wrap">
-        <img
-          id="stage-avatar"
-          class="avatar-img"
-          src="IMG-20261223-WA2658.jpg"
-          alt="Hustler Stage Avatar"
-        />
-        <div class="avatar-floor-glow" aria-hidden="true"></div>
-      </div>
+    <div class="views-wrap">
+      <!-- WORLD TAB -->
+      <section id="view-world" class="view-panel active">
+        <div class="avatar-wrap">
+          <img id="stage-avatar" class="avatar-img" src="IMG-20261223-WA2658.jpg" alt="Hustler Stage Avatar" />
+          <div class="avatar-floor-glow" aria-hidden="true"></div>
+        </div>
+        <div class="coin-tap-zone">
+          <button id="tap-coin-btn" class="tap-coin-btn" type="button" aria-label="Tap Gold Coin">
+            <span class="coin-dollar">$</span>
+            <span class="coin-subtext">TAP</span>
+          </button>
+        </div>
+        <p class="tap-hint">Unlimited instant taps · Grow your Net Worth</p>
+      </section>
 
-      <div class="coin-tap-zone">
-        <button
-          id="tap-coin-btn"
-          class="tap-coin-btn"
-          type="button"
-          aria-label="Tap Gold Coin to Earn Game Dollars"
-        >
-          <span class="coin-dollar">$</span>
-          <span class="coin-subtext">TAP</span>
-        </button>
-      </div>
+      <!-- INVEST TAB -->
+      <section id="view-invest" class="view-panel">
+        <div class="invest-head">
+          <span class="invest-title">INVEST &amp; UPGRADE</span>
+          <span class="invest-val">Business Value: <span id="assets-value-display">$0</span></span>
+        </div>
+        <div class="biz-list" id="biz-list"></div>
+      </section>
+    </div>
 
-      <p class="tap-hint" id="tap-hint">Unlimited instant taps · Grow your Net Worth</p>
-    </section>
-
-    <!-- Businesses Panel (Keke, POS Stand, Barbing Shop) -->
-    <section class="biz-panel" aria-label="Businesses">
-      <div class="biz-header">
-        <span class="biz-title">Empire Businesses</span>
-        <span class="biz-assets-val" id="assets-value-display">Business Value: $0</span>
-      </div>
-      <div class="biz-grid" id="biz-grid"></div>
-    </section>
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Main Tabs">
+      <button type="button" class="nav-btn active" id="nav-world">🌍 WORLD</button>
+      <button type="button" class="nav-btn" id="nav-invest">💼 INVEST</button>
+    </nav>
   </main>
 
   <script>
@@ -919,87 +279,105 @@
       const STORAGE_KEY = "vibezzy_game_state_v1";
       const MAX_OFFLINE_SECONDS = 8 * 3600;
 
-      // Ranks driven strictly by NET WORTH
+      // Ranks by NET WORTH
       const RANKS = [
+        { name: "Hustler", minNetWorth: 0, baseTap: 1, multiplier: 1, avatar: "IMG-20261223-WA2658.jpg" },
+        { name: "Street Boss", minNetWorth: 1000, baseTap: 10, multiplier: 1.5, avatar: "IMG-20261224-WA2040.jpg" },
+        { name: "Big Boy", minNetWorth: 10000, baseTap: 50, multiplier: 2, avatar: "IMG-20261224-WA3250.jpg" },
+        { name: "Alhaji", minNetWorth: 100000, baseTap: 200, multiplier: 3, avatar: "IMG-20261224-WA3250.jpg" }
+      ];
+
+      // Businesses (Buy ONCE) + Inside Upgrades
+      const BUSINESS_CATALOG = [
         {
-          name: "Hustler",
-          minNetWorth: 0,
-          perTap: 1,
-          multiplier: 1,
-          avatar: "IMG-20261223-WA2658.jpg"
+          id: "keke",
+          name: "KEKE",
+          cost: 500,
+          baseTap: 2,
+          baseHour: 50,
+          unlockNetWorth: 0,
+          upgrades: [
+            { id: "keke_rider", label: "Riders", btnText: "Hire Rider", toastVerb: "Hired Rider", cost: 200, max: 5, addTap: 2, addHour: 50 }
+          ]
         },
         {
-          name: "Street Boss",
-          minNetWorth: 1000,
-          perTap: 10,
-          multiplier: 1.5,
-          avatar: "IMG-20261224-WA2040.jpg"
+          id: "pos",
+          name: "POS STAND",
+          cost: 1500,
+          baseTap: 5,
+          baseHour: 150,
+          unlockNetWorth: 0,
+          upgrades: [
+            { id: "pos_stock", label: "Stock", btnText: "Buy Goods / Stock", toastVerb: "Bought Goods / Stock", cost: 300, max: 5, addTap: 5, addHour: 100 }
+          ]
         },
         {
-          name: "Big Boy",
-          minNetWorth: 10000,
-          perTap: 50,
-          multiplier: 2,
-          avatar: "IMG-20261224-WA3250.jpg"
+          id: "barbing",
+          name: "BARBING SHOP",
+          cost: 5000,
+          baseTap: 15,
+          baseHour: 500,
+          unlockNetWorth: 0,
+          upgrades: [
+            { id: "barbing_barber", label: "Barbers", btnText: "Hire Barber", toastVerb: "Hired Barber", cost: 1000, max: 5, addTap: 10, addHour: 300 }
+          ]
         },
         {
-          name: "Alhaji",
-          minNetWorth: 100000,
-          perTap: 200,
-          multiplier: 3,
-          avatar: "IMG-20261224-WA3250.jpg"
+          id: "stall",
+          name: "STALL / SUPERMARKET",
+          cost: 10000,
+          baseTap: 30,
+          baseHour: 1000,
+          unlockNetWorth: 0,
+          upgrades: [
+            { id: "stall_goods", label: "Goods", btnText: "Buy Goods", toastVerb: "Bought Goods", cost: 500, max: 10, addTap: 8, addHour: 200 }
+          ]
+        },
+        {
+          id: "station",
+          name: "FILLING STATION",
+          cost: 50000,
+          baseTap: 100,
+          baseHour: 3000,
+          unlockNetWorth: 50000,
+          inOrder: true,
+          upgrades: [
+            { id: "station_pump", label: "Pumps", btnText: "Buy Fuel Pump", toastVerb: "Bought Fuel Pump", cost: 5000, max: 4, addTap: 30, addHour: 800 },
+            { id: "station_tanker", label: "Tankers", btnText: "Buy Tanker", toastVerb: "Bought Tanker", cost: 15000, max: 2, addTap: 80, addHour: 2000, requiresId: "station_pump", requiresName: "Fuel Pump" },
+            { id: "station_attendant", label: "Attendants", btnText: "Hire Attendant", toastVerb: "Hired Attendant", cost: 2000, max: 4, addTap: 15, addHour: 400, requiresId: "station_tanker", requiresName: "Tanker" }
+          ]
         }
       ];
 
-      // Businesses
-      const BUSINESSES = [
-        { id: "keke", name: "Keke", cost: 500, perHour: 50 },
-        { id: "pos", name: "POS Stand", cost: 1500, perHour: 150 },
-        { id: "barbing", name: "Barbing Shop", cost: 5000, perHour: 500 }
-      ];
-
-      // Preload avatars for instant swap
       ["IMG-20261223-WA2658.jpg", "IMG-20261224-WA2040.jpg", "IMG-20261224-WA3250.jpg"].forEach(function (src) {
         const img = new Image();
         img.src = src;
       });
 
-      function getRankIndexForNetWorth(netWorth) {
-        let idx = 0;
-        for (let i = 0; i < RANKS.length; i++) {
-          if (netWorth >= RANKS[i].minNetWorth) {
-            idx = i;
-          }
-        }
-        return idx;
+      function defaultOwned() {
+        return { keke: false, pos: false, barbing: false, stall: false, station: false };
       }
 
-      function calcBusinessTotals(bizCounts) {
-        let totalValue = 0;
-        let totalPerHour = 0;
-        for (let i = 0; i < BUSINESSES.length; i++) {
-          const b = BUSINESSES[i];
-          const count = Math.max(0, Math.floor(Number(bizCounts[b.id]) || 0));
-          totalValue += count * b.cost;
-          totalPerHour += count * b.perHour;
-        }
-        return { totalValue: totalValue, totalPerHour: totalPerHour };
+      function defaultUpgrades() {
+        return {
+          keke_rider: 0,
+          pos_stock: 0,
+          barbing_barber: 0,
+          stall_goods: 0,
+          station_pump: 0,
+          station_tanker: 0,
+          station_attendant: 0
+        };
       }
 
       function defaultState() {
         return {
-          version: 2,
+          version: 3,
           currencyName: "Game $",
           balance: 0,
-          businesses: {
-            keke: 0,
-            pos: 0,
-            barbing: 0
-          },
-          perHour: 0,
+          owned: defaultOwned(),
+          upgrades: defaultUpgrades(),
           stageIndex: 0,
-          stage: RANKS[0].name,
-          perTap: RANKS[0].perTap,
           lastOnlineTime: Date.now(),
           createdAt: Date.now()
         };
@@ -1010,38 +388,38 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
-          const merged = Object.assign(defaultState(), parsed);
+          const state = defaultState();
 
-          const biz = {
-            keke: Math.max(0, Math.floor(Number(parsed.businesses && parsed.businesses.keke) || 0)),
-            pos: Math.max(0, Math.floor(Number(parsed.businesses && parsed.businesses.pos) || 0)),
-            barbing: Math.max(0, Math.floor(Number(parsed.businesses && parsed.businesses.barbing) || 0))
-          };
-
-          // Migrate Step 4 Keke flag if present
-          if (!parsed.businesses && parsed.ownedAssets && parsed.ownedAssets.keke) {
-            biz.keke = 1;
+          if (typeof parsed.balance === "number" && !isNaN(parsed.balance) && parsed.balance >= 0) {
+            state.balance = parsed.balance;
+          }
+          if (typeof parsed.lastOnlineTime === "number" && !isNaN(parsed.lastOnlineTime)) {
+            state.lastOnlineTime = parsed.lastOnlineTime;
           }
 
-          merged.businesses = biz;
-          if (typeof merged.balance !== "number" || isNaN(merged.balance) || merged.balance < 0) {
-            merged.balance = 0;
-          }
-          if (typeof merged.lastOnlineTime !== "number" || isNaN(merged.lastOnlineTime)) {
-            merged.lastOnlineTime = Date.now();
+          if (parsed.owned) {
+            Object.keys(state.owned).forEach(function (k) {
+              state.owned[k] = Boolean(parsed.owned[k]);
+            });
+          } else if (parsed.businesses) {
+            // Migrate v2 counts if present
+            if ((parsed.businesses.keke || 0) >= 1) state.owned.keke = true;
+            if ((parsed.businesses.pos || 0) >= 1) state.owned.pos = true;
+            if ((parsed.businesses.barbing || 0) >= 1) state.owned.barbing = true;
           }
 
-          const totals = calcBusinessTotals(biz);
-          merged.perHour = totals.totalPerHour;
-          const nw = merged.balance + totals.totalValue;
-          const rIdx = getRankIndexForNetWorth(nw);
-          merged.stageIndex = rIdx;
-          merged.stage = RANKS[rIdx].name;
-          merged.perTap = RANKS[rIdx].perTap;
+          if (parsed.upgrades) {
+            Object.keys(state.upgrades).forEach(function (k) {
+              const val = Math.floor(Number(parsed.upgrades[k]) || 0);
+              state.upgrades[k] = Math.max(0, val);
+            });
+          }
 
-          return merged;
+          const metrics = computeMetrics(state);
+          state.stageIndex = getRankIndex(metrics.netWorth);
+          return state;
         } catch (err) {
-          console.warn("Failed to load save:", err);
+          console.warn("Load error:", err);
           return defaultState();
         }
       }
@@ -1050,31 +428,89 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (err) {
-          console.warn("Failed to save state:", err);
+          console.warn("Save error:", err);
         }
+      }
+
+      function getRankIndex(netWorth) {
+        let idx = 0;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (netWorth >= RANKS[i].minNetWorth) idx = i;
+        }
+        return idx;
+      }
+
+      // Compute exact Business Value, Per Hour, Per Tap, and Net Worth from formulas
+      function computeMetrics(state) {
+        let businessValue = 0;
+        let bizTap = 0;
+        let bizHour = 0;
+        const perBiz = {};
+
+        for (let i = 0; i < BUSINESS_CATALOG.length; i++) {
+          const b = BUSINESS_CATALOG[i];
+          const isOwned = Boolean(state.owned[b.id]);
+          let thisVal = 0;
+          let thisTap = 0;
+          let thisHour = 0;
+
+          if (isOwned) {
+            thisVal += b.cost;
+            thisTap += b.baseTap;
+            thisHour += b.baseHour;
+
+            for (let j = 0; j < b.upgrades.length; j++) {
+              const u = b.upgrades[j];
+              const count = Math.min(u.max, Math.max(0, state.upgrades[u.id] || 0));
+              thisVal += count * u.cost;
+              thisTap += count * u.addTap;
+              thisHour += count * u.addHour;
+            }
+          }
+
+          businessValue += thisVal;
+          bizTap += thisTap;
+          bizHour += thisHour;
+          perBiz[b.id] = { owned: isOwned, value: thisVal, tap: thisTap, hour: thisHour };
+        }
+
+        const netWorth = state.balance + businessValue;
+        const rankIdx = getRankIndex(netWorth);
+        const rank = RANKS[rankIdx];
+        const perTap = rank.baseTap + bizTap;
+        const perHour = bizHour;
+
+        return {
+          businessValue: businessValue,
+          netWorth: netWorth,
+          rankIdx: rankIdx,
+          rank: rank,
+          perTap: perTap,
+          perHour: perHour,
+          perBiz: perBiz
+        };
       }
 
       let gameState = loadState();
       let pendingOfflineReward = 0;
       let pendingOfflineSeconds = 0;
       let splashFinished = false;
+      let toastTimer = null;
+      let confettiAnimId = null;
 
-      // Calculate offline earnings before resetting lastOnlineTime
       function checkOfflineEarnings() {
-        if (gameState.perHour <= 0) {
+        const m = computeMetrics(gameState);
+        if (m.perHour <= 0) {
           gameState.lastOnlineTime = Date.now();
           saveState(gameState);
           return;
         }
-
         const now = Date.now();
         const elapsedSec = Math.max(0, (now - gameState.lastOnlineTime) / 1000);
-        if (elapsedSec < 5) {
-          return;
-        }
+        if (elapsedSec < 5) return;
 
         const cappedSec = Math.min(elapsedSec, MAX_OFFLINE_SECONDS);
-        const earned = (gameState.perHour / 3600) * cappedSec;
+        const earned = (m.perHour / 3600) * cappedSec;
         if (earned >= 0.01) {
           pendingOfflineReward = earned;
           pendingOfflineSeconds = cappedSec;
@@ -1083,10 +519,9 @@
           saveState(gameState);
         }
       }
-
       checkOfflineEarnings();
 
-      // DOM elements
+      // DOM refs
       const splash = document.getElementById("splash-screen");
       const app = document.getElementById("app");
       const balanceEl = document.getElementById("balance-display");
@@ -1099,15 +534,18 @@
       const stageBarFillEl = document.getElementById("stage-bar-fill");
       const avatarEl = document.getElementById("stage-avatar");
       const tapBtn = document.getElementById("tap-coin-btn");
-      const tapHintEl = document.getElementById("tap-hint");
       const assetsValEl = document.getElementById("assets-value-display");
-      const bizGridEl = document.getElementById("biz-grid");
+      const bizListEl = document.getElementById("biz-list");
+      const viewWorld = document.getElementById("view-world");
+      const viewInvest = document.getElementById("view-invest");
+      const navWorld = document.getElementById("nav-world");
+      const navInvest = document.getElementById("nav-invest");
+      const toastEl = document.getElementById("toast");
 
       const offlineModal = document.getElementById("offline-modal");
       const offlineSubEl = document.getElementById("offline-sub");
       const offlineAmountEl = document.getElementById("offline-amount-display");
       const offlineClaimBtn = document.getElementById("offline-claim-btn");
-
       const rankupBanner = document.getElementById("rankup-banner");
       const rankupTitleEl = document.getElementById("rankup-title");
       const rankupPerksEl = document.getElementById("rankup-perks");
@@ -1115,48 +553,34 @@
       const confettiCanvas = document.getElementById("confetti-canvas");
       const confettiCtx = confettiCanvas.getContext("2d");
 
-      let confettiAnimId = null;
-
       function formatDollar(amount, showCents) {
         if (showCents) {
-          return (
-            "$" +
-            Number(amount).toLocaleString("en-US", {
-              minimumFractionDigits: 2,
-              maximumFractionDigits: 2
-            })
-          );
+          return "$" + Number(amount).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         return "$" + Math.floor(Number(amount)).toLocaleString("en-US");
       }
 
       function formatDuration(totalSec) {
-        const secs = Math.floor(totalSec);
-        const h = Math.floor(secs / 3600);
-        const m = Math.floor((secs % 3600) / 60);
-        const s = secs % 60;
+        const s = Math.floor(totalSec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const rem = s % 60;
         if (h > 0) return h + "h " + m + "m";
-        if (m > 0) return m + "m " + s + "s";
-        return s + "s";
+        if (m > 0) return m + "m " + rem + "s";
+        return rem + "s";
       }
 
-      function getNetWorth() {
-        const totals = calcBusinessTotals(gameState.businesses);
-        return gameState.balance + totals.totalValue;
-      }
-
-      function setHint(text, isWarn) {
-        tapHintEl.textContent = text;
-        if (isWarn) {
-          tapHintEl.classList.add("warn");
-        } else {
-          tapHintEl.classList.remove("warn");
-        }
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2400);
       }
 
       function launchGoldConfetti() {
         if (!confettiCtx) return;
-
         const dpr = window.devicePixelRatio || 1;
         const w = window.innerWidth;
         const h = window.innerHeight;
@@ -1167,35 +591,21 @@
         const colors = ["#FFD700", "#FFF3A8", "#D4AF37", "#C99700", "#FFFFFF"];
         const pieces = [];
         for (let i = 0; i < 110; i++) {
-          pieces.push({
-            x: Math.random() * w,
-            y: -20 - Math.random() * (h * 0.45),
-            vx: (Math.random() - 0.5) * 4,
-            vy: 2.5 + Math.random() * 4.5,
-            size: 5 + Math.random() * 7,
-            rot: Math.random() * Math.PI * 2,
-            vRot: (Math.random() - 0.5) * 0.2,
-            color: colors[i % colors.length],
-            alpha: 1
-          });
+          pieces.push({ x: Math.random() * w, y: -20 - Math.random() * (h * 0.45), vx: (Math.random() - 0.5) * 4, vy: 2.5 + Math.random() * 4.5, size: 5 + Math.random() * 7, rot: Math.random() * 6.28, vRot: (Math.random() - 0.5) * 0.2, color: colors[i % colors.length], alpha: 1 });
         }
 
         if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
         const start = performance.now();
-
         function frame(now) {
           const elapsed = now - start;
           confettiCtx.clearRect(0, 0, w, h);
-
           let alive = 0;
           for (let i = 0; i < pieces.length; i++) {
             const p = pieces[i];
             p.x += p.vx;
             p.y += p.vy;
             p.rot += p.vRot;
-            if (elapsed > 2200) {
-              p.alpha = Math.max(0, p.alpha - 0.025);
-            }
+            if (elapsed > 2200) p.alpha = Math.max(0, p.alpha - 0.025);
             if (p.y < h + 30 && p.alpha > 0) {
               alive++;
               confettiCtx.save();
@@ -1207,7 +617,6 @@
               confettiCtx.restore();
             }
           }
-
           if (alive > 0 && elapsed < 4200) {
             confettiAnimId = requestAnimationFrame(frame);
           } else {
@@ -1215,19 +624,15 @@
             confettiAnimId = null;
           }
         }
-
         confettiAnimId = requestAnimationFrame(frame);
       }
 
-      function showRankUp(newRank) {
-        rankupTitleEl.textContent = "RANK UP! You are now " + newRank.name.toUpperCase() + "!";
-        rankupPerksEl.textContent =
-          "Per Tap: " + formatDollar(newRank.perTap, false) + " · Multiplier: x" + newRank.multiplier;
+      function showRankUp(rank) {
+        rankupTitleEl.textContent = "RANK UP! You are now " + rank.name.toUpperCase() + "!";
+        rankupPerksEl.textContent = "Base Tap: " + formatDollar(rank.baseTap, false) + " · Multiplier: x" + rank.multiplier;
         rankupBanner.classList.add("show");
         launchGoldConfetti();
-        if (navigator.vibrate) {
-          navigator.vibrate([30, 40, 60]);
-        }
+        if (navigator.vibrate) navigator.vibrate([30, 40, 60]);
       }
 
       rankupCloseBtn.addEventListener("click", function () {
@@ -1235,26 +640,18 @@
       });
 
       function checkAndApplyRankUp() {
-        const nw = getNetWorth();
-        const targetIndex = getRankIndexForNetWorth(nw);
-        if (targetIndex > gameState.stageIndex) {
-          gameState.stageIndex = targetIndex;
-          const newRank = RANKS[targetIndex];
-          gameState.stage = newRank.name;
-          gameState.perTap = newRank.perTap;
-          return newRank;
+        const m = computeMetrics(gameState);
+        if (m.rankIdx > gameState.stageIndex) {
+          gameState.stageIndex = m.rankIdx;
+          return m.rank;
         }
         return null;
       }
 
       function showOfflineModalIfPending() {
         if (!splashFinished || pendingOfflineReward < 0.01) return;
-        offlineSubEl.textContent =
-          "Away for " +
-          formatDuration(pendingOfflineSeconds) +
-          " (max 8h) · Earning " +
-          formatDollar(gameState.perHour, false) +
-          "/hr:";
+        const m = computeMetrics(gameState);
+        offlineSubEl.textContent = "Away for " + formatDuration(pendingOfflineSeconds) + " (max 8h) · " + formatDollar(m.perHour, false) + "/hr:";
         offlineAmountEl.textContent = "+" + formatDollar(pendingOfflineReward, true);
         offlineModal.classList.add("show");
       }
@@ -1268,106 +665,251 @@
           const rankedUp = checkAndApplyRankUp();
           saveState(gameState);
           offlineModal.classList.remove("show");
-          renderUI();
-          if (rankedUp) {
-            showRankUp(rankedUp);
-          }
+          renderAll();
+          if (rankedUp) showRankUp(rankedUp);
         } else {
           offlineModal.classList.remove("show");
         }
       });
 
-      // Build business cards once, then update counts/button states in renderUI
-      const bizElements = {};
-      function initBusinessGrid() {
-        bizGridEl.innerHTML = "";
-        for (let i = 0; i < BUSINESSES.length; i++) {
-          const b = BUSINESSES[i];
-          const card = document.createElement("div");
-          card.className = "biz-card";
-
-          const nameEl = document.createElement("div");
-          nameEl.className = "biz-name";
-          nameEl.textContent = b.name;
-
-          const ownedEl = document.createElement("div");
-          ownedEl.className = "biz-owned";
-          ownedEl.innerHTML = 'Owned: <span>0</span>';
-
-          const incEl = document.createElement("div");
-          incEl.className = "biz-income";
-          incEl.textContent = "+$" + b.perHour.toLocaleString("en-US") + "/hr";
-
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "biz-buy-btn";
-          btn.textContent = "$" + b.cost.toLocaleString("en-US");
-          btn.addEventListener("click", (function (biz) {
-            return function () {
-              handleBuyBusiness(biz);
-            };
-          })(b));
-
-          card.appendChild(nameEl);
-          card.appendChild(ownedEl);
-          card.appendChild(incEl);
-          card.appendChild(btn);
-          bizGridEl.appendChild(card);
-
-          bizElements[b.id] = {
-            ownedSpan: ownedEl.querySelector("span"),
-            btn: btn
-          };
+      // Tab Switching
+      function switchTab(tab) {
+        if (tab === "world") {
+          viewWorld.classList.add("active");
+          viewInvest.classList.remove("active");
+          navWorld.classList.add("active");
+          navInvest.classList.remove("active");
+        } else {
+          viewInvest.classList.add("active");
+          viewWorld.classList.remove("active");
+          navInvest.classList.add("active");
+          navWorld.classList.remove("active");
+          renderInvest();
         }
       }
+      navWorld.addEventListener("click", function () { switchTab("world"); });
+      navInvest.addEventListener("click", function () { switchTab("invest"); });
 
-      function handleBuyBusiness(biz) {
-        if (gameState.balance < biz.cost) {
-          setHint("Need " + formatDollar(biz.cost, false) + " Game $ to buy " + biz.name + "!", true);
+      // Buy Business ONCE
+      function buyBusiness(bizId) {
+        const b = BUSINESS_CATALOG.find(function (x) { return x.id === bizId; });
+        if (!b || gameState.owned[b.id]) return;
+
+        const m = computeMetrics(gameState);
+        if (b.unlockNetWorth > 0 && m.netWorth < b.unlockNetWorth) {
+          showToast("Locked! Need NET WORTH " + formatDollar(b.unlockNetWorth, false));
+          return;
+        }
+        if (gameState.balance < b.cost) {
+          showToast("Need " + formatDollar(b.cost, false) + " Game $ for " + b.name);
           return;
         }
 
-        gameState.balance -= biz.cost;
-        gameState.businesses[biz.id] = (gameState.businesses[biz.id] || 0) + 1;
-        const totals = calcBusinessTotals(gameState.businesses);
-        gameState.perHour = totals.totalPerHour;
+        gameState.balance -= b.cost;
+        gameState.owned[b.id] = true;
         gameState.lastOnlineTime = Date.now();
-
         const rankedUp = checkAndApplyRankUp();
         saveState(gameState);
-        renderUI();
+        renderAll();
+        showToast("Bought " + b.name + "! +" + formatDollar(b.baseTap, false) + "/tap, +" + formatDollar(b.baseHour, false) + "/hr");
+        if (navigator.vibrate) navigator.vibrate(20);
+        if (rankedUp) showRankUp(rankedUp);
+      }
 
-        setHint(
-          "Bought " + biz.name + "! Earning " + formatDollar(gameState.perHour, false) + "/hr",
-          true
-        );
+      // Buy Inside Upgrade
+      function buyUpgrade(bizId, upgId) {
+        const b = BUSINESS_CATALOG.find(function (x) { return x.id === bizId; });
+        if (!b || !gameState.owned[b.id]) return;
+        const u = b.upgrades.find(function (x) { return x.id === upgId; });
+        if (!u) return;
 
-        if (navigator.vibrate) {
-          navigator.vibrate(20);
+        const currentCount = gameState.upgrades[u.id] || 0;
+        if (currentCount >= u.max) return;
+
+        if (u.requiresId && (gameState.upgrades[u.requiresId] || 0) < 1) {
+          showToast("Buy " + u.requiresName + " first!");
+          return;
+        }
+        if (gameState.balance < u.cost) {
+          showToast("Need " + formatDollar(u.cost, false) + " Game $ for " + u.btnText);
+          return;
         }
 
-        if (rankedUp) {
-          showRankUp(rankedUp);
+        gameState.balance -= u.cost;
+        gameState.upgrades[u.id] = currentCount + 1;
+        gameState.lastOnlineTime = Date.now();
+        const rankedUp = checkAndApplyRankUp();
+        saveState(gameState);
+        renderAll();
+        showToast(u.toastVerb + "! +" + formatDollar(u.addTap, false) + "/tap, +" + formatDollar(u.addHour, false) + "/hr");
+        if (navigator.vibrate) navigator.vibrate(15);
+        if (rankedUp) showRankUp(rankedUp);
+      }
+
+      // Render INVEST list
+      function renderInvest() {
+        const m = computeMetrics(gameState);
+        assetsValEl.textContent = formatDollar(m.businessValue, false);
+        bizListEl.innerHTML = "";
+
+        for (let i = 0; i < BUSINESS_CATALOG.length; i++) {
+          const b = BUSINESS_CATALOG[i];
+          const info = m.perBiz[b.id];
+          const isLocked = !info.owned && b.unlockNetWorth > 0 && m.netWorth < b.unlockNetWorth;
+
+          const box = document.createElement("div");
+          box.className = "biz-box" + (isLocked ? " locked-biz" : "");
+
+          const top = document.createElement("div");
+          top.className = "biz-top";
+
+          const left = document.createElement("div");
+          left.className = "biz-info";
+
+          const nameRow = document.createElement("div");
+          nameRow.className = "biz-name-row";
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "biz-name";
+          nameSpan.textContent = b.name;
+          nameRow.appendChild(nameSpan);
+
+          if (info.owned) {
+            const badge = document.createElement("span");
+            badge.className = "owned-badge";
+            badge.textContent = "OWNED";
+            nameRow.appendChild(badge);
+          } else if (isLocked) {
+            const lBadge = document.createElement("span");
+            lBadge.className = "locked-badge";
+            lBadge.textContent = "Locked · Net Worth " + formatDollar(b.unlockNetWorth, false);
+            nameRow.appendChild(lBadge);
+          }
+
+          const baseStats = document.createElement("div");
+          baseStats.className = "biz-base-stats";
+          baseStats.textContent = "Base: +" + formatDollar(b.baseTap, false) + "/tap · +" + formatDollar(b.baseHour, false) + "/hr";
+
+          left.appendChild(nameRow);
+          left.appendChild(baseStats);
+
+          if (info.owned) {
+            const summaryParts = [];
+            for (let j = 0; j < b.upgrades.length; j++) {
+              const u = b.upgrades[j];
+              summaryParts.push(u.label + ": " + (gameState.upgrades[u.id] || 0) + "/" + u.max);
+            }
+            const totalLine = document.createElement("div");
+            totalLine.className = "biz-total-line";
+            totalLine.textContent =
+              "OWNED · " +
+              summaryParts.join(" · ") +
+              " · Total: +" +
+              formatDollar(info.tap, false) +
+              "/tap, +" +
+              formatDollar(info.hour, false) +
+              "/hr";
+            left.appendChild(totalLine);
+          }
+
+          top.appendChild(left);
+
+          if (!info.owned) {
+            const buyBtn = document.createElement("button");
+            buyBtn.type = "button";
+            if (isLocked) {
+              buyBtn.className = "gold-btn dim";
+              buyBtn.textContent = "🔒 " + formatDollar(b.cost, false);
+            } else if (gameState.balance < b.cost) {
+              buyBtn.className = "gold-btn dim";
+              buyBtn.textContent = "Buy " + formatDollar(b.cost, false);
+            } else {
+              buyBtn.className = "gold-btn";
+              buyBtn.textContent = "Buy " + formatDollar(b.cost, false);
+            }
+            buyBtn.addEventListener("click", function () { buyBusiness(b.id); });
+            top.appendChild(buyBtn);
+          }
+
+          box.appendChild(top);
+
+          // Inside Upgrades (shown once business is owned)
+          if (info.owned) {
+            const upgWrap = document.createElement("div");
+            upgWrap.className = "upgrades-wrap";
+
+            for (let j = 0; j < b.upgrades.length; j++) {
+              const u = b.upgrades[j];
+              const cnt = gameState.upgrades[u.id] || 0;
+              const isMax = cnt >= u.max;
+              const prereqMissing = Boolean(u.requiresId && (gameState.upgrades[u.requiresId] || 0) < 1);
+
+              const row = document.createElement("div");
+              row.className = "upg-row";
+
+              const uInfo = document.createElement("div");
+              uInfo.className = "upg-info";
+              uInfo.innerHTML =
+                '<div class="upg-title">' +
+                u.btnText +
+                ' <span class="upg-count">' +
+                u.label +
+                ": " +
+                cnt +
+                "/" +
+                u.max +
+                "</span></div>" +
+                '<div class="upg-stats">Each: +' +
+                formatDollar(u.addTap, false) +
+                "/tap · +" +
+                formatDollar(u.addHour, false) +
+                "/hr</div>";
+
+              const uBtn = document.createElement("button");
+              uBtn.type = "button";
+              if (isMax) {
+                uBtn.className = "gold-btn maxed upg-btn";
+                uBtn.textContent = "MAX";
+                uBtn.disabled = true;
+              } else if (prereqMissing) {
+                uBtn.className = "gold-btn dim upg-btn";
+                uBtn.textContent = "Need " + u.requiresName;
+              } else if (gameState.balance < u.cost) {
+                uBtn.className = "gold-btn dim upg-btn";
+                uBtn.textContent = formatDollar(u.cost, false);
+              } else {
+                uBtn.className = "gold-btn upg-btn";
+                uBtn.textContent = formatDollar(u.cost, false);
+              }
+
+              uBtn.addEventListener("click", (function (bizId, upgId) {
+                return function () { buyUpgrade(bizId, upgId); };
+              })(b.id, u.id));
+
+              row.appendChild(uInfo);
+              row.appendChild(uBtn);
+              upgWrap.appendChild(row);
+            }
+
+            box.appendChild(upgWrap);
+          }
+
+          bizListEl.appendChild(box);
         }
       }
 
-      function renderUI() {
-        const totals = calcBusinessTotals(gameState.businesses);
-        gameState.perHour = totals.totalPerHour;
-        const netWorth = gameState.balance + totals.totalValue;
-        const showDecimals = gameState.perHour > 0;
+      // Render top header, stats, progress bar, avatar (and Invest tab if open)
+      function renderAll() {
+        const m = computeMetrics(gameState);
+        const showCents = m.perHour > 0;
+        const currentRank = m.rank;
+        const nextRank = RANKS[m.rankIdx + 1] || null;
 
-        const currentRank = RANKS[gameState.stageIndex];
-        const nextRank = RANKS[gameState.stageIndex + 1] || null;
-
-        balanceEl.textContent = formatDollar(gameState.balance, showDecimals);
-        networthEl.textContent = formatDollar(netWorth, showDecimals);
-        perTapEl.textContent = formatDollar(currentRank.perTap, false);
-        perHourEl.textContent = formatDollar(gameState.perHour, false) + "/hr";
+        balanceEl.textContent = formatDollar(gameState.balance, showCents);
+        networthEl.textContent = formatDollar(m.netWorth, showCents);
+        perTapEl.textContent = formatDollar(m.perTap, false);
+        perHourEl.textContent = formatDollar(m.perHour, false) + "/hr";
         stageEl.textContent = currentRank.name;
-        assetsValEl.textContent = "Business Value: " + formatDollar(totals.totalValue, false);
 
-        // Avatar sync
         if (avatarEl.getAttribute("src") !== currentRank.avatar) {
           avatarEl.setAttribute("src", currentRank.avatar);
           avatarEl.alt = currentRank.name + " Stage Avatar";
@@ -1376,46 +918,24 @@
           avatarEl.classList.add("rank-pop");
         }
 
-        // Net Worth Progress Bar
         if (nextRank) {
-          stageRouteEl.innerHTML =
-            currentRank.name + ' <span class="stage-mult">(x' + currentRank.multiplier + ")</span>";
-          stageNwEl.textContent =
-            "NET WORTH " +
-            formatDollar(netWorth, false) +
-            " / " +
-            formatDollar(nextRank.minNetWorth, false) +
-            " to " +
-            nextRank.name;
-
+          stageRouteEl.innerHTML = currentRank.name + ' <span class="stage-mult">(x' + currentRank.multiplier + ")</span>";
+          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " / " + formatDollar(nextRank.minNetWorth, false) + " to " + nextRank.name;
           const span = nextRank.minNetWorth - currentRank.minNetWorth;
-          const pct = Math.max(
-            0,
-            Math.min(100, ((netWorth - currentRank.minNetWorth) / span) * 100)
-          );
+          const pct = Math.max(0, Math.min(100, ((m.netWorth - currentRank.minNetWorth) / span) * 100));
           stageBarFillEl.style.width = pct + "%";
         } else {
-          stageRouteEl.innerHTML =
-            currentRank.name + ' <span class="stage-mult">(MAX · x' + currentRank.multiplier + ")</span>";
-          stageNwEl.textContent = "NET WORTH " + formatDollar(netWorth, false) + " · TOP RANK";
+          stageRouteEl.innerHTML = currentRank.name + ' <span class="stage-mult">(MAX · x' + currentRank.multiplier + ")</span>";
+          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " · TOP RANK";
           stageBarFillEl.style.width = "100%";
         }
 
-        // Businesses buttons
-        for (let i = 0; i < BUSINESSES.length; i++) {
-          const b = BUSINESSES[i];
-          const el = bizElements[b.id];
-          if (!el) continue;
-          const count = gameState.businesses[b.id] || 0;
-          el.ownedSpan.textContent = count;
-          if (gameState.balance >= b.cost) {
-            el.btn.classList.remove("locked");
-          } else {
-            el.btn.classList.add("locked");
-          }
+        if (viewInvest.classList.contains("active")) {
+          renderInvest();
         }
       }
 
+      // Floating +$ text
       function spawnFloatingGain(x, y, amount) {
         const el = document.createElement("div");
         el.className = "float-gain";
@@ -1423,9 +943,7 @@
         el.style.left = x + "px";
         el.style.top = y + "px";
         document.body.appendChild(el);
-        setTimeout(function () {
-          el.remove();
-        }, 630);
+        setTimeout(function () { el.remove(); }, 630);
       }
 
       function triggerCoinPop() {
@@ -1434,37 +952,31 @@
         tapBtn.classList.add("pop");
       }
 
+      // Instant Tap Handler
       function handleTap(tapX, tapY) {
-        const currentRank = RANKS[gameState.stageIndex];
-        const earned = currentRank.perTap;
+        const m = computeMetrics(gameState);
+        const earned = m.perTap;
 
-        // 1. INSTANT update (Unlimited taps, no delay, no energy)
+        // 1. Add money immediately before any animation
         gameState.balance += earned;
         gameState.lastOnlineTime = Date.now();
         const rankedUp = checkAndApplyRankUp();
 
-        // 2. IMMEDIATELY update screen BEFORE animation
-        renderUI();
+        // 2. Update screen & save immediately
+        renderAll();
         saveState(gameState);
 
         // 3. Quick 0.1s bounce + floating +$
         triggerCoinPop();
-
         const rect = tapBtn.getBoundingClientRect();
         const fx = typeof tapX === "number" && tapX > 0 ? tapX : rect.left + rect.width / 2;
         const fy = typeof tapY === "number" && tapY > 0 ? tapY : rect.top + rect.height * 0.35;
         spawnFloatingGain(fx, fy, earned);
 
-        if (navigator.vibrate) {
-          navigator.vibrate(10);
-        }
-
-        if (rankedUp) {
-          showRankUp(rankedUp);
-        }
+        if (navigator.vibrate) navigator.vibrate(10);
+        if (rankedUp) showRankUp(rankedUp);
       }
 
-      // Instant tap via pointerdown (or touchstart/mousedown fallback)
       if (window.PointerEvent) {
         tapBtn.addEventListener("pointerdown", function (e) {
           if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -1472,15 +984,11 @@
           handleTap(e.clientX, e.clientY);
         });
       } else {
-        tapBtn.addEventListener(
-          "touchstart",
-          function (e) {
-            e.preventDefault();
-            const t = e.touches && e.touches[0];
-            handleTap(t ? t.clientX : null, t ? t.clientY : null);
-          },
-          { passive: false }
-        );
+        tapBtn.addEventListener("touchstart", function (e) {
+          e.preventDefault();
+          const t = e.touches && e.touches[0];
+          handleTap(t ? t.clientX : null, t ? t.clientY : null);
+        }, { passive: false });
         tapBtn.addEventListener("mousedown", function (e) {
           if (e.button !== 0) return;
           handleTap(e.clientX, e.clientY);
@@ -1494,27 +1002,23 @@
         }
       });
 
-      // Online passive income: every 1 second add PER HOUR / 3600 to GAME $
+      // Online PER HOUR tick every second
       setInterval(function () {
-        if (!splashFinished) return;
-        if (offlineModal.classList.contains("show")) return;
-
-        if (gameState.perHour > 0) {
-          gameState.balance += gameState.perHour / 3600;
+        if (!splashFinished || offlineModal.classList.contains("show")) return;
+        const m = computeMetrics(gameState);
+        if (m.perHour > 0) {
+          gameState.balance += m.perHour / 3600;
           gameState.lastOnlineTime = Date.now();
           const rankedUp = checkAndApplyRankUp();
-          renderUI();
+          renderAll();
           saveState(gameState);
-          if (rankedUp) {
-            showRankUp(rankedUp);
-          }
+          if (rankedUp) showRankUp(rankedUp);
         } else {
           gameState.lastOnlineTime = Date.now();
           saveState(gameState);
         }
       }, 1000);
 
-      // Handle app background/foreground on mobile
       document.addEventListener("visibilitychange", function () {
         if (document.visibilityState === "hidden") {
           gameState.lastOnlineTime = Date.now();
@@ -1530,11 +1034,8 @@
         saveState(gameState);
       });
 
-      // Initialize UI
-      initBusinessGrid();
-      renderUI();
+      renderAll();
 
-      // Splash Screen for 3 seconds, then show World Screen + Offline Claim if earned
       setTimeout(function () {
         splashFinished = true;
         if (splash) splash.classList.add("hidden");
