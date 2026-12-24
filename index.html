@@ -238,8 +238,8 @@
   <div id="rankup-banner" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700"/></svg>
-      <h2 class="modal-title" id="rankup-title">RANK UP! You are now STREET BOSS!</h2>
-      <p class="modal-sub" id="rankup-perks">Base Tap: $10 · Multiplier: x1.5</p>
+      <h2 class="modal-title" id="rankup-title">RANK UP! You are now ALHAJI!</h2>
+      <p class="modal-sub" id="rankup-perks">Base Tap: $200 · Multiplier: x3</p>
       <button type="button" class="modal-btn" id="rankup-close-btn">Keep Grinding</button>
     </div>
   </div>
@@ -375,12 +375,13 @@
     (function () {
       const STORAGE_KEY = "vibezzy_game_state_v1";
       const MAX_OFFLINE_SECONDS = 8 * 3600;
+      const BILLIONAIRE_GOAL = 1000000;
 
       const RANKS = [
         { name: "Hustler", minNetWorth: 0, baseTap: 1, multiplier: 1, avatar: "IMG-20261223-WA2658.jpg" },
         { name: "Street Boss", minNetWorth: 1000, baseTap: 10, multiplier: 1.5, avatar: "IMG-20261224-WA2040.jpg" },
         { name: "Big Boy", minNetWorth: 10000, baseTap: 50, multiplier: 2, avatar: "IMG-20261224-WA3250.jpg" },
-        { name: "Alhaji", minNetWorth: 100000, baseTap: 200, multiplier: 3, avatar: "IMG-20261224-WA3250.jpg" }
+        { name: "Alhaji", minNetWorth: 100000, baseTap: 200, multiplier: 3, avatar: "IMG-20261224-WA2196.jpg" }
       ];
 
       const BUSINESS_CATALOG = [
@@ -426,7 +427,12 @@
         { id: "buy_3_upg", title: "Empire Expansion", desc: "Buy 3 Inside Upgrades", target: 3, type: "totalUpgrades", reward: 1500 }
       ];
 
-      ["IMG-20261223-WA2658.jpg", "IMG-20261224-WA2040.jpg", "IMG-20261224-WA3250.jpg"].forEach(function (src) {
+      [
+        "IMG-20261223-WA2658.jpg",
+        "IMG-20261224-WA2040.jpg",
+        "IMG-20261224-WA3250.jpg",
+        "IMG-20261224-WA2196.jpg"
+      ].forEach(function (src) {
         const img = new Image();
         img.src = src;
       });
@@ -764,7 +770,6 @@
         }
       });
 
-      // Switch between the 4 separate pages (ONLY ONE shown at a time)
       function switchPage(pageName) {
         activePage = pageName;
         Object.keys(pages).forEach(function (k) {
@@ -784,7 +789,6 @@
         });
       });
 
-      // Render WORLD page ONLY
       function renderWorld(m) {
         const showCents = m.perHour > 0;
         const currentRank = m.rank;
@@ -811,13 +815,14 @@
           const pct = Math.max(0, Math.min(100, ((m.netWorth - currentRank.minNetWorth) / span) * 100));
           stageBarFillEl.style.width = pct + "%";
         } else {
-          stageRouteEl.innerHTML = currentRank.name + ' <span class="stage-mult">(MAX · x' + currentRank.multiplier + ")</span>";
-          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " · TOP RANK";
-          stageBarFillEl.style.width = "100%";
+          stageRouteEl.innerHTML = currentRank.name + ' <span class="stage-mult">(x' + currentRank.multiplier + ")</span>";
+          stageNwEl.textContent = "NET WORTH " + formatDollar(m.netWorth, false) + " / " + formatDollar(BILLIONAIRE_GOAL, false) + " to Billionaire";
+          const span = BILLIONAIRE_GOAL - currentRank.minNetWorth;
+          const pct = Math.max(0, Math.min(100, ((m.netWorth - currentRank.minNetWorth) / span) * 100));
+          stageBarFillEl.style.width = pct + "%";
         }
       }
 
-      // Buy Business / Inside Upgrade (INVEST)
       function buyBusiness(bizId) {
         const b = BUSINESS_CATALOG.find(function (x) { return x.id === bizId; });
         if (!b || gameState.owned[b.id]) return;
@@ -867,7 +872,6 @@
         if (rankedUp) showRankUp(rankedUp);
       }
 
-      // Render INVEST page ONLY
       function renderInvest(m) {
         investBalanceEl.textContent = formatDollar(gameState.balance, m.perHour > 0);
         assetsValEl.textContent = formatDollar(m.businessValue, false);
@@ -994,7 +998,6 @@
         }
       }
 
-      // Tasks Logic & Render (TASKS ONLY)
       function getTaskProgress(task, m) {
         if (task.type === "dailyTaps") return Math.min(task.target, gameState.daily.taps);
         if (task.type === "ownedBiz") return Math.min(task.target, m.ownedBizCount);
@@ -1080,7 +1083,6 @@
         }
       }
 
-      // Render PROFILE page ONLY
       function renderProfile(m) {
         profileHeaderStageEl.textContent = m.rank.name;
         profileStageBadgeEl.textContent = m.rank.name;
@@ -1134,7 +1136,6 @@
         showToast("Progress reset!");
       });
 
-      // Render ONLY the currently active page
       function renderActivePage() {
         const m = computeMetrics(gameState);
         if (activePage === "world") renderWorld(m);
@@ -1143,7 +1144,6 @@
         else if (activePage === "profile") renderProfile(m);
       }
 
-      // Floating +$ & Coin Pop
       function spawnFloatingGain(x, y, amount) {
         const el = document.createElement("div");
         el.className = "float-gain";
@@ -1210,7 +1210,6 @@
         }
       });
 
-      // Online PER HOUR tick every second across all 4 pages
       setInterval(function () {
         if (!splashFinished || offlineModal.classList.contains("show")) return;
         const m = computeMetrics(gameState);
