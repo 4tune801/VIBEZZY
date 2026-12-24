@@ -18,7 +18,7 @@
       --gold-deep: #C99700;
       --white: #ffffff;
       --muted: rgba(255, 255, 255, 0.72);
-      --card-bg: rgba(15, 15, 15, 0.78);
+      --card-bg: rgba(15, 15, 15, 0.8);
       --gold-border: rgba(255, 215, 0, 0.28);
     }
 
@@ -63,7 +63,6 @@
       opacity: 0.58;
     }
 
-    /* 60% black overlay */
     .bg-overlay {
       position: fixed;
       inset: 0;
@@ -73,7 +72,7 @@
     }
 
     /* =========================
-       STEP 1: SPLASH SCREEN (3s)
+       SPLASH SCREEN (3s)
        ========================= */
     #splash-screen {
       position: fixed;
@@ -166,7 +165,7 @@
     }
 
     /* =========================
-       WORLD / TAP SCREEN
+       MAIN WORLD / TAP SCREEN
        ========================= */
     #app {
       position: relative;
@@ -175,7 +174,7 @@
       max-width: 480px;
       height: 100dvh;
       margin: 0 auto;
-      padding: calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));
+      padding: calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -187,13 +186,13 @@
       opacity: 1;
     }
 
-    /* Top Bar */
+    /* Top Bar: VIBEZZY Logo + GAME $ + NET WORTH right under GAME $ */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
@@ -208,8 +207,8 @@
     }
 
     .mini-logo-circle {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       background: rgba(10, 10, 10, 0.85);
@@ -243,44 +242,65 @@
       color: var(--gold);
     }
 
+    .wealth-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
     .balance-pill {
       display: flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 215, 0, 0.1);
-      border: 1px solid rgba(255, 215, 0, 0.42);
+      background: rgba(255, 215, 0, 0.12);
+      border: 1px solid rgba(255, 215, 0, 0.44);
       border-radius: 999px;
-      padding: 6px 12px;
+      padding: 4px 11px;
     }
 
     .balance-label {
-      font-size: 11px;
-      font-weight: 600;
+      font-size: 10px;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
 
     .balance-value {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Stats Row */
+    .networth-line {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.4px;
+      padding-right: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .networth-line span {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Stats Row: Per Tap $, Per Hour $, Stage */
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 7px;
     }
 
     .stat-card {
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 12px;
-      padding: 7px 6px;
+      padding: 6px 6px;
       text-align: center;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
@@ -292,7 +312,7 @@
       text-transform: uppercase;
       letter-spacing: 0.7px;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .stat-val {
@@ -307,13 +327,13 @@
       font-size: 13px;
     }
 
-    /* Stage Progress Bar Card */
+    /* Net Worth Rank Progress Bar */
     .stage-progress-card {
-      margin-top: 8px;
+      margin-top: 7px;
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 7px 11px;
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
@@ -324,28 +344,27 @@
       justify-content: space-between;
       font-size: 11px;
       font-weight: 700;
-      margin-bottom: 6px;
-      gap: 8px;
+      margin-bottom: 5px;
+      gap: 6px;
     }
 
     .stage-route {
       color: var(--white);
-      letter-spacing: 0.3px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .stage-route .stage-mult {
       color: var(--gold);
       font-weight: 800;
-      margin-left: 4px;
+      margin-left: 3px;
     }
 
-    .stage-taps-count {
+    .stage-nw-progress {
       color: var(--gold);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .stage-bar-track {
@@ -362,69 +381,10 @@
       border-radius: 999px;
       background: linear-gradient(90deg, #B8860B 0%, #FFD700 65%, #FFF6B7 100%);
       box-shadow: 0 0 10px rgba(255, 215, 0, 0.45);
-      transition: width 0.12s ease;
+      transition: width 0.15s ease;
     }
 
-    /* Inline Rank-Up Requirement Row (Buy Keke) */
-    .stage-req-row {
-      margin-top: 7px;
-      padding-top: 7px;
-      border-top: 1px solid rgba(255, 215, 0, 0.16);
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 11px;
-    }
-
-    .stage-req-row.visible {
-      display: flex;
-    }
-
-    .stage-req-label {
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stage-req-label.done {
-      color: var(--gold);
-    }
-
-    .buy-req-btn {
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      padding: 4px 11px;
-      background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%);
-      color: #2b1d00;
-      font-family: "Outfit", sans-serif;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.25);
-    }
-
-    .buy-req-btn:active {
-      transform: scale(0.95);
-    }
-
-    .buy-req-btn.locked {
-      background: rgba(255, 215, 0, 0.1);
-      color: var(--gold);
-      border-color: rgba(255, 215, 0, 0.35);
-      box-shadow: none;
-    }
-
-    .buy-req-btn.owned {
-      background: rgba(255, 215, 0, 0.16);
-      color: var(--gold);
-      border-color: rgba(255, 215, 0, 0.5);
-      cursor: default;
-      box-shadow: none;
-    }
-
-    /* Center Stage: Avatar standing above Big Gold Coin Tap Button */
+    /* Center Stage: Avatar above Big Gold Coin Tap Button */
     .center-stage {
       flex: 1;
       display: flex;
@@ -433,7 +393,7 @@
       justify-content: center;
       position: relative;
       min-height: 0;
-      padding: 4px 0;
+      padding: 2px 0;
     }
 
     .avatar-wrap {
@@ -442,13 +402,13 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .avatar-img {
-      height: clamp(134px, 25dvh, 218px);
+      height: clamp(122px, 23dvh, 200px);
       width: auto;
-      max-width: 72vw;
+      max-width: 70vw;
       object-fit: contain;
       mix-blend-mode: lighten;
       pointer-events: none;
@@ -466,9 +426,9 @@
     }
 
     .avatar-floor-glow {
-      width: 140px;
-      height: 14px;
-      margin-top: -6px;
+      width: 132px;
+      height: 12px;
+      margin-top: -5px;
       border-radius: 50%;
       background: radial-gradient(ellipse at center, rgba(255, 215, 0, 0.3) 0%, rgba(255, 215, 0, 0) 72%);
       pointer-events: none;
@@ -477,8 +437,8 @@
     /* Big Gold Coin Tap Button (NO rotating ring/border) */
     .coin-tap-zone {
       position: relative;
-      width: clamp(122px, 31vw, 148px);
-      height: clamp(122px, 31vw, 148px);
+      width: clamp(112px, 28vw, 138px);
+      height: clamp(112px, 28vw, 138px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -491,7 +451,7 @@
       border: 4px solid #FFF2A6;
       background: radial-gradient(circle at 32% 28%, #FFF8C9 0%, #FFD700 38%, #D49B00 78%, #8F6500 100%);
       box-shadow:
-        0 10px 28px rgba(255, 215, 0, 0.34),
+        0 10px 26px rgba(255, 215, 0, 0.34),
         0 4px 12px rgba(0, 0, 0, 0.85),
         inset 0 3px 8px rgba(255, 255, 255, 0.6),
         inset 0 -6px 14px rgba(102, 68, 0, 0.75);
@@ -524,14 +484,9 @@
       100% { transform: scale(1); }
     }
 
-    .tap-coin-btn.exhausted {
-      filter: grayscale(0.75) brightness(0.65);
-      cursor: not-allowed;
-    }
-
     .coin-dollar {
       font-family: "Cinzel", Georgia, serif;
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 900;
       line-height: 1;
       color: #5C3D00;
@@ -550,13 +505,13 @@
     }
 
     .tap-hint {
-      margin-top: 8px;
-      font-size: 12px;
+      margin-top: 6px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      min-height: 18px;
+      min-height: 16px;
       text-align: center;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
     }
 
     .tap-hint.warn {
@@ -569,11 +524,11 @@
       z-index: 50;
       pointer-events: none;
       font-family: "Outfit", sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--gold);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 215, 0, 0.55);
-      animation: floatUpFade 0.65s ease-out forwards;
+      animation: floatUpFade 0.62s ease-out forwards;
     }
 
     @keyframes floatUpFade {
@@ -587,64 +542,109 @@
       }
     }
 
-    /* Bottom Energy Panel */
-    .energy-panel {
+    /* =========================
+       BOTTOM BUSINESSES PANEL
+       ========================= */
+    .biz-panel {
       background: var(--card-bg);
       border: 1px solid var(--gold-border);
       border-radius: 16px;
-      padding: 10px 14px;
+      padding: 9px 10px;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
     }
 
-    .energy-header {
+    .biz-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 7px;
-      font-size: 13px;
+      padding: 0 2px;
+      font-size: 11px;
       font-weight: 700;
     }
 
-    .energy-title {
+    .biz-title {
       color: var(--white);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
     }
 
-    .energy-count {
+    .biz-assets-val {
       color: var(--gold);
       font-variant-numeric: tabular-nums;
     }
 
-    .energy-bar-track {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
+    .biz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
     }
 
-    .energy-bar-fill {
-      height: 100%;
-      width: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #C99700 0%, #FFD700 60%, #FFF3A8 100%);
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.45);
-      transition: width 0.12s ease;
-    }
-
-    .daily-meta {
-      margin-top: 6px;
+    .biz-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 12px;
+      padding: 7px 6px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 3px;
+    }
+
+    .biz-name {
       font-size: 11px;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.15;
+    }
+
+    .biz-owned {
+      font-size: 10px;
+      font-weight: 600;
       color: var(--muted);
     }
 
+    .biz-owned span {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .biz-income {
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffe875;
+    }
+
+    .biz-buy-btn {
+      width: 100%;
+      margin-top: 2px;
+      padding: 5px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #FFF2A6 0%, #FFD700 55%, #C99700 100%);
+      color: #2b1d00;
+      font-family: "Outfit", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(255, 215, 0, 0.24);
+    }
+
+    .biz-buy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .biz-buy-btn.locked {
+      background: rgba(255, 215, 0, 0.08);
+      color: rgba(255, 215, 0, 0.72);
+      border-color: rgba(255, 215, 0, 0.28);
+      box-shadow: none;
+    }
+
     /* =========================
-       RANK UP + GOLD CONFETTI
+       MODALS: RANK UP & OFFLINE CLAIM
        ========================= */
     #confetti-canvas {
       position: fixed;
@@ -655,11 +655,11 @@
       pointer-events: none;
     }
 
-    #rankup-banner {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 960;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.74);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: flex;
@@ -672,56 +672,70 @@
       transition: opacity 0.3s ease, visibility 0.3s ease;
     }
 
-    #rankup-banner.show {
+    .modal-backdrop.show {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
     }
 
-    .rankup-card {
+    #rankup-banner {
+      z-index: 970;
+    }
+
+    .modal-card {
       width: 100%;
       max-width: 340px;
       background: linear-gradient(165deg, #171408 0%, #0a0a0a 75%);
       border: 2px solid var(--gold);
       border-radius: 22px;
-      padding: 26px 20px;
+      padding: 24px 20px;
       text-align: center;
       box-shadow: 0 0 42px rgba(255, 215, 0, 0.42), inset 0 0 24px rgba(255, 215, 0, 0.12);
       transform: scale(0.88);
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    #rankup-banner.show .rankup-card {
+    .modal-backdrop.show .modal-card {
       transform: scale(1);
     }
 
-    .rankup-crown {
-      width: 46px;
-      height: 32px;
+    .modal-crown {
+      width: 44px;
+      height: 30px;
       margin: 0 auto 10px;
       filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.75));
     }
 
-    .rankup-title {
+    .modal-title {
       font-family: "Cinzel", Georgia, serif;
       font-size: 20px;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       line-height: 1.35;
       color: var(--gold);
       text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .rankup-perks {
+    .modal-sub {
       font-size: 14px;
       font-weight: 600;
       color: var(--white);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       opacity: 0.92;
+      line-height: 1.4;
     }
 
-    .rankup-btn {
+    .offline-amount {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-shadow: 0 0 16px rgba(255, 215, 0, 0.4);
+    }
+
+    .modal-btn {
       width: 100%;
       padding: 12px 18px;
       border-radius: 999px;
@@ -737,7 +751,7 @@
       box-shadow: 0 6px 20px rgba(255, 215, 0, 0.35);
     }
 
-    .rankup-btn:active {
+    .modal-btn:active {
       transform: scale(0.97);
     }
   </style>
@@ -767,7 +781,7 @@
   <!-- 60% Black Overlay -->
   <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- STEP 1: Splash Screen (3 seconds) -->
+  <!-- Splash Screen (3 seconds) -->
   <div id="splash-screen" role="dialog" aria-label="VIBEZZY Splash Screen">
     <div class="logo-circle">
       <svg class="crown-svg" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -783,16 +797,30 @@
   <!-- Gold Confetti Canvas -->
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Rank Up Popup -->
-  <div id="rankup-banner" role="dialog" aria-modal="true" aria-labelledby="rankup-title">
-    <div class="rankup-card">
-      <svg class="rankup-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- Offline Earnings CLAIM Modal -->
+  <div id="offline-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="offline-title">
+    <div class="modal-card">
+      <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
         <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
       </svg>
-      <h2 class="rankup-title" id="rankup-title">RANK UP! You are now BIG BOY!</h2>
-      <p class="rankup-perks" id="rankup-perks">Per Tap: $50 · Multiplier: x2</p>
-      <button type="button" class="rankup-btn" id="rankup-close-btn">Keep Grinding</button>
+      <h2 class="modal-title" id="offline-title">WELCOME BACK BOSS!</h2>
+      <p class="modal-sub" id="offline-sub">Your businesses worked while you were away (max 8h):</p>
+      <div class="offline-amount" id="offline-amount-display">+$0</div>
+      <button type="button" class="modal-btn" id="offline-claim-btn">CLAIM</button>
+    </div>
+  </div>
+
+  <!-- Rank Up Popup -->
+  <div id="rankup-banner" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rankup-title">
+    <div class="modal-card">
+      <svg class="modal-crown" viewBox="0 0 64 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M6 34L2 10L19 22L32 4L45 22L62 10L58 34H6Z" fill="#FFD700" stroke="#FFD700" stroke-width="2" stroke-linejoin="round" />
+        <rect x="6" y="36" width="52" height="4" rx="2" fill="#FFD700" />
+      </svg>
+      <h2 class="modal-title" id="rankup-title">RANK UP! You are now STREET BOSS!</h2>
+      <p class="modal-sub" id="rankup-perks">Per Tap: $10 · Multiplier: x1.5</p>
+      <button type="button" class="modal-btn" id="rankup-close-btn">Keep Grinding</button>
     </div>
   </div>
 
@@ -810,9 +838,14 @@
           <span class="mini-brand-name">VIBEZZY</span>
         </div>
 
-        <div class="balance-pill" aria-live="polite">
-          <span class="balance-label">Game $</span>
-          <span class="balance-value" id="balance-display">$0</span>
+        <div class="wealth-stack" aria-live="polite">
+          <div class="balance-pill">
+            <span class="balance-label">Game $</span>
+            <span class="balance-value" id="balance-display">$0</span>
+          </div>
+          <div class="networth-line">
+            NET WORTH: <span id="networth-display">$0</span>
+          </div>
         </div>
       </header>
 
@@ -823,7 +856,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Per Hour $</div>
-          <div class="stat-val" id="per-hour-display">$0</div>
+          <div class="stat-val" id="per-hour-display">$0/hr</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Stage</div>
@@ -831,20 +864,16 @@
         </div>
       </section>
 
-      <!-- Stage Progress Bar + Requirement (e.g. Keke) -->
-      <section class="stage-progress-card" aria-label="Stage Progress">
+      <!-- Net Worth Progress Bar to Next Rank -->
+      <section class="stage-progress-card" aria-label="Net Worth Rank Progress">
         <div class="stage-progress-header">
           <span class="stage-route" id="stage-route-display">
-            Hustler → Street Boss <span class="stage-mult">(x1)</span>
+            Hustler <span class="stage-mult">(x1)</span>
           </span>
-          <span class="stage-taps-count" id="stage-taps-display">0/1000 taps</span>
+          <span class="stage-nw-progress" id="stage-nw-display">NET WORTH $0 / $1,000 to Street Boss</span>
         </div>
         <div class="stage-bar-track">
           <div class="stage-bar-fill" id="stage-bar-fill"></div>
-        </div>
-        <div class="stage-req-row" id="stage-req-row">
-          <span class="stage-req-label" id="stage-req-label">Requirement: Buy Keke</span>
-          <button type="button" class="buy-req-btn" id="buy-req-btn">Buy Keke ($5,000)</button>
         </div>
       </section>
     </div>
@@ -872,125 +901,106 @@
         </button>
       </div>
 
-      <p class="tap-hint" id="tap-hint">Tap the gold coin to earn Game $</p>
+      <p class="tap-hint" id="tap-hint">Unlimited instant taps · Grow your Net Worth</p>
     </section>
 
-    <section class="energy-panel" aria-label="Energy Status">
-      <div class="energy-header">
-        <span class="energy-title">⚡ Energy</span>
-        <span class="energy-count" id="energy-display">1000/1000</span>
+    <!-- Businesses Panel (Keke, POS Stand, Barbing Shop) -->
+    <section class="biz-panel" aria-label="Businesses">
+      <div class="biz-header">
+        <span class="biz-title">Empire Businesses</span>
+        <span class="biz-assets-val" id="assets-value-display">Business Value: $0</span>
       </div>
-      <div class="energy-bar-track">
-        <div class="energy-bar-fill" id="energy-bar-fill"></div>
-      </div>
-      <div class="daily-meta">
-        <span>1 Tap = 1 Energy · Max 1000/day</span>
-        <span id="daily-taps-display">Today: 0/1000</span>
-      </div>
+      <div class="biz-grid" id="biz-grid"></div>
     </section>
   </main>
 
   <script>
     (function () {
       const STORAGE_KEY = "vibezzy_game_state_v1";
-      const MAX_ENERGY = 1000;
-      const MAX_DAILY_TAPS = 1000;
+      const MAX_OFFLINE_SECONDS = 8 * 3600;
 
-      // Full 7-Stage Empire Progression
-      const STAGES = [
+      // Ranks driven strictly by NET WORTH
+      const RANKS = [
         {
           name: "Hustler",
+          minNetWorth: 0,
           perTap: 1,
           multiplier: 1,
-          tapsNeeded: 1000,
-          avatar: "IMG-20261223-WA2658.jpg",
-          requirement: null
+          avatar: "IMG-20261223-WA2658.jpg"
         },
         {
           name: "Street Boss",
+          minNetWorth: 1000,
           perTap: 10,
           multiplier: 1.5,
-          tapsNeeded: 1000,
-          avatar: "IMG-20261224-WA2040.jpg",
-          requirement: {
-            key: "keke",
-            label: "Keke",
-            price: 5000
-          }
+          avatar: "IMG-20261224-WA2040.jpg"
         },
         {
           name: "Big Boy",
+          minNetWorth: 10000,
           perTap: 50,
           multiplier: 2,
-          tapsNeeded: 2500,
-          avatar: "IMG-20261224-WA3250.jpg",
-          requirement: null
+          avatar: "IMG-20261224-WA3250.jpg"
         },
         {
           name: "Alhaji",
-          perTap: 250,
+          minNetWorth: 100000,
+          perTap: 200,
           multiplier: 3,
-          tapsNeeded: 5000,
-          avatar: "IMG-20261224-WA3250.jpg",
-          requirement: null
-        },
-        {
-          name: "Billionaire",
-          perTap: 1000,
-          multiplier: 5,
-          tapsNeeded: 10000,
-          avatar: "IMG-20261224-WA3250.jpg",
-          requirement: null
-        },
-        {
-          name: "Dangote Level",
-          perTap: 5000,
-          multiplier: 8,
-          tapsNeeded: 25000,
-          avatar: "IMG-20261224-WA3250.jpg",
-          requirement: null
-        },
-        {
-          name: "Legend",
-          perTap: 25000,
-          multiplier: 12,
-          tapsNeeded: 0,
-          avatar: "IMG-20261224-WA3250.jpg",
-          requirement: null
+          avatar: "IMG-20261224-WA3250.jpg"
         }
       ];
 
-      // Preload Street Boss & Big Boy images for instant swap on rank up
-      ["IMG-20261224-WA2040.jpg", "IMG-20261224-WA3250.jpg"].forEach(function (src) {
+      // Businesses
+      const BUSINESSES = [
+        { id: "keke", name: "Keke", cost: 500, perHour: 50 },
+        { id: "pos", name: "POS Stand", cost: 1500, perHour: 150 },
+        { id: "barbing", name: "Barbing Shop", cost: 5000, perHour: 500 }
+      ];
+
+      // Preload avatars for instant swap
+      ["IMG-20261223-WA2658.jpg", "IMG-20261224-WA2040.jpg", "IMG-20261224-WA3250.jpg"].forEach(function (src) {
         const img = new Image();
         img.src = src;
       });
 
-      function getTodayKey() {
-        const now = new Date();
-        const y = now.getFullYear();
-        const m = String(now.getMonth() + 1).padStart(2, "0");
-        const d = String(now.getDate()).padStart(2, "0");
-        return y + "-" + m + "-" + d;
+      function getRankIndexForNetWorth(netWorth) {
+        let idx = 0;
+        for (let i = 0; i < RANKS.length; i++) {
+          if (netWorth >= RANKS[i].minNetWorth) {
+            idx = i;
+          }
+        }
+        return idx;
+      }
+
+      function calcBusinessTotals(bizCounts) {
+        let totalValue = 0;
+        let totalPerHour = 0;
+        for (let i = 0; i < BUSINESSES.length; i++) {
+          const b = BUSINESSES[i];
+          const count = Math.max(0, Math.floor(Number(bizCounts[b.id]) || 0));
+          totalValue += count * b.cost;
+          totalPerHour += count * b.perHour;
+        }
+        return { totalValue: totalValue, totalPerHour: totalPerHour };
       }
 
       function defaultState() {
         return {
-          version: 1,
+          version: 2,
           currencyName: "Game $",
           balance: 0,
-          perTap: STAGES[0].perTap,
-          perHour: 0,
-          energy: MAX_ENERGY,
-          maxEnergy: MAX_ENERGY,
-          dailyTaps: 0,
-          lastTapDate: getTodayKey(),
-          stageIndex: 0,
-          stage: STAGES[0].name,
-          stageTaps: 0,
-          ownedAssets: {
-            keke: false
+          businesses: {
+            keke: 0,
+            pos: 0,
+            barbing: 0
           },
+          perHour: 0,
+          stageIndex: 0,
+          stage: RANKS[0].name,
+          perTap: RANKS[0].perTap,
+          lastOnlineTime: Date.now(),
           createdAt: Date.now()
         };
       }
@@ -1001,37 +1011,34 @@
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           const merged = Object.assign(defaultState(), parsed);
-          merged.ownedAssets = Object.assign({ keke: false }, parsed.ownedAssets || {});
 
-          const today = getTodayKey();
-          if (merged.lastTapDate !== today) {
-            merged.lastTapDate = today;
-            merged.dailyTaps = 0;
-            merged.energy = MAX_ENERGY;
+          const biz = {
+            keke: Math.max(0, Math.floor(Number(parsed.businesses && parsed.businesses.keke) || 0)),
+            pos: Math.max(0, Math.floor(Number(parsed.businesses && parsed.businesses.pos) || 0)),
+            barbing: Math.max(0, Math.floor(Number(parsed.businesses && parsed.businesses.barbing) || 0))
+          };
+
+          // Migrate Step 4 Keke flag if present
+          if (!parsed.businesses && parsed.ownedAssets && parsed.ownedAssets.keke) {
+            biz.keke = 1;
           }
 
-          if (typeof merged.stageIndex !== "number" || merged.stageIndex < 0 || merged.stageIndex >= STAGES.length) {
-            merged.stageIndex = 0;
-          }
-          const currentStage = STAGES[merged.stageIndex];
-          merged.stage = currentStage.name;
-          merged.perTap = currentStage.perTap;
-
-          if (typeof merged.stageTaps !== "number" || merged.stageTaps < 0) {
-            merged.stageTaps = 0;
-          }
-          if (currentStage.tapsNeeded > 0 && merged.stageTaps > currentStage.tapsNeeded) {
-            merged.stageTaps = currentStage.tapsNeeded;
-          }
-
-          merged.maxEnergy = MAX_ENERGY;
-          if (typeof merged.balance !== "number" || merged.balance < 0) {
+          merged.businesses = biz;
+          if (typeof merged.balance !== "number" || isNaN(merged.balance) || merged.balance < 0) {
             merged.balance = 0;
           }
-          if (typeof merged.energy !== "number") {
-            merged.energy = MAX_ENERGY;
+          if (typeof merged.lastOnlineTime !== "number" || isNaN(merged.lastOnlineTime)) {
+            merged.lastOnlineTime = Date.now();
           }
-          merged.energy = Math.max(0, Math.min(MAX_ENERGY, merged.energy));
+
+          const totals = calcBusinessTotals(biz);
+          merged.perHour = totals.totalPerHour;
+          const nw = merged.balance + totals.totalValue;
+          const rIdx = getRankIndexForNetWorth(nw);
+          merged.stageIndex = rIdx;
+          merged.stage = RANKS[rIdx].name;
+          merged.perTap = RANKS[rIdx].perTap;
+
           return merged;
         } catch (err) {
           console.warn("Failed to load save:", err);
@@ -1048,27 +1055,58 @@
       }
 
       let gameState = loadState();
-      saveState(gameState);
+      let pendingOfflineReward = 0;
+      let pendingOfflineSeconds = 0;
+      let splashFinished = false;
+
+      // Calculate offline earnings before resetting lastOnlineTime
+      function checkOfflineEarnings() {
+        if (gameState.perHour <= 0) {
+          gameState.lastOnlineTime = Date.now();
+          saveState(gameState);
+          return;
+        }
+
+        const now = Date.now();
+        const elapsedSec = Math.max(0, (now - gameState.lastOnlineTime) / 1000);
+        if (elapsedSec < 5) {
+          return;
+        }
+
+        const cappedSec = Math.min(elapsedSec, MAX_OFFLINE_SECONDS);
+        const earned = (gameState.perHour / 3600) * cappedSec;
+        if (earned >= 0.01) {
+          pendingOfflineReward = earned;
+          pendingOfflineSeconds = cappedSec;
+        } else {
+          gameState.lastOnlineTime = now;
+          saveState(gameState);
+        }
+      }
+
+      checkOfflineEarnings();
 
       // DOM elements
       const splash = document.getElementById("splash-screen");
       const app = document.getElementById("app");
       const balanceEl = document.getElementById("balance-display");
+      const networthEl = document.getElementById("networth-display");
       const perTapEl = document.getElementById("per-tap-display");
       const perHourEl = document.getElementById("per-hour-display");
       const stageEl = document.getElementById("stage-display");
       const stageRouteEl = document.getElementById("stage-route-display");
-      const stageTapsEl = document.getElementById("stage-taps-display");
+      const stageNwEl = document.getElementById("stage-nw-display");
       const stageBarFillEl = document.getElementById("stage-bar-fill");
-      const stageReqRowEl = document.getElementById("stage-req-row");
-      const stageReqLabelEl = document.getElementById("stage-req-label");
-      const buyReqBtn = document.getElementById("buy-req-btn");
       const avatarEl = document.getElementById("stage-avatar");
-      const energyEl = document.getElementById("energy-display");
-      const energyFillEl = document.getElementById("energy-bar-fill");
-      const dailyTapsEl = document.getElementById("daily-taps-display");
       const tapBtn = document.getElementById("tap-coin-btn");
       const tapHintEl = document.getElementById("tap-hint");
+      const assetsValEl = document.getElementById("assets-value-display");
+      const bizGridEl = document.getElementById("biz-grid");
+
+      const offlineModal = document.getElementById("offline-modal");
+      const offlineSubEl = document.getElementById("offline-sub");
+      const offlineAmountEl = document.getElementById("offline-amount-display");
+      const offlineClaimBtn = document.getElementById("offline-claim-btn");
 
       const rankupBanner = document.getElementById("rankup-banner");
       const rankupTitleEl = document.getElementById("rankup-title");
@@ -1079,20 +1117,32 @@
 
       let confettiAnimId = null;
 
-      function formatDollar(amount) {
-        return "$" + Number(amount).toLocaleString("en-US");
+      function formatDollar(amount, showCents) {
+        if (showCents) {
+          return (
+            "$" +
+            Number(amount).toLocaleString("en-US", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2
+            })
+          );
+        }
+        return "$" + Math.floor(Number(amount)).toLocaleString("en-US");
       }
 
-      function checkDailyReset() {
-        const today = getTodayKey();
-        if (gameState.lastTapDate !== today) {
-          gameState.lastTapDate = today;
-          gameState.dailyTaps = 0;
-          gameState.energy = MAX_ENERGY;
-          saveState(gameState);
-          return true;
-        }
-        return false;
+      function formatDuration(totalSec) {
+        const secs = Math.floor(totalSec);
+        const h = Math.floor(secs / 3600);
+        const m = Math.floor((secs % 3600) / 60);
+        const s = secs % 60;
+        if (h > 0) return h + "h " + m + "m";
+        if (m > 0) return m + "m " + s + "s";
+        return s + "s";
+      }
+
+      function getNetWorth() {
+        const totals = calcBusinessTotals(gameState.businesses);
+        return gameState.balance + totals.totalValue;
       }
 
       function setHint(text, isWarn) {
@@ -1102,21 +1152,6 @@
         } else {
           tapHintEl.classList.remove("warn");
         }
-      }
-
-      function isRequirementMet(stage) {
-        if (!stage.requirement) return true;
-        return Boolean(gameState.ownedAssets && gameState.ownedAssets[stage.requirement.key]);
-      }
-
-      function performRankUp() {
-        if (gameState.stageIndex >= STAGES.length - 1) return null;
-        gameState.stageIndex += 1;
-        gameState.stageTaps = 0; // Counter resets after rank up
-        const nextStage = STAGES[gameState.stageIndex];
-        gameState.stage = nextStage.name;
-        gameState.perTap = nextStage.perTap;
-        return nextStage;
       }
 
       function launchGoldConfetti() {
@@ -1184,148 +1219,213 @@
         confettiAnimId = requestAnimationFrame(frame);
       }
 
-      function showRankUp(newStage) {
-        rankupTitleEl.textContent = "RANK UP! You are now " + newStage.name.toUpperCase() + "!";
+      function showRankUp(newRank) {
+        rankupTitleEl.textContent = "RANK UP! You are now " + newRank.name.toUpperCase() + "!";
         rankupPerksEl.textContent =
-          "Per Tap: " + formatDollar(newStage.perTap) + " · Multiplier: x" + newStage.multiplier;
+          "Per Tap: " + formatDollar(newRank.perTap, false) + " · Multiplier: x" + newRank.multiplier;
         rankupBanner.classList.add("show");
         launchGoldConfetti();
+        if (navigator.vibrate) {
+          navigator.vibrate([30, 40, 60]);
+        }
       }
 
       rankupCloseBtn.addEventListener("click", function () {
         rankupBanner.classList.remove("show");
       });
 
-      function handleBuyRequirement() {
-        const currentStage = STAGES[gameState.stageIndex];
-        if (!currentStage.requirement) return;
-
-        const req = currentStage.requirement;
-        if (isRequirementMet(currentStage)) return;
-
-        if (gameState.balance < req.price) {
-          setHint("Need " + formatDollar(req.price) + " Game $ to buy " + req.label + "!", true);
-          return;
+      function checkAndApplyRankUp() {
+        const nw = getNetWorth();
+        const targetIndex = getRankIndexForNetWorth(nw);
+        if (targetIndex > gameState.stageIndex) {
+          gameState.stageIndex = targetIndex;
+          const newRank = RANKS[targetIndex];
+          gameState.stage = newRank.name;
+          gameState.perTap = newRank.perTap;
+          return newRank;
         }
+        return null;
+      }
 
-        gameState.balance -= req.price;
-        gameState.ownedAssets[req.key] = true;
+      function showOfflineModalIfPending() {
+        if (!splashFinished || pendingOfflineReward < 0.01) return;
+        offlineSubEl.textContent =
+          "Away for " +
+          formatDuration(pendingOfflineSeconds) +
+          " (max 8h) · Earning " +
+          formatDollar(gameState.perHour, false) +
+          "/hr:";
+        offlineAmountEl.textContent = "+" + formatDollar(pendingOfflineReward, true);
+        offlineModal.classList.add("show");
+      }
 
-        let rankedUpTo = null;
-        if (currentStage.tapsNeeded > 0 && gameState.stageTaps >= currentStage.tapsNeeded) {
-          rankedUpTo = performRankUp();
-        }
-
-        saveState(gameState);
-
-        if (navigator.vibrate) {
-          navigator.vibrate(rankedUpTo ? [30, 40, 60] : 20);
-        }
-
-        if (rankedUpTo) {
-          setHint("Tap the gold coin to earn Game $", false);
+      offlineClaimBtn.addEventListener("click", function () {
+        if (pendingOfflineReward > 0) {
+          gameState.balance += pendingOfflineReward;
+          pendingOfflineReward = 0;
+          pendingOfflineSeconds = 0;
+          gameState.lastOnlineTime = Date.now();
+          const rankedUp = checkAndApplyRankUp();
+          saveState(gameState);
+          offlineModal.classList.remove("show");
           renderUI();
-          showRankUp(rankedUpTo);
+          if (rankedUp) {
+            showRankUp(rankedUp);
+          }
         } else {
-          setHint(req.label + " bought! Finish " + currentStage.tapsNeeded + " taps to rank up!", true);
-          renderUI();
+          offlineModal.classList.remove("show");
+        }
+      });
+
+      // Build business cards once, then update counts/button states in renderUI
+      const bizElements = {};
+      function initBusinessGrid() {
+        bizGridEl.innerHTML = "";
+        for (let i = 0; i < BUSINESSES.length; i++) {
+          const b = BUSINESSES[i];
+          const card = document.createElement("div");
+          card.className = "biz-card";
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "biz-name";
+          nameEl.textContent = b.name;
+
+          const ownedEl = document.createElement("div");
+          ownedEl.className = "biz-owned";
+          ownedEl.innerHTML = 'Owned: <span>0</span>';
+
+          const incEl = document.createElement("div");
+          incEl.className = "biz-income";
+          incEl.textContent = "+$" + b.perHour.toLocaleString("en-US") + "/hr";
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "biz-buy-btn";
+          btn.textContent = "$" + b.cost.toLocaleString("en-US");
+          btn.addEventListener("click", (function (biz) {
+            return function () {
+              handleBuyBusiness(biz);
+            };
+          })(b));
+
+          card.appendChild(nameEl);
+          card.appendChild(ownedEl);
+          card.appendChild(incEl);
+          card.appendChild(btn);
+          bizGridEl.appendChild(card);
+
+          bizElements[b.id] = {
+            ownedSpan: ownedEl.querySelector("span"),
+            btn: btn
+          };
         }
       }
 
-      buyReqBtn.addEventListener("click", handleBuyRequirement);
+      function handleBuyBusiness(biz) {
+        if (gameState.balance < biz.cost) {
+          setHint("Need " + formatDollar(biz.cost, false) + " Game $ to buy " + biz.name + "!", true);
+          return;
+        }
+
+        gameState.balance -= biz.cost;
+        gameState.businesses[biz.id] = (gameState.businesses[biz.id] || 0) + 1;
+        const totals = calcBusinessTotals(gameState.businesses);
+        gameState.perHour = totals.totalPerHour;
+        gameState.lastOnlineTime = Date.now();
+
+        const rankedUp = checkAndApplyRankUp();
+        saveState(gameState);
+        renderUI();
+
+        setHint(
+          "Bought " + biz.name + "! Earning " + formatDollar(gameState.perHour, false) + "/hr",
+          true
+        );
+
+        if (navigator.vibrate) {
+          navigator.vibrate(20);
+        }
+
+        if (rankedUp) {
+          showRankUp(rankedUp);
+        }
+      }
 
       function renderUI() {
-        const currentStage = STAGES[gameState.stageIndex];
-        const nextStage = STAGES[gameState.stageIndex + 1] || null;
+        const totals = calcBusinessTotals(gameState.businesses);
+        gameState.perHour = totals.totalPerHour;
+        const netWorth = gameState.balance + totals.totalValue;
+        const showDecimals = gameState.perHour > 0;
 
-        balanceEl.textContent = formatDollar(gameState.balance);
-        perTapEl.textContent = formatDollar(currentStage.perTap);
-        perHourEl.textContent = formatDollar(gameState.perHour);
-        stageEl.textContent = currentStage.name;
+        const currentRank = RANKS[gameState.stageIndex];
+        const nextRank = RANKS[gameState.stageIndex + 1] || null;
+
+        balanceEl.textContent = formatDollar(gameState.balance, showDecimals);
+        networthEl.textContent = formatDollar(netWorth, showDecimals);
+        perTapEl.textContent = formatDollar(currentRank.perTap, false);
+        perHourEl.textContent = formatDollar(gameState.perHour, false) + "/hr";
+        stageEl.textContent = currentRank.name;
+        assetsValEl.textContent = "Business Value: " + formatDollar(totals.totalValue, false);
 
         // Avatar sync
-        if (avatarEl.getAttribute("src") !== currentStage.avatar) {
-          avatarEl.setAttribute("src", currentStage.avatar);
-          avatarEl.alt = currentStage.name + " Stage Avatar";
+        if (avatarEl.getAttribute("src") !== currentRank.avatar) {
+          avatarEl.setAttribute("src", currentRank.avatar);
+          avatarEl.alt = currentRank.name + " Stage Avatar";
           avatarEl.classList.remove("rank-pop");
           void avatarEl.offsetWidth;
           avatarEl.classList.add("rank-pop");
         }
 
-        // Stage Progress Bar
-        if (nextStage) {
+        // Net Worth Progress Bar
+        if (nextRank) {
           stageRouteEl.innerHTML =
-            currentStage.name +
-            " → " +
-            nextStage.name +
-            ' <span class="stage-mult">(x' +
-            currentStage.multiplier +
-            ")</span>";
-          stageTapsEl.textContent = gameState.stageTaps + "/" + currentStage.tapsNeeded + " taps";
-          const stagePct = Math.max(
+            currentRank.name + ' <span class="stage-mult">(x' + currentRank.multiplier + ")</span>";
+          stageNwEl.textContent =
+            "NET WORTH " +
+            formatDollar(netWorth, false) +
+            " / " +
+            formatDollar(nextRank.minNetWorth, false) +
+            " to " +
+            nextRank.name;
+
+          const span = nextRank.minNetWorth - currentRank.minNetWorth;
+          const pct = Math.max(
             0,
-            Math.min(100, (gameState.stageTaps / currentStage.tapsNeeded) * 100)
+            Math.min(100, ((netWorth - currentRank.minNetWorth) / span) * 100)
           );
-          stageBarFillEl.style.width = stagePct + "%";
+          stageBarFillEl.style.width = pct + "%";
         } else {
           stageRouteEl.innerHTML =
-            currentStage.name +
-            ' <span class="stage-mult">(MAX · x' +
-            currentStage.multiplier +
-            ")</span>";
-          stageTapsEl.textContent = "MAX STAGE";
+            currentRank.name + ' <span class="stage-mult">(MAX · x' + currentRank.multiplier + ")</span>";
+          stageNwEl.textContent = "NET WORTH " + formatDollar(netWorth, false) + " · TOP RANK";
           stageBarFillEl.style.width = "100%";
         }
 
-        // Stage Rank-Up Requirement Row (e.g. Keke for Street Boss -> Big Boy)
-        if (currentStage.requirement) {
-          const req = currentStage.requirement;
-          const owned = isRequirementMet(currentStage);
-          stageReqRowEl.classList.add("visible");
-
-          if (owned) {
-            stageReqLabelEl.textContent = "Requirement: ✓ " + req.label + " Owned";
-            stageReqLabelEl.classList.add("done");
-            buyReqBtn.textContent = "✓ Owned";
-            buyReqBtn.className = "buy-req-btn owned";
-            buyReqBtn.disabled = true;
+        // Businesses buttons
+        for (let i = 0; i < BUSINESSES.length; i++) {
+          const b = BUSINESSES[i];
+          const el = bizElements[b.id];
+          if (!el) continue;
+          const count = gameState.businesses[b.id] || 0;
+          el.ownedSpan.textContent = count;
+          if (gameState.balance >= b.cost) {
+            el.btn.classList.remove("locked");
           } else {
-            stageReqLabelEl.textContent = "Requirement: Buy " + req.label;
-            stageReqLabelEl.classList.remove("done");
-            buyReqBtn.textContent = "Buy " + req.label + " (" + formatDollar(req.price) + ")";
-            buyReqBtn.className =
-              gameState.balance >= req.price ? "buy-req-btn" : "buy-req-btn locked";
-            buyReqBtn.disabled = false;
+            el.btn.classList.add("locked");
           }
-        } else {
-          stageReqRowEl.classList.remove("visible");
-        }
-
-        // Energy & Daily Taps
-        energyEl.textContent = gameState.energy + "/" + gameState.maxEnergy;
-        dailyTapsEl.textContent = "Today: " + gameState.dailyTaps + "/" + MAX_DAILY_TAPS;
-
-        const pct = Math.max(0, Math.min(100, (gameState.energy / gameState.maxEnergy) * 100));
-        energyFillEl.style.width = pct + "%";
-
-        if (gameState.energy <= 0 || gameState.dailyTaps >= MAX_DAILY_TAPS) {
-          tapBtn.classList.add("exhausted");
-          setHint("Daily limit reached (1000/1000). Come back tomorrow!", true);
-        } else {
-          tapBtn.classList.remove("exhausted");
         }
       }
 
       function spawnFloatingGain(x, y, amount) {
         const el = document.createElement("div");
         el.className = "float-gain";
-        el.textContent = "+" + formatDollar(amount);
+        el.textContent = "+" + formatDollar(amount, false);
         el.style.left = x + "px";
         el.style.top = y + "px";
         document.body.appendChild(el);
         setTimeout(function () {
           el.remove();
-        }, 660);
+        }, 630);
       }
 
       function triggerCoinPop() {
@@ -1335,56 +1435,19 @@
       }
 
       function handleTap(tapX, tapY) {
-        checkDailyReset();
+        const currentRank = RANKS[gameState.stageIndex];
+        const earned = currentRank.perTap;
 
-        if (gameState.energy <= 0 || gameState.dailyTaps >= MAX_DAILY_TAPS) {
-          renderUI();
-          return;
-        }
-
-        const currentStage = STAGES[gameState.stageIndex];
-        const earned = currentStage.perTap;
-
-        // 1. INSTANT state updates (NO delay, NO cooldown)
+        // 1. INSTANT update (Unlimited taps, no delay, no energy)
         gameState.balance += earned;
-        gameState.energy -= 1;
-        gameState.dailyTaps += 1;
+        gameState.lastOnlineTime = Date.now();
+        const rankedUp = checkAndApplyRankUp();
 
-        let rankedUpTo = null;
-        let waitingForReq = false;
-        if (currentStage.tapsNeeded > 0 && gameState.stageIndex < STAGES.length - 1) {
-          gameState.stageTaps = Math.min(currentStage.tapsNeeded, gameState.stageTaps + 1);
-          if (gameState.stageTaps >= currentStage.tapsNeeded) {
-            if (isRequirementMet(currentStage)) {
-              rankedUpTo = performRankUp();
-            } else {
-              waitingForReq = true;
-            }
-          }
-        }
-
-        // 2. IMMEDIATELY update UI (balance, progress bar, energy) BEFORE animation
-        if (waitingForReq && currentStage.requirement) {
-          setHint(
-            currentStage.tapsNeeded +
-              "/" +
-              currentStage.tapsNeeded +
-              " taps done! Buy " +
-              currentStage.requirement.label +
-              " (" +
-              formatDollar(currentStage.requirement.price) +
-              ") to rank up!",
-            true
-          );
-        } else {
-          setHint("Tap the gold coin to earn Game $", false);
-        }
+        // 2. IMMEDIATELY update screen BEFORE animation
         renderUI();
-
-        // 3. Save immediately to localStorage
         saveState(gameState);
 
-        // 4. Visual feedback (quick 0.1s coin pop + floating +$) AFTER money is added
+        // 3. Quick 0.1s bounce + floating +$
         triggerCoinPop();
 
         const rect = tapBtn.getBoundingClientRect();
@@ -1393,15 +1456,15 @@
         spawnFloatingGain(fx, fy, earned);
 
         if (navigator.vibrate) {
-          navigator.vibrate(rankedUpTo ? [30, 40, 60] : 10);
+          navigator.vibrate(10);
         }
 
-        if (rankedUpTo) {
-          showRankUp(rankedUpTo);
+        if (rankedUp) {
+          showRankUp(rankedUp);
         }
       }
 
-      // Instant response on pointerdown (or touchstart/mousedown fallback)
+      // Instant tap via pointerdown (or touchstart/mousedown fallback)
       if (window.PointerEvent) {
         tapBtn.addEventListener("pointerdown", function (e) {
           if (e.pointerType === "mouse" && e.button !== 0) return;
@@ -1424,7 +1487,6 @@
         });
       }
 
-      // Keyboard accessibility (Enter / Space)
       tapBtn.addEventListener("keydown", function (e) {
         if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
           e.preventDefault();
@@ -1432,13 +1494,52 @@
         }
       });
 
-      // Initial render
+      // Online passive income: every 1 second add PER HOUR / 3600 to GAME $
+      setInterval(function () {
+        if (!splashFinished) return;
+        if (offlineModal.classList.contains("show")) return;
+
+        if (gameState.perHour > 0) {
+          gameState.balance += gameState.perHour / 3600;
+          gameState.lastOnlineTime = Date.now();
+          const rankedUp = checkAndApplyRankUp();
+          renderUI();
+          saveState(gameState);
+          if (rankedUp) {
+            showRankUp(rankedUp);
+          }
+        } else {
+          gameState.lastOnlineTime = Date.now();
+          saveState(gameState);
+        }
+      }, 1000);
+
+      // Handle app background/foreground on mobile
+      document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "hidden") {
+          gameState.lastOnlineTime = Date.now();
+          saveState(gameState);
+        } else if (document.visibilityState === "visible" && splashFinished) {
+          checkOfflineEarnings();
+          showOfflineModalIfPending();
+        }
+      });
+
+      window.addEventListener("pagehide", function () {
+        gameState.lastOnlineTime = Date.now();
+        saveState(gameState);
+      });
+
+      // Initialize UI
+      initBusinessGrid();
       renderUI();
 
-      // Show Splash Screen for 3 seconds, then reveal World / Tap Screen
+      // Splash Screen for 3 seconds, then show World Screen + Offline Claim if earned
       setTimeout(function () {
+        splashFinished = true;
         if (splash) splash.classList.add("hidden");
         if (app) app.classList.add("visible");
+        showOfflineModalIfPending();
       }, 3000);
     })();
   </script>
